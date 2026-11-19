@@ -23,6 +23,7 @@ const socials = [
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
   const params = await searchParams;
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
+  const emailConfigured = Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM_EMAIL);
   const selected = inquiryByValue(params.type)?.value;
   const alt = shotByPath("/images/steve-alt-2.jpg");
 
@@ -45,10 +46,13 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           <ContactForm
             submitLabel={copy.contact.submit}
             success={copy.contact.success}
+            successFallback={copy.contact.successFallback}
             siteKey={siteKey}
             inquiryTypes={inquiryTypes}
             defaultInquiry={selected}
             languageNote={site.languages.note}
+            emailConfigured={emailConfigured}
+            directEmail={site.contact.directEmail}
           />
         </div>
         <div>

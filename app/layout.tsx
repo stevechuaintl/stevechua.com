@@ -68,6 +68,7 @@ const website = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   await assertContentValid();
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
+  const emailConfigured = Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM_EMAIL);
 
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${sans.variable}`}>
@@ -83,10 +84,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <ContactProvider
           label={copy.contact.title}
           success={copy.contact.success}
+          successFallback={copy.contact.successFallback}
           submitLabel={copy.contact.submit}
           siteKey={siteKey}
           inquiryTypes={inquiryTypes}
           languageNote={site.languages.note}
+          emailConfigured={emailConfigured}
+          directEmail={site.contact.directEmail}
         >
           <Header nav={site.nav} ctaLabel={copy.sitewide.cta} eyebrow={copy.sitewide.title} />
           <main id="content">{children}</main>

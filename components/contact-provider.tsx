@@ -57,18 +57,24 @@ export function ContactButton(props: {
 export function ContactProvider({
   label,
   success,
+  successFallback,
   submitLabel,
   siteKey,
   inquiryTypes,
   languageNote,
+  emailConfigured,
+  directEmail,
   children,
 }: {
   label: string;
   success: string;
+  successFallback: string;
   submitLabel: string;
   siteKey: string;
   inquiryTypes: Inquiry[];
   languageNote: string;
+  emailConfigured: boolean;
+  directEmail: string;
   children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -151,10 +157,13 @@ export function ContactProvider({
                 key={inquiryType ?? "none"}
                 submitLabel={submitLabel}
                 success={success}
+                successFallback={successFallback}
                 siteKey={siteKey}
                 inquiryTypes={inquiryTypes}
                 defaultInquiry={inquiryType}
                 languageNote={languageNote}
+                emailConfigured={emailConfigured}
+                directEmail={directEmail}
               />
             </div>
           </div>

@@ -148,6 +148,12 @@ export function arrowLinks(value: string): { label: string; href: string }[] {
 
 export type Quote = { quote: string; attribution: string };
 
+function contactOutcomes(raw: string): { success: string; successFallback: string } {
+  const lines = [...raw.matchAll(/^success:\s+(\S.*)$/gm)].map((match) => match[1].trim());
+  if (lines.length < 2) throw new Error("Contact copy needs both success lines");
+  return { success: lines[0], successFallback: lines[1] };
+}
+
 function coachingQuotes(): Quote[] {
   const list = testimonialsJson.coaching_clients ?? [];
   return list
@@ -177,6 +183,8 @@ export function getCopy() {
   const coaching = parseCopy("coaching.md");
   const about = parseCopy("about.md");
   const contact = parseCopy("contact.md");
+  const contactRaw = fs.readFileSync(path.join(process.cwd(), "content/copy/contact.md"), "utf8");
+  const outcomes = contactOutcomes(contactRaw);
   const podcast = parseCopy("podcast.md");
   const resources = parseCopy("resources.md");
   const book = parseCopy("free-to-be-me.md");
@@ -220,8 +228,9 @@ export function getCopy() {
       title: field(contact, "Contact", "h1"),
       body: field(contact, "Contact", "body"),
       submit: field(contact, "Form fields", "submit"),
-      success: field(contact, "Form fields", "success"),
-      closing: field(contact, "Form fields", "closing"),
+      success: outcomes.success,
+      successFallback: outcomes.successFallback,
+      closing: field(contact, "Success", "closing"),
     },
     podcast: section(podcast, "Podcast"),
     resources: {

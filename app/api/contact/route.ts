@@ -106,18 +106,20 @@ export async function POST(request: Request) {
 
   const key = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
-  const from = process.env.CONTACT_FROM_EMAIL;
-  if (!key || !to || !from) {
+  const fromEnv = process.env.CONTACT_FROM_EMAIL;
+  if (!key || !fromEnv || !to) {
     console.info("contact accepted without mail transport", {
-      inquiryType: data.inquiryType,
       firstName: data.firstName,
       lastName: data.lastName,
       email: data.email,
-      messageLength: data.message.length,
+      inquiryType: label,
+      message: data.message,
+      page: sentFrom,
     });
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, emailed: false });
   }
 
+  const from = fromEnv.includes("<") ? fromEnv : `Steve Chua Website <${fromEnv}>`;
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -146,5 +148,5 @@ export async function POST(request: Request) {
     console.error("contact mail failed", { status: response.status });
     return NextResponse.json({ error: "The message could not be sent. Please try again." }, { status: 502 });
   }
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, emailed: true });
 }

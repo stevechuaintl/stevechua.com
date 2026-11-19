@@ -10,6 +10,7 @@ tagline: Transform Your Life, Transform Your World
 label: Contact Steve
 A CTA may preselect the Inquiry type. The header and Coaching CTAs use One-on-One Coaching; the Speaking and Media CTAs use Seminar & Conference Speaking.
 Replace every legacy "Shop Now", "Book now", "Book a free 30-min chat", "Subscribe" and "Sign Up" with **Contact Steve**. Steve does not take inbound booking calls, so there are no booking or calendar links anywhere.
+Until the site's email sender is configured, the Contact Steve form also shows the direct-email line ("Prefer email? Write to Steve directly at stevechuaintl@gmail.com"). See contact.md.
 
 ## Header nav (Turn 3)
 Coaching · Speaking · About ▾ (About Steve, Media) · Podcast · Blog · Resources, plus the header button **Contact Steve**, which opens the modal.

@@ -76,6 +76,11 @@
       "permanent": true
     },
     {
+      "source": "/identity-encounter",
+      "destination": "/resources/spiritual/identity-encounter",
+      "permanent": true
+    },
+    {
       "source": "/resources/p/style-01-ej5na-9jrk8",
       "destination": "/resources/spiritual/identity-encounter",
       "permanent": true
