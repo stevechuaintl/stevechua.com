@@ -63,12 +63,16 @@ visibility: "public"    # public | unlisted (unlisted: page renders, noindex, ex
 excerpt: "..."          # meta description + cards
 heroImage: "/images/..."# optional
 tags: ["leadership"]
+topic: "..."           # optional, one of the 12 topics
 legacyUrl: "..."        # optional, for redirects/canonical history
 canonical: "..."        # optional override
 ```
 - Listing pages use ISR (`revalidate = 3600`) and filter out articles dated in the future, so scheduled posts appear without a code change.
 - Route per glass comes from `site.config.json` (`glass.plain.articlePath`, `glass.stained.articlePath`).
-- **Today there are 13 articles, all `glass: stained`** (legacy stevechua.net blog, 2019 and 2023). There are no plain articles yet; stevechuaintl.com had no blog. Until the first plain article lands, `/blog` shows a clean intro plus the latest podcast episodes, with no placeholder text and no badge.
+- **Live articles today:** the 13 in `content/articles/`, all `glass: stained` (the legacy stevechua.net blog, 2019 and 2023). stevechuaintl.com had no blog.
+- **Queued:** `content/articles-queue/` holds **194 unpublished leadership articles** Steve shared ("Leadership Blogs Podcasts Edition.zip"): 187 plain and 7 stained. The site must **not** read this folder. Editor bots clean each one, then move it into `content/articles/` with a `date` so it drips out 1-3 a week (see `content/articles-queue/README.md`). Recommendation: publish 6-9 plain articles at launch so `/blog` opens with real content.
+- If no plain article is published yet, `/blog` shows a clean intro plus the latest podcast episodes, with no placeholder text and no badge.
+- Support a `topic` frontmatter field (12 topics, such as "Trust, Relationships, and Connection"). Use it for filter chips on `/blog`.
 - Add a short `content/articles/README.md`, or a section in the repo README, explaining how to add an article.
 
 ## 6. Audiobook purchase (Spiritual Resources)
@@ -112,6 +116,8 @@ Load them from `content/data/redirects.json` in `next.config` `redirects()`:
 - `content/articles/*.mdx`: the 13 legacy articles, `glass: stained`.
 - `content/data/`: `site.config.json`, `products.json`, `testimonials.json` (6 book endorsements, 3 coaching testimonials), `person.schema.json`, `redirects.json`, `images.json`.
 - `content/_source/<domain>/`: raw crawl markdown of every legacy URL, including template leftovers, for reference. Do not render it.
+- `content/articles-queue/`: 194 queued articles. Do not render.
+- `content/_source/podcast-outlines/`: Steve's podcast outline docs (reference only).
 - `public/images/{net,intl,book}`: 66 images at the largest available size.
 
 ## 12. Open items (notes, not blockers)
