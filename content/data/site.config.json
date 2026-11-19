@@ -1,0 +1,121 @@
+{
+  "siteName": "Steve Chua",
+  "domain": "stevechua.net",
+  "canonicalOrigin": "https://www.stevechua.net",
+  "tagline": "Transform Your Life to Transform Your World",
+  "indexingEnvFlag": "NEXT_PUBLIC_ALLOW_INDEXING",
+  "nav": [
+    {
+      "label": "Coaching",
+      "href": "/coaching"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "Podcast",
+      "href": "/podcast"
+    },
+    {
+      "label": "Blog",
+      "href": "/blog"
+    },
+    {
+      "label": "Resources",
+      "href": "/resources"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "navCta": {
+    "label": "Book a free 30-min call",
+    "href": "/contact"
+  },
+  "footerLinks": [
+    {
+      "label": "Faith & Ministry",
+      "href": "/faith"
+    },
+    {
+      "label": "Resources",
+      "href": "/resources"
+    },
+    {
+      "label": "Podcast",
+      "href": "/podcast"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "glass": {
+    "plain": {
+      "label": "Leadership",
+      "listPath": "/blog",
+      "articlePath": "/blog/[slug]",
+      "rss": "/blog/rss.xml",
+      "inMainNav": true
+    },
+    "stained": {
+      "label": "Faith",
+      "listPath": "/faith",
+      "articlePath": "/faith/[slug]",
+      "rss": "/faith/rss.xml",
+      "inMainNav": false,
+      "linkedFrom": [
+        "footer",
+        "about bio"
+      ]
+    }
+  },
+  "flexibility_note": "Paths, nav visibility and labels for each glass live here so the faith section can move (subfolder, unlisted, or a separate domain later) by editing config, not code.",
+  "brand": {
+    "colors": {
+      "gold": "#FBC75A",
+      "olive": "#556B47",
+      "taupe": "#B19D80",
+      "black": "#000000",
+      "white": "#FFFFFF"
+    },
+    "legacyFonts": {
+      "headings": "Ivy Mode (Adobe Fonts/Typekit)",
+      "body": "Athelas (Adobe Fonts/Typekit)"
+    },
+    "logos": {
+      "steveChuaInternational": "/images/net/SteveChuaInternational.png",
+      "seekFirstInternational": "/images/net/SeekFirstInternationalFinalFinal.png",
+      "signature": "/images/net/stevesig.png"
+    }
+  },
+  "social": {
+    "linkedin": "https://www.linkedin.com/in/steve-chua-1387123a",
+    "facebook": "https://www.facebook.com/www.steve.chua.net",
+    "instagram": "https://www.instagram.com/stevechuaintl/",
+    "youtube": "https://www.youtube.com/@SteveChuaInternational"
+  },
+  "podcast": {
+    "currentName": "Transformational Leadership: From the Insight Out",
+    "formerName": "Transform Your Life with Steve and Pete",
+    "rss": "https://feeds.buzzsprout.com/1926993.rss",
+    "buzzsprout": "https://transformyourlifewithsteveandpete.buzzsprout.com",
+    "apple": "https://podcasts.apple.com/us/podcast/transform-your-life-with-steve-and-pete/id1608590784",
+    "spotify": "https://open.spotify.com/show/5xcTsgpIpPq2v5CWVS0d9v",
+    "stitcher": "https://www.stitcher.com/show/transform-your-life-with-steve-and-pete",
+    "episodeCountAt20261119": 209,
+    "cohost": "Pete Cafarchio"
+  },
+  "related": {
+    "insightOut": "https://www.insightoutcorp.com",
+    "insightOutBio": "https://www.insightoutcorp.com/steve-chua-1",
+    "lifeAsOneChurch": "https://www.lifeasone.org",
+    "barbaraChua": "https://www.barbarachua.com"
+  },
+  "commerce": {
+    "audiobookPaymentLinkEnv": "NEXT_PUBLIC_STRIPE_AUDIOBOOK_LINK",
+    "note": "Placeholder only. No Stripe objects exist. Brett confirms which Stripe account before a live link is set."
+  }
+}

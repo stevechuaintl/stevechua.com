@@ -1,0 +1,206 @@
+{
+  "stevechua.net_same_domain": [
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/blog-a-life-of-upgrades",
+      "destination": "/faith/a-life-of-upgrades",
+      "permanent": true
+    },
+    {
+      "source": "/blog/discovering-the-goodness-of-god",
+      "destination": "/faith/discovering-the-goodness-of-god",
+      "permanent": true
+    },
+    {
+      "source": "/blog/blog-discovering-unconditional-love",
+      "destination": "/faith/discovering-unconditional-love",
+      "permanent": true
+    },
+    {
+      "source": "/blog/faithfulness-releases-fullness",
+      "destination": "/faith/faithfulness-releases-fullness",
+      "permanent": true
+    },
+    {
+      "source": "/blog/fruitfulness-image-vs-likeness",
+      "destination": "/faith/fruitfulness-image-vs-likeness",
+      "permanent": true
+    },
+    {
+      "source": "/blog/fruitfulness-receiving-your-inheritance",
+      "destination": "/faith/fruitfulness-receiving-your-inheritance",
+      "permanent": true
+    },
+    {
+      "source": "/blog/blog-journey-into-love",
+      "destination": "/faith/journey-into-love",
+      "permanent": true
+    },
+    {
+      "source": "/blog/real-ationships",
+      "destination": "/faith/real-ationships",
+      "permanent": true
+    },
+    {
+      "source": "/blog/the-fruit-of-fruitfulness-self-control",
+      "destination": "/faith/the-fruit-of-fruitfulness-self-control",
+      "permanent": true
+    },
+    {
+      "source": "/blog/the-power-of-gentleness",
+      "destination": "/faith/the-power-of-gentleness",
+      "permanent": true
+    },
+    {
+      "source": "/blog/the-transforming-power-of-kindness",
+      "destination": "/faith/the-transforming-power-of-kindness",
+      "permanent": true
+    },
+    {
+      "source": "/blog/blog-what-is-love",
+      "destination": "/faith/what-is-love",
+      "permanent": true
+    },
+    {
+      "source": "/blog/why-does-a-loving-god-allow-suffering",
+      "destination": "/faith/why-does-a-loving-god-allow-suffering",
+      "permanent": true
+    },
+    {
+      "source": "/free-to-be-me",
+      "destination": "/resources/spiritual/free-to-be-me",
+      "permanent": true
+    },
+    {
+      "source": "/resources/p/style-01-ej5na-9jrk8",
+      "destination": "/resources/spiritual/identity-encounter-dvd-set",
+      "permanent": true
+    },
+    {
+      "source": "/resources/p/style-02-hxmaf-g322a",
+      "destination": "/resources/spiritual/identity-encounter-workbook",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/coaching",
+      "permanent": true,
+      "note": "Squarespace template leftover page"
+    },
+    {
+      "source": "/blog-1",
+      "destination": "/",
+      "permanent": true,
+      "note": "template leftover (recipes)"
+    },
+    {
+      "source": "/blog-1/:path*",
+      "destination": "/",
+      "permanent": true,
+      "note": "template leftover"
+    },
+    {
+      "source": "/meal-plans",
+      "destination": "/",
+      "permanent": true,
+      "note": "template leftover"
+    },
+    {
+      "source": "/meal-plans/:path*",
+      "destination": "/",
+      "permanent": true,
+      "note": "template leftover"
+    },
+    {
+      "source": "/cart",
+      "destination": "/resources",
+      "permanent": true
+    }
+  ],
+  "unchanged_paths_on_stevechua.net": [
+    "/",
+    "/about",
+    "/coaching",
+    "/podcast",
+    "/contact",
+    "/resources",
+    "/blog"
+  ],
+  "stevechuaintl.com_to_stevechua.net": {
+    "implementation": "Next.js redirects() with has:[{type:'host',value:'(www\\\\.)?stevechuaintl\\\\.com'}] so they activate only once stevechuaintl.com is attached to this Vercel project (a later, Brett-approved DNS step). Until then they are inert.",
+    "rules": [
+      {
+        "source": "/",
+        "destination": "https://www.stevechua.net/",
+        "permanent": true
+      },
+      {
+        "source": "/home",
+        "destination": "https://www.stevechua.net/",
+        "permanent": true
+      },
+      {
+        "source": "/about",
+        "destination": "https://www.stevechua.net/about",
+        "permanent": true
+      },
+      {
+        "source": "/philosophy",
+        "destination": "https://www.stevechua.net/coaching#approach",
+        "permanent": true
+      },
+      {
+        "source": "/podcast",
+        "destination": "https://www.stevechua.net/podcast",
+        "permanent": true
+      },
+      {
+        "source": "/contact",
+        "destination": "https://www.stevechua.net/contact",
+        "permanent": true
+      },
+      {
+        "source": "/get-started",
+        "destination": "https://www.stevechua.net/coaching#work-with-steve",
+        "permanent": true
+      },
+      {
+        "source": "/get-started/p/:slug",
+        "destination": "https://www.stevechua.net/coaching#work-with-steve",
+        "permanent": true
+      },
+      {
+        "source": "/services-6-1",
+        "destination": "https://www.stevechua.net/coaching",
+        "permanent": true,
+        "note": "template leftover"
+      },
+      {
+        "source": "/resolving-inner-conflicts",
+        "destination": "https://www.stevechua.net/coaching",
+        "permanent": true,
+        "note": "lorem-ipsum masterclass placeholder page"
+      },
+      {
+        "source": "/thinkwave-graphic",
+        "destination": "https://www.stevechua.net/resources/leadership/thinking-wavelength-assessment",
+        "permanent": true
+      },
+      {
+        "source": "/cart",
+        "destination": "https://www.stevechua.net/resources",
+        "permanent": true
+      },
+      {
+        "source": "/:path*",
+        "destination": "https://www.stevechua.net/",
+        "permanent": true,
+        "note": "catch-all, must be last"
+      }
+    ]
+  }
+}
