@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-gold: #fbc75a;
+  --color-olive: #556b47;
+  --color-olive-deep: #2c3a24;
+  --color-taupe: #b19d80;
+  --color-taupe-deep: #6e5c45;
+  --color-ink: #1c1915;
+  --color-paper: #f6f3ee;
+  --color-cream: #fbf8f4;
+  --color-line: #e5ddd2;
+  --font-serif: var(--font-cormorant), "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+  --font-body: var(--font-source), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+  }
+
+  ::selection {
+    background: #fbc75a;
+    color: #1c1915;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2c3a24;
+    outline-offset: 3px;
+  }
+
+  button,
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+}
+
+.prose-article {
+  --tw-prose-body: #1c1915;
+  --tw-prose-headings: #1c1915;
+  --tw-prose-links: #2c3a24;
+  --tw-prose-bold: #1c1915;
+  --tw-prose-quotes: #2c3a24;
+  --tw-prose-quote-borders: #fbc75a;
+}

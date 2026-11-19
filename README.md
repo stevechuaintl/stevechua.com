@@ -1,9 +1,18 @@
 # stevechua-site
 
-The Steve Chua website (stevechua.net), built by Give Web Design. It's a single unified site: the main site covers executive coaching and leadership, and a faith/ministry section lives at `/faith`. It replaces the Squarespace sites at stevechua.net and stevechuaintl.com.
+The Steve Chua website (stevechua.net), built by Give Web Design. One site: executive coaching and leadership in the main navigation, with faith and ministry at `/faith`. It replaces the Squarespace sites at stevechua.net and stevechuaintl.com.
 
-- Stack: Next.js + Tailwind on Vercel. The code is written by Grok Build in the grok.com chat "Steve Chua - stevechua.net".
+- Stack: Next.js (App Router) + Tailwind, deployed on Vercel.
 - Content: `content/` (pages, MDX articles, data) and `public/images/`.
-- Articles: add `content/articles/<slug>.mdx` with frontmatter. `glass: plain` publishes to /blog, and `glass: stained` publishes to /faith.
+- Articles: `content/articles/<slug>.mdx`. `glass: plain` publishes to `/blog`. `glass: stained` publishes to `/faith`. An article is live when `status` is `published` or `scheduled` and `publishDate` is today or earlier in America/Los_Angeles.
 - Indexing stays off until `NEXT_PUBLIC_ALLOW_INDEXING=true`.
-- The build spec is `handoff/BUILD-BRIEF.md` on branch `content/initial-pack`.
+- Env names are listed in `.env.example`. Do not commit keys.
+
+## Scripts
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run lint
+```
