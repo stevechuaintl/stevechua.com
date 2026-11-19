@@ -32,11 +32,11 @@ Rebrand, don't copy. Keep **all** of Steve's content and every article, and give
 ## 4. Sitemap and routes
 | Route | Purpose | Main source content |
 |---|---|---|
-| `/` | Plain-glass home. Hero: "Transform Your Life. Transform Your World." Coaching focuses, testimonial, podcast strip, latest plain articles (or latest podcast episodes while there are none), Resources teaser, newsletter, contact CTA | `content/pages/intl-index.md` (primary), `net-index.md` (mission paragraph, rewritten for a business audience) |
+| `/` | Plain-glass home. Hero: "Transform Your Life. Transform Your World." Coaching focuses, testimonial, podcast strip, Featured articles (`featured: true`) + latest live plain articles, Resources teaser, newsletter, contact CTA | `content/pages/intl-index.md` (primary), `net-index.md` (mission paragraph, rewritten for a business audience) |
 | `/coaching` | Executive coaching: who it's for, the 8 coaching focuses, `#approach` (the three pillars from Philosophy), testimonials, `#work-with-steve` (legacy packages; see open items), InsightOut section, "Book a free 30-min chat" CTA | `intl-philosophy.md`, `intl-index.md`, `net-coaching.md`, `intl-get-started*.md` |
 | `/about` | Unified bio, business-first. Include his background as founding pastor of Life as One Church (Claremont, CA) with Barbara, plus counseling and nonprofit leadership since 1993, with a "Learn more about Steve's faith and ministry →" link to `/faith`. Photos | `intl-about.md`, `net-about.md` |
 | `/podcast` | **Transformational Leadership: From the Insight Out** (formerly *Transform Your Life with Steve and Pete*). Episode list from Buzzsprout RSS `https://feeds.buzzsprout.com/1926993.rss` (209 episodes as of Nov 19; fetch at build time with `revalidate: 86400`). Apple, Spotify and Buzzsprout links. Optional donation block | `intl-podcast.md`, `net-podcast.md`, `site.config.json` |
-| `/blog`, `/blog/[slug]` | Leadership articles: **only `glass: plain`**. RSS at `/blog/rss.xml` | `content/articles/*.mdx` |
+| `/blog`, `/blog/[slug]`, `/blog/category/[slug]` | Leadership articles: **only live `glass: plain`**, with category chips. RSS at `/blog/rss.xml` | `content/articles/*.mdx` |
 | `/faith` | Faith and ministry hub: "Transform the heart to transform the world" mission (from the old home page), ministry bio, *Free To Be Me* feature, Identity Encounter, Listening Prayer Meditation video, then the feed of **`glass: stained`** articles. RSS at `/faith/rss.xml` | `net-index.md`, `net-about.md`, `net-free-to-be-me.md`, `net-resources.md` |
 | `/faith/[slug]` | Stained article pages (all 13 legacy blog posts) | `content/articles/*.mdx` |
 | `/resources` | Store/resources with two tabs: **Leadership Resources** (plain) and **Spiritual Resources** (stained). Tabs are real links (`/resources/leadership`, `/resources/spiritual`), so each is crawlable. The Leadership tab is built to take future secular books | `content/data/products.json` |
@@ -44,36 +44,69 @@ Rebrand, don't copy. Keep **all** of Steve's content and every article, and give
 | `/resources/spiritual/identity-encounter-*` | Online course ($75), DVD set ($39.99, was $75), workbook ($14.99, was $22) | `net-resources*.md`, `products.json` |
 | `/resources/leadership/thinking-wavelength-assessment` | Free assessment. Transcribe the graphic into an accessible table and keep the image | `products.json`, `/images/intl/Screen-Shot-2024-10-09-at-8.01.11-PM.png` |
 | `/contact` | Contact form + newsletter signup + socials | `intl-contact.md`, `net-contact.md` |
-| `/sitemap.xml`, `/blog/rss.xml`, `/faith/rss.xml` | Auto-generated from routes and articles, excluding `visibility: unlisted` | |
+| `/sitemap.xml`, `/blog/rss.xml`, `/faith/rss.xml` | Auto-generated from routes and **live** articles only (§5) | |
 
 Main nav comes from `site.config.json`: Coaching, About, Podcast, Blog, Resources, Contact, plus a CTA. The footer adds **Faith & Ministry** (/faith).
 
 Mobile-first. Accessible: alt text, focus states, contrast AA. Lighthouse 90+.
 
-## 5. Article pipeline (bots publish 1-3 a week)
-- Articles live in `content/articles/<slug>.mdx`. Frontmatter:
+## 5. Article pipeline (207 articles; bots publish and drip)
+- **Files:** `content/articles/<slug>.mdx`, 207 in total, all validated: every one compiles with @mdx-js/mdx and has the required frontmatter.
+  - **194 plain-glass leadership articles** from Steve's "Leadership Blogs Podcasts Edition.zip", each with a `category` (one of the 12 topics).
+  - **13 stained-glass faith articles**, the legacy stevechua.net/blog posts with `category: "Faith"`.
+- **Frontmatter schema** (validate with zod; the build fails on invalid data):
 ```yaml
-title: "..."            # required
-slug: "..."             # required, kebab-case, unique
-date: "YYYY-MM-DD"      # required; future dates stay hidden until that day (drip scheduling)
-updated: "YYYY-MM-DD"   # optional
+title: "..."              # required
+slug: "..."               # required, unique, kebab-case
+publishDate: "YYYY-MM-DD" # required
+status: "published"       # required: published | scheduled | unlisted | draft
+glass: "plain"            # required: plain -> /blog ; stained -> /faith
+category: "Trust, Relationships, and Connection"  # plain: one of 12 topics; stained: "Faith"
 author: "Steve Chua"
-glass: "plain"          # required: plain -> /blog ; stained -> /faith
-visibility: "public"    # public | unlisted (unlisted: page renders, noindex, excluded from lists, RSS and sitemap)
-excerpt: "..."          # meta description + cards
-heroImage: "/images/..."# optional
-tags: ["leadership"]
-topic: "..."           # optional, one of the 12 topics
-legacyUrl: "..."        # optional, for redirects/canonical history
-canonical: "..."        # optional override
+excerpt: "..."            # meta description and cards
+featured: true            # optional; starter set, used for the home "Featured" row
+heroImage: "/images/..."  # optional (stained posts have one; plain posts use a category-styled card)
+tags: [...]               # optional
+series: {name, part}      # optional (Culture Series, parts 3-12)
+titleOptions: [...]       # optional, alternate titles from Steve's doc (not rendered)
+pullQuotes: [...]         # optional, render as styled pull quotes / share cards
+glassNote: "..."          # optional, internal (not rendered)
+source: {...}             # optional, internal provenance (not rendered)
+legacyUrl: "..."          # optional
+canonical: "..."          # optional override
 ```
-- Listing pages use ISR (`revalidate = 3600`) and filter out articles dated in the future, so scheduled posts appear without a code change.
-- Route per glass comes from `site.config.json` (`glass.plain.articlePath`, `glass.stained.articlePath`).
-- **Live articles today:** the 13 in `content/articles/`, all `glass: stained` (the legacy stevechua.net blog, 2019 and 2023). stevechuaintl.com had no blog.
-- **Queued:** `content/articles-queue/` holds **194 unpublished leadership articles** Steve shared ("Leadership Blogs Podcasts Edition.zip"): 187 plain and 7 stained. The site must **not** read this folder. Editor bots clean each one, then move it into `content/articles/` with a `date` so it drips out 1-3 a week (see `content/articles-queue/README.md`). Recommendation: publish 6-9 plain articles at launch so `/blog` opens with real content.
-- If no plain article is published yet, `/blog` shows a clean intro plus the latest podcast episodes, with no placeholder text and no badge.
-- Support a `topic` frontmatter field (12 topics, such as "Trust, Relationships, and Connection"). Use it for filter chips on `/blog`.
-- Add a short `content/articles/README.md`, or a section in the repo README, explaining how to add an article.
+- **Visibility rule (one function, `isLive(article, now)`):** live when `status` is `published` or `scheduled` **and** `publishDate <= today` (America/Los_Angeles).
+  - Not-live articles return 404 (`notFound()`). They never appear in lists, category pages, RSS or `sitemap.xml`, and they are not in `generateStaticParams`.
+  - `unlisted` renders with noindex and is excluded from lists, RSS and sitemap. `draft` never renders.
+- **Drip without code changes:**
+  - The article route uses `dynamicParams = true` + `revalidate = 3600`.
+  - `/blog`, `/faith`, category pages, both RSS feeds and `sitemap.xml` use `revalidate = 3600`, so scheduled articles go live on their date automatically.
+  - Optional: a daily Vercel Cron that calls a protected `/api/revalidate` route (`REVALIDATE_SECRET`) for a crisp cut-over at midnight PT.
+- **Routing per glass:** `/blog/[slug]` for plain and `/faith/[slug]` for stained, read from `site.config.json`. The wrong glass at a path → 404 or redirect to the right one.
+  - `/blog` has category filter chips, plus `/blog/category/[category-slug]` pages, live articles only.
+  - Pull quotes render inside articles. Series articles link previous and next.
+- **Not rendered:** `content/article-assets/<slug>.md` (194 files of social, newsletter and podcast-outline material per article; for bots and newsletters). Never route to it.
+- **Launch starter set (16, published 2026-11-21, `featured: true`):**
+  1. Acceptance Is Not Surrender (Emotional Resilience, Recovery, and Perspective)
+  2. Control Is Often Fear in Disguise (Identity, Self-Awareness, and Inner Leadership)
+  3. Culture Is What You Promote and Permit (Organizational Culture and Healthy Environments)
+  4. Don’t Build Rockets with Car Engineers (Vision, Strategy, Change, and Innovation)
+  5. Every Conflict Has Two Conversations (Conflict, Accountability, and Repair)
+  6. Every Promotion Requires a Funeral (Purpose, Calling, Career, and Contribution)
+  7. Every Relationship Has a Trust Account (Trust, Relationships, and Connection)
+  8. If You Know Your Value, You Add Value (Identity, Self-Awareness, and Inner Leadership)
+  9. Leadership Isn’t Communication. It’s Translation (Communication, Listening, and Understanding)
+  10. Leadership Moves at the Speed of Trust (Trust, Relationships, and Connection)
+  11. People Don’t Grow Where They Don’t Feel Safe (Organizational Culture and Healthy Environments)
+  12. Systems Beat Willpower (Habits, Focus, Capacity, and Personal Effectiveness)
+  13. The Leader Who Got You Here Won’t Get You There (Leadership Growth, Character, and Credibility)
+  14. You Cannot Pour From an Empty Cup (Boundaries, Compassion, and Sustainable Service)
+  15. Your Best People Leave Before They Resign (Delegation, Empowerment, and Team Development)
+  16. Your Team Doesn’t Need Perfect Leaders. They Need Honest Ones (Leadership Growth, Character, and Credibility)
+- **Drip schedule:** the other 178 plain articles are `status: scheduled`, **3 a week (Mon/Wed/Fri) from 2026-11-23 through 2028-01-10**, rotating categories round-robin, with the Culture Series in part order.
+  - The 7 articles the source catalog flagged as faith-toned are the last 7 slots. Each carries a `glassNote` so Brett can retag it stained or reschedule it before its date.
+  - The full table is in `content/data/ARTICLE-SCHEDULE.md` (and `article-schedule.json`). To change the cadence, edit `publishDate` values.
+- **Faith feed:** all 13 stained articles are `published` with their original 2019/2023 dates.
 
 ## 6. Audiobook purchase (Spiritual Resources)
 - *Free To Be Me: Unlocking All You Were Created To Be*, by Steve Chua and Barbara Chua, narrated by Steve, 8 hrs 29 mins. Audible ASIN B0HRCDTVPS; Audible lists the release date as 2026-11-29. Book: Amazon ASIN B0C6P2S84Y (pub. 2023-05-31); ebook also on Lulu.
@@ -113,10 +146,11 @@ Load them from `content/data/redirects.json` in `next.config` `redirects()`:
 
 ## 11. Content files
 - `content/pages/net-*.md` and `content/pages/intl-*.md`: cleaned copy per legacy page, with front matter holding the legacy URL and title.
-- `content/articles/*.mdx`: the 13 legacy articles, `glass: stained`.
+- `content/articles/*.mdx`: 194 plain leadership articles + 13 stained legacy articles (see §5).
+- `content/article-assets/`: per-article promo and podcast material (not rendered).
+- `content/data/ARTICLE-SCHEDULE.md`, `article-schedule.json`: starter set and drip schedule.
 - `content/data/`: `site.config.json`, `products.json`, `testimonials.json` (6 book endorsements, 3 coaching testimonials), `person.schema.json`, `redirects.json`, `images.json`.
 - `content/_source/<domain>/`: raw crawl markdown of every legacy URL, including template leftovers, for reference. Do not render it.
-- `content/articles-queue/`: 194 queued articles. Do not render.
 - `content/_source/podcast-outlines/`: Steve's podcast outline docs (reference only).
 - `public/images/{net,intl,book}`: 66 images at the largest available size.
 
@@ -128,3 +162,4 @@ Load them from `content/data/redirects.json` in `next.config` `redirects()`:
 5. **Bio wording.** Brett used "former senior pastor"; public sources say *founding pastor* of Life as One Church (current senior pastors are JP & Ellen Park). Confirm with Steve.
 6. A hi-res audiobook cover (2400px ACX master in Drive) to replace the 500px Audible image.
 7. Contact destination email, and an ESP for the newsletter.
+8. **Article review:** 7 drip articles carry a `glassNote` (faith-toned per the source catalog) and are scheduled last (Dec 2027-Jan 2028). The source docs' `wordCreated` dates (2013) are template metadata, not real publish dates.
