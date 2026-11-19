@@ -31,7 +31,8 @@
     }
   ],
   "navCta": {
-    "label": "Book a free 30-min call",
+    "label": "Contact Steve",
+    "action": "open-contact-modal",
     "href": "/contact"
   },
   "footerLinks": [
@@ -115,7 +116,13 @@
     "barbaraChua": "https://www.barbarachua.com"
   },
   "commerce": {
-    "audiobookPaymentLinkEnv": "NEXT_PUBLIC_STRIPE_AUDIOBOOK_LINK",
-    "note": "Placeholder only. No Stripe objects exist. Brett confirms which Stripe account before a live link is set."
+    "audiobookBuyDirect": "disabled",
+    "note": "No Stripe account yet. Steve will open his own later. Show Audible/Amazon/Lulu buttons only. The BuyDirect component stays hidden/disabled. No Stripe keys, env vars or objects."
+  },
+  "contact": {
+    "toEmailEnv": "CONTACT_TO_EMAIL",
+    "currentDestination": "stevechua@stevechuaintl.com",
+    "futureDestination": "steve@stevechua.net (after a Google Workspace account exists)",
+    "newsletter": "none (tool TBD)"
   }
 }

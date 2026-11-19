@@ -1,59 +1,25 @@
 import Image from "next/image";
+import { ContactLink } from "@/components/contact-provider";
 import { JsonLd, breadcrumb } from "@/components/json-ld";
-import { ButtonLink, Kicker } from "@/components/ui";
+import { RichText } from "@/components/rich-text";
+import { Testimonials } from "@/components/testimonials";
+import { Kicker } from "@/components/ui";
+import { anchorId, arrowLinks, getCopy, imagePaths } from "@/lib/copy";
 import { pageMeta } from "@/lib/seo";
-import { site, testimonials } from "@/lib/site";
+
+const copy = getCopy();
 
 export const metadata = pageMeta({
-  title: "Executive Coaching",
-  description:
-    "Executive life and leadership coaching with Steve Chua: culture, communication, identity, and a free 30-minute conversation to begin.",
+  title: "Coaching",
+  description: copy.coaching.intro.fields.body || copy.sitewide.metaDescription,
   path: "/coaching",
-  image: "/images/net/IMG_2692.jpeg",
+  image: imagePaths(copy.aboutPhotos.fields.Primary || "")[1] || "/images/net/IMG_2692.jpeg",
 });
 
-const focuses = [
-  ["Creating culture", "Healthier people make healthier companies. The culture is the evidence."],
-  ["Enhancing communication", "Expectations, repair, and the conversations leaders postpone."],
-  ["Relationship building", "Trust accounts are built in ordinary moments, then spent under pressure."],
-  ["Developing teams", "Ownership needs room. So does a leader who can step back."],
-  ["Troubleshooting", "Repeated problems are usually a system, not a motivation speech."],
-  ["Balancing life", "The role and the rest of life have to be able to live in the same week."],
-  ["Discovering identity", "Confidence in who you are changes the value you add."],
-  ["Finding purpose", "The next chapter asks for a truer aim than the last title."],
-];
-
-const pillars = [
-  {
-    title: "Personal transformation to collective transformation",
-    copy: "Whether in a small startup or a multinational, people are the building blocks of the company. When people are well in their lives, inside and outside the workplace, they make better decisions, enjoy more of the work, and form relationships that last. Healthier individuals make healthier companies.",
-  },
-  {
-    title: "Cultures that thrive, not just survive",
-    copy: "Transactional cultures wear people out. Sustainable cultures are built through trust and honor, where people bring their best because honesty, accountability, and encouragement are how the room actually works.",
-  },
-  {
-    title: "Operating from being, not only doing",
-    copy: "When people are confident in their identity, ability, and passion, they add value in a way that is particular to them. A culture that makes that safe is not a luxury. It is how a healthy workplace holds together.",
-  },
-];
-
-const engagements = [
-  {
-    title: "The leader",
-    copy: "Clarity, identity, and the inner work that changes how you lead.",
-  },
-  {
-    title: "The relationships",
-    copy: "Trust, communication, and the people the work depends on.",
-  },
-  {
-    title: "Both",
-    copy: "A fuller engagement when the role and the relationships need to move together.",
-  },
-];
-
 export default function CoachingPage() {
+  const photo = imagePaths(copy.aboutPhotos.fields.Primary || "")[1] || "/images/net/IMG_2692.jpeg";
+  const insightLink = arrowLinks(copy.coaching.insight.fields.link || "")[0];
+
   return (
     <>
       <JsonLd
@@ -65,21 +31,20 @@ export default function CoachingPage() {
       <header className="border-b border-line">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-24">
           <div>
-            <Kicker>Coaching</Kicker>
+            <Kicker>{copy.coaching.intro.fields.eyebrow}</Kicker>
             <h1 className="mt-4 font-serif text-5xl leading-[1.05] font-medium md:text-7xl">
-              Healthy leaders create healthy organizations.
+              {copy.coaching.intro.fields.h1}
             </h1>
             <p className="mt-6 max-w-xl text-xl leading-relaxed text-ink/80">
-              Steve helps leaders find identity and purpose in the work, and in the life that has to
-              carry it. Better people create a better company.
+              <RichText text={copy.coaching.intro.fields.body || ""} />
             </p>
             <div className="mt-8">
-              <ButtonLink href="/contact">Book a free 30-min chat</ButtonLink>
+              <ContactLink>{copy.coaching.intro.fields.button}</ContactLink>
             </div>
           </div>
           <Image
-            src="/images/net/IMG_2692.jpeg"
-            alt="Steve Chua coaching a client at a table"
+            src={photo}
+            alt="Steve Chua in a coaching conversation"
             width={640}
             height={431}
             className="h-auto w-full object-cover"
@@ -88,101 +53,68 @@ export default function CoachingPage() {
         </div>
       </header>
 
-      <section className="mx-auto max-w-6xl px-5 py-20" aria-labelledby="who">
-        <h2 id="who" className="font-serif text-4xl font-medium">
-          Who it is for
-        </h2>
-        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink/80">
-          Executives, founders, and senior leaders who are capable and still stuck. The work may look
-          like culture, a team that will not move, a transition, or a life that has become all role
-          and no room. Steve has worked with startups, nonprofits, and multi-billion-dollar companies,
-          and he brings a relational style to all three.
-        </p>
-        <ol className="mt-12 grid gap-8 sm:grid-cols-2">
-          {focuses.map(([title, copy], index) => (
-            <li key={title} className="border-t border-line pt-5">
+      <section className="mx-auto max-w-6xl px-5 py-20">
+        <h2 className="font-serif text-4xl font-medium">{copy.home.focusesHeading}</h2>
+        <div className="mt-12 grid gap-12">
+          {copy.coaching.focuses.map((focus, index) => (
+            <article key={focus.heading} id={anchorId(focus.heading)} className="scroll-mt-28 border-t border-line pt-8">
               <p className="font-sans text-xs text-olive">{String(index + 1).padStart(2, "0")}</p>
-              <h3 className="mt-2 font-serif text-3xl font-medium">{title}</h3>
-              <p className="mt-2 leading-relaxed text-ink/75">{copy}</p>
-            </li>
+              <h3 className="mt-2 font-serif text-4xl font-medium">{focus.heading}</h3>
+              {focus.paragraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 24)} className="mt-4 max-w-3xl text-lg leading-relaxed text-ink/80">
+                  <RichText text={paragraph} />
+                </p>
+              ))}
+            </article>
           ))}
-        </ol>
+        </div>
       </section>
 
       <section id="approach" className="scroll-mt-24 border-y border-line bg-cream">
         <div className="mx-auto max-w-6xl px-5 py-20">
           <Kicker>Approach</Kicker>
-          <h2 className="mt-3 max-w-2xl font-serif text-4xl font-medium md:text-5xl">
-            Three pillars
-          </h2>
+          <h2 className="mt-3 font-serif text-4xl font-medium md:text-5xl">Three coaching pillars</h2>
           <div className="mt-12 grid gap-10 md:grid-cols-3">
-            {pillars.map((pillar) => (
-              <article key={pillar.title}>
-                <h3 className="font-serif text-3xl leading-tight font-medium">{pillar.title}</h3>
-                <p className="mt-4 leading-relaxed text-ink/80">{pillar.copy}</p>
+            {copy.coaching.pillars.map((pillar) => (
+              <article key={pillar.heading}>
+                <h3 className="font-serif text-3xl leading-tight font-medium">{pillar.heading}</h3>
+                {pillar.paragraphs.map((paragraph) => (
+                  <p key={paragraph.slice(0, 24)} className="mt-4 leading-relaxed text-ink/80">
+                    <RichText text={paragraph} />
+                  </p>
+                ))}
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-20">
-        <h2 className="font-serif text-4xl font-medium">From the coaching work</h2>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {testimonials.coaching_clients.map((item) => (
-            <blockquote key={item.attribution} className="border-t-2 border-gold pt-5">
-              <p className="leading-relaxed">“{item.quote}”</p>
-              <footer className="mt-4 font-sans text-sm text-taupe-deep">{item.attribution}</footer>
-            </blockquote>
-          ))}
-        </div>
-      </section>
-
-      <section id="work-with-steve" className="scroll-mt-24 border-t border-line bg-olive-deep text-cream">
-        <div className="mx-auto max-w-6xl px-5 py-20">
-          <h2 className="font-serif text-4xl font-medium md:text-5xl">Work with Steve</h2>
-          <p className="mt-4 max-w-2xl text-lg text-cream/80">
-            Start with a free 30-minute conversation. If we continue, the shape of the work follows
-            what you actually need.
-          </p>
-          <ul className="mt-10 grid gap-6 md:grid-cols-3">
-            {engagements.map((item) => (
-              <li key={item.title} className="border border-white/15 p-6">
-                <h3 className="font-serif text-3xl">{item.title}</h3>
-                <p className="mt-3 text-cream/80">{item.copy}</p>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-10">
-            <ButtonLink href="/contact" tone="gold">
-              Book a free 30-min chat
-            </ButtonLink>
-          </div>
-        </div>
-      </section>
+      <Testimonials quotes={copy.quotes} note={copy.sitewide.confidentiality} />
 
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-2">
         <div>
           <Kicker>InsightOut</Kicker>
-          <h2 className="mt-3 font-serif text-4xl font-medium">From the inside out</h2>
-          <p className="mt-4 leading-relaxed text-ink/80">
-            In 2021 Steve co-founded From The InsightOut with a curriculum for organizations that
-            want to change the leader, the leadership team, the infrastructure, and the marketplace
-            presence — in that order. Building thriving organizations from the inside out.
-          </p>
-          <div className="mt-6">
-            <ButtonLink href={site.related.insightOut} tone="ghost">
-              Visit InsightOut
-            </ButtonLink>
-          </div>
+          <h2 className="mt-3 font-serif text-4xl font-medium">{copy.coaching.insight.fields.heading}</h2>
+          <p className="mt-4 leading-relaxed text-ink/80">{copy.coaching.insight.fields.body}</p>
+          {insightLink ? (
+            <p className="mt-6">
+              <a href={insightLink.href} className="font-sans text-sm text-olive-deep underline-offset-4 hover:underline">
+                {insightLink.label}
+              </a>
+            </p>
+          ) : null}
         </div>
-        <Image
-          src="/images/intl/Screen-Shot-2023-08-28-at-8.26.44-PM.png"
-          alt="Steve Chua standing outside a glass office building"
-          width={1462}
-          height={836}
-          className="h-auto w-full object-cover"
-        />
+        <Image src={photo} alt="Steve Chua coaching" width={640} height={431} className="h-auto w-full object-cover" />
+      </section>
+
+      <section className="border-t border-line bg-ink text-cream">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 py-20 md:flex-row md:items-end">
+          <div>
+            <h2 className="font-serif text-5xl font-medium">{copy.coaching.closing.fields.heading}</h2>
+            <p className="mt-4 max-w-xl text-lg text-cream/75">{copy.coaching.closing.fields.body}</p>
+          </div>
+          <ContactLink tone="gold">{copy.coaching.closing.fields.button}</ContactLink>
+        </div>
       </section>
     </>
   );

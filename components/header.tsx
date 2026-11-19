@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { ContactLink } from "@/components/contact-provider";
 
 type Item = { label: string; href: string };
 
-export function Header({ nav, cta }: { nav: Item[]; cta: Item }) {
+export function Header({ nav, ctaLabel, eyebrow }: { nav: Item[]; ctaLabel: string; eyebrow: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -17,16 +18,16 @@ export function Header({ nav, cta }: { nav: Item[]; cta: Item }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-4">
-        <Link href="/" className="group block">
+        <Link href="/" className="group block min-w-0">
           <span className="block font-serif text-2xl leading-none font-medium tracking-tight text-ink">
             Steve Chua
           </span>
-          <span className="mt-1 block font-sans text-[10px] tracking-[0.18em] text-taupe-deep uppercase">
-            Executive coaching
+          <span className="mt-1 block font-sans text-[10px] tracking-[0.16em] text-taupe-deep uppercase">
+            {eyebrow}
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
           {nav.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
@@ -40,12 +41,7 @@ export function Header({ nav, cta }: { nav: Item[]; cta: Item }) {
               </Link>
             );
           })}
-          <Link
-            href={cta.href}
-            className="bg-gold px-4 py-2 font-sans text-sm font-medium text-ink hover:bg-[#e8b64a]"
-          >
-            {cta.label}
-          </Link>
+          <ContactLink className="px-4 py-2">{ctaLabel}</ContactLink>
         </nav>
 
         <button
@@ -70,9 +66,7 @@ export function Header({ nav, cta }: { nav: Item[]; cta: Item }) {
               </li>
             ))}
             <li className="pt-3">
-              <Link href={cta.href} className="inline-flex bg-gold px-4 py-3 font-sans text-sm font-medium">
-                {cta.label}
-              </Link>
+              <ContactLink onOpen={() => setOpen(false)}>{ctaLabel}</ContactLink>
             </li>
           </ul>
         </nav>

@@ -77,12 +77,12 @@
     },
     {
       "source": "/resources/p/style-01-ej5na-9jrk8",
-      "destination": "/resources/spiritual/identity-encounter-dvd-set",
+      "destination": "/resources/spiritual/identity-encounter",
       "permanent": true
     },
     {
       "source": "/resources/p/style-02-hxmaf-g322a",
-      "destination": "/resources/spiritual/identity-encounter-workbook",
+      "destination": "/resources/spiritual/identity-encounter",
       "permanent": true
     },
     {
@@ -165,12 +165,12 @@
       },
       {
         "source": "/get-started",
-        "destination": "https://www.stevechua.net/coaching#work-with-steve",
+        "destination": "https://www.stevechua.net/coaching",
         "permanent": true
       },
       {
         "source": "/get-started/p/:slug",
-        "destination": "https://www.stevechua.net/coaching#work-with-steve",
+        "destination": "https://www.stevechua.net/coaching",
         "permanent": true
       },
       {
@@ -187,7 +187,7 @@
       },
       {
         "source": "/thinkwave-graphic",
-        "destination": "https://www.stevechua.net/resources/leadership/thinking-wavelength-assessment",
+        "destination": "https://www.stevechua.net/resources/leadership",
         "permanent": true
       },
       {

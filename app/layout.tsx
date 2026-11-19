@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter, Source_Serif_4 } from "next/font/google";
+import { ContactProvider } from "@/components/contact-provider";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { JsonLd } from "@/components/json-ld";
 import { assertContentValid } from "@/lib/articles";
+import { getCopy } from "@/lib/copy";
 import { allowIndexing } from "@/lib/indexing";
 import { origin, personJsonLd, site } from "@/lib/site";
 import "./globals.css";
@@ -28,21 +30,22 @@ const sans = Inter({
   display: "swap",
 });
 
+const copy = getCopy();
+
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
   title: {
-    default: "Steve Chua · Executive Life and Leadership Coach",
-    template: "%s · Steve Chua",
+    default: `${copy.sitewide.name} · ${copy.sitewide.title}`,
+    template: `%s · ${copy.sitewide.name}`,
   },
-  description:
-    "Steve Chua is an executive life and leadership coach helping leaders build healthier cultures, clearer decisions, and a life that can carry the work.",
-  applicationName: "Steve Chua",
-  authors: [{ name: "Steve Chua", url: origin }],
+  description: copy.sitewide.metaDescription,
+  applicationName: copy.sitewide.name,
+  authors: [{ name: copy.sitewide.name, url: origin }],
   robots: allowIndexing() ? { index: true, follow: true } : { index: false, follow: false },
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "Steve Chua",
+    siteName: copy.sitewide.name,
     images: [{ url: "/images/net/_G0A5537.jpeg", alt: "Portrait of Steve Chua" }],
   },
   twitter: { card: "summary_large_image" },
@@ -58,12 +61,13 @@ const website = {
   "@id": `${origin}/#website`,
   url: origin,
   name: site.siteName,
-  description: site.tagline,
+  description: copy.sitewide.metaDescription,
   publisher: { "@id": personJsonLd["@id"] },
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   await assertContentValid();
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${sans.variable}`}>
@@ -76,9 +80,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         >
           Skip to content
         </a>
-        <Header nav={site.nav} cta={site.navCta} />
-        <main id="content">{children}</main>
-        <Footer />
+        <ContactProvider
+          label={copy.contact.title}
+          success={copy.contact.success}
+          submitLabel={copy.contact.submit}
+          siteKey={siteKey}
+        >
+          <Header nav={site.nav} ctaLabel={copy.sitewide.cta} eyebrow={copy.sitewide.title} />
+          <main id="content">{children}</main>
+          <Footer />
+        </ContactProvider>
       </body>
     </html>
   );

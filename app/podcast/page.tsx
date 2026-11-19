@@ -1,17 +1,20 @@
 import Image from "next/image";
+import { ContactLink } from "@/components/contact-provider";
 import { JsonLd, breadcrumb } from "@/components/json-ld";
+import { RichText } from "@/components/rich-text";
 import { ButtonLink, Kicker } from "@/components/ui";
-import { publicLink } from "@/lib/commerce";
+import { getCopy } from "@/lib/copy";
 import { pageMeta } from "@/lib/seo";
 import { getPodcast } from "@/lib/podcast";
 import { absoluteUrl, personJsonLd, site } from "@/lib/site";
 
 export const revalidate = 86400;
 
+const copy = getCopy();
+
 export const metadata = pageMeta({
   title: "Podcast",
-  description:
-    "Transformational Leadership: From the Insight Out, with Steve Chua and Pete Cafarchio. Listen on Apple Podcasts, Spotify, or Buzzsprout.",
+  description: copy.podcast.fields.body || "",
   path: "/podcast",
   image: "/images/net/REBRANDupdated.jpg",
 });
@@ -32,11 +35,9 @@ export default async function PodcastPage() {
   const series = {
     "@context": "https://schema.org",
     "@type": "PodcastSeries",
-    name: site.podcast.currentName,
+    name: copy.podcast.fields.h1 || site.podcast.currentName,
     url: absoluteUrl("/podcast"),
-    description:
-      feed.description ||
-      "A show for leaders navigating the gap between where their organizations are and where they know they could be.",
+    description: copy.podcast.fields.body,
     author: [{ "@id": personJsonLd["@id"] }, { "@type": "Person", name: site.podcast.cohost }],
     webFeed: site.podcast.rss,
     image: absoluteUrl("/images/net/REBRANDupdated.jpg"),
@@ -64,25 +65,22 @@ export default async function PodcastPage() {
             />
           </div>
           <div className="md:col-span-7">
-            <Kicker>Podcast</Kicker>
-            <h1 className="mt-4 font-serif text-5xl leading-[1.05] font-medium md:text-6xl">
-              {site.podcast.currentName}
-            </h1>
-            <p className="mt-3 font-sans text-sm text-taupe-deep">
-              Formerly {site.podcast.formerName}. Hosted by Steve Chua and {site.podcast.cohost}.
-            </p>
+            <Kicker>
+              <RichText text={copy.podcast.fields.eyebrow || ""} />
+            </Kicker>
+            <h1 className="mt-4 font-serif text-5xl leading-[1.05] font-medium md:text-6xl">{copy.podcast.fields.h1}</h1>
             <p className="mt-6 text-lg leading-relaxed text-ink/80">
-              {feed.description ||
-                "A show for leaders navigating the gap between where their organizations are and where they know they could be. Lasting change starts with the leader."}
+              <RichText text={copy.podcast.fields.body || ""} />
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href={site.podcast.apple}>Apple Podcasts</ButtonLink>
+              <ButtonLink href={site.podcast.apple}>Listen on Apple Podcasts</ButtonLink>
               <ButtonLink href={site.podcast.spotify} tone="ghost">
-                Spotify
+                Listen on Spotify
               </ButtonLink>
               <ButtonLink href={site.podcast.buzzsprout} tone="ghost">
-                Buzzsprout
+                Listen on Buzzsprout
               </ButtonLink>
+              <ContactLink tone="ink">{copy.sitewide.cta}</ContactLink>
             </div>
           </div>
         </div>
@@ -92,8 +90,7 @@ export default async function PodcastPage() {
         <h2 className="font-serif text-4xl font-medium">Episodes</h2>
         {feed.episodes.length === 0 ? (
           <p className="mt-6 leading-relaxed text-ink/80">
-            The episode list is loaded from Buzzsprout. If it is quiet for a moment, you can still
-            listen on Apple Podcasts, Spotify, or Buzzsprout.
+            The episode list is loaded from Buzzsprout. You can also listen on Apple Podcasts, Spotify, or Buzzsprout.
           </p>
         ) : (
           <ol className="mt-8 divide-y divide-line">
@@ -108,33 +105,14 @@ export default async function PodcastPage() {
                     {episode.title}
                   </a>
                 </h3>
-                {index < 8 && episode.summary && (
+                {index < 8 && episode.summary ? (
                   <p className="mt-3 line-clamp-4 leading-relaxed text-ink/75">{episode.summary}</p>
-                )}
+                ) : null}
               </li>
             ))}
           </ol>
         )}
       </section>
-
-      <Donation />
     </>
-  );
-}
-
-function Donation() {
-  const href = publicLink("NEXT_PUBLIC_STRIPE_DONATION_LINK");
-  if (!href) return null;
-  return (
-    <section className="border-t border-line bg-cream">
-      <div className="mx-auto flex max-w-3xl flex-col items-start gap-6 px-5 py-16">
-        <h2 className="font-serif text-4xl font-medium">Support the show</h2>
-        <p className="max-w-xl leading-relaxed text-ink/80">
-          Steve and Pete produce the show because they care about the coaching. If an episode has
-          helped, a gift helps cover the cost of making the next one.
-        </p>
-        <ButtonLink href={href}>Support the show</ButtonLink>
-      </div>
-    </section>
   );
 }

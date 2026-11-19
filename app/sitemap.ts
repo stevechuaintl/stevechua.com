@@ -15,10 +15,8 @@ const STATIC_PATHS = [
   "/resources/leadership",
   "/resources/spiritual",
   "/resources/spiritual/free-to-be-me",
-  "/resources/spiritual/identity-encounter-online-course",
-  "/resources/spiritual/identity-encounter-dvd-set",
-  "/resources/spiritual/identity-encounter-workbook",
-  "/resources/leadership/thinking-wavelength-assessment",
+  "/resources/spiritual/identity-encounter",
+  "/resources/spiritual/identity-encounter/zh",
   "/contact",
 ];
 

@@ -1,0 +1,89 @@
+{
+  "note": "Archived 2026-11-19 per the Brett/Steve call: legacy payment tools and retired offers. Do not render or migrate. Kept for reference only.",
+  "items": [
+    {
+      "id": "identity-encounter-dvd-set",
+      "glass": "stained",
+      "category": "Spiritual Resources",
+      "title": "ID Encounter DVD Set",
+      "price": 39.99,
+      "compareAt": 75.0,
+      "legacyUrl": "https://www.stevechua.net/resources/p/style-01-ej5na-9jrk8",
+      "image": "/images/net/vecteezy_set-of-different-cd-dvd-compact-disc-album-and-empty-paper_21857425.jpg",
+      "purchase": {
+        "type": "stripe_payment_link",
+        "env": "NEXT_PUBLIC_STRIPE_DVD_LINK",
+        "fallback": "Contact button"
+      },
+      "needs": "Still sold? Shipping handled by whom?"
+    },
+    {
+      "id": "identity-encounter-workbook",
+      "glass": "stained",
+      "category": "Spiritual Resources",
+      "title": "Identity Encounter Workbook",
+      "price": 14.99,
+      "compareAt": 22.0,
+      "legacyUrl": "https://www.stevechua.net/resources/p/style-02-hxmaf-g322a",
+      "image": "/images/net/vecteezy_a4-brouchure-mock-up-a3-half-fold-blank-template-design_6687295.jpg",
+      "purchase": {
+        "type": "stripe_payment_link",
+        "env": "NEXT_PUBLIC_STRIPE_WORKBOOK_LINK",
+        "fallback": "Contact button"
+      },
+      "needs": "Physical or PDF? Still sold?"
+    },
+    {
+      "id": "thinking-wavelength-assessment",
+      "glass": "plain",
+      "category": "Leadership Resources",
+      "title": "The Thinking Wavelength Assessment",
+      "image": "/images/intl/Screen-Shot-2024-10-09-at-8.01.11-PM.png",
+      "legacyUrl": "https://www.stevechuaintl.com/thinkwave-graphic",
+      "price": 0,
+      "description": "Self-scoring 1-10 assessment on risk, change, variables, sequencing and ambiguity; maps to concrete vs abstract thinkers (Right people, right place, right time). Image only on legacy site; transcribe to accessible HTML table."
+    },
+    {
+      "id": "coaching-relationship-with-you",
+      "glass": "plain",
+      "category": "Coaching packages (legacy)",
+      "title": "Relationship with You",
+      "price": 69.95,
+      "billing": "monthly",
+      "legacyCopy": "Four times a month, once a week, you and me. (rest of legacy description is lorem ipsum)",
+      "needs": "Confirm if real/current; legacy page had placeholder text"
+    },
+    {
+      "id": "coaching-relationship-with-others",
+      "glass": "plain",
+      "category": "Coaching packages (legacy)",
+      "title": "Relationship with Others",
+      "price": 69.95,
+      "billing": "monthly",
+      "legacyCopy": "Four times a month, once a week, you and me. (rest lorem ipsum)",
+      "needs": "Confirm"
+    },
+    {
+      "id": "coaching-relationship-with-you-and-others",
+      "glass": "plain",
+      "category": "Coaching packages (legacy)",
+      "title": "Relationship with You+Others",
+      "price": 129.95,
+      "billing": "monthly",
+      "legacyCopy": "Eight times a month, twice a week, you and me. (rest lorem ipsum)",
+      "needs": "Confirm"
+    },
+    {
+      "id": "podcast-donation",
+      "glass": "plain",
+      "category": "Support",
+      "title": "Support the podcast (donation)",
+      "legacy": "Squarespace Donation block on stevechua.net/podcast",
+      "purchase": {
+        "type": "stripe_payment_link",
+        "env": "NEXT_PUBLIC_STRIPE_DONATION_LINK",
+        "fallback": "hide section"
+      }
+    }
+  ]
+}

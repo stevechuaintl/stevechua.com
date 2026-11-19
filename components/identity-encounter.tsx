@@ -1,0 +1,87 @@
+import Link from "next/link";
+import { ContactLink } from "@/components/contact-provider";
+import { JsonLd, breadcrumb } from "@/components/json-ld";
+import { RichText } from "@/components/rich-text";
+import { getCopy } from "@/lib/copy";
+import { productById } from "@/lib/site";
+
+const base = "/resources/spiritual/identity-encounter";
+
+export function IdentityEncounter({ lang }: { lang: "en" | "zh" }) {
+  const copy = getCopy();
+  const product = productById("identity-encounter");
+  const editions = product.editions ?? [];
+  const english = copy.identity.english;
+  const chinese = copy.identity.chinese;
+
+  return (
+    <>
+      <JsonLd
+        data={breadcrumb([
+          { name: "Home", path: "/" },
+          { name: "Resources", path: "/resources" },
+          { name: "Spiritual Resources", path: "/resources/spiritual" },
+          { name: copy.identity.page.fields.h1 || "Identity Encounter", path: lang === "zh" ? `${base}/zh` : base },
+        ])}
+      />
+      <header className="border-b border-line bg-[#f3ebe1]">
+        <div className="mx-auto max-w-3xl px-5 py-16 md:py-20">
+          <p className="font-sans text-sm text-olive-deep">
+            <Link href="/resources/spiritual" className="underline-offset-4 hover:underline">
+              Spiritual resources
+            </Link>
+          </p>
+          <h1 className="mt-4 font-serif text-5xl font-medium md:text-6xl">{copy.identity.page.fields.h1}</h1>
+          <p className="mt-4 text-xl leading-relaxed text-ink/80">{copy.identity.page.fields.subtitle}</p>
+          <nav aria-label="Language" className="mt-8 flex gap-3 font-sans text-sm">
+            {editions.map((edition) => {
+              const href = edition.lang === "zh" ? `${base}/zh` : base;
+              const current = edition.lang === lang;
+              return (
+                <Link
+                  key={edition.lang}
+                  href={href}
+                  hrefLang={edition.lang === "zh" ? "zh-Hans" : "en"}
+                  aria-current={current ? "page" : undefined}
+                  className={`px-4 py-2 ${current ? "bg-ink text-cream" : "border border-line bg-cream"}`}
+                >
+                  {edition.label}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      </header>
+
+      <div className="mx-auto grid max-w-3xl gap-12 px-5 py-16">
+        <article className={lang === "en" ? "border-l-2 border-gold pl-6" : "pl-6"}>
+          <h2 className="font-serif text-4xl font-medium">{english.heading}</h2>
+          {english.paragraphs.map((paragraph) => (
+            <p key={paragraph.slice(0, 24)} className="mt-4 text-lg leading-relaxed">
+              <RichText text={paragraph} />
+            </p>
+          ))}
+          {editions.find((edition) => edition.lang === "en")?.status === "coming-soon" && english.fields["status line"] ? (
+            <p className="mt-4 leading-relaxed text-ink/80">{english.fields["status line"]}</p>
+          ) : null}
+          {english.fields.button ? (
+            <div className="mt-6">
+              <ContactLink>{english.fields.button}</ContactLink>
+            </div>
+          ) : null}
+        </article>
+
+        <article lang="zh-Hans" className={lang === "zh" ? "border-l-2 border-gold pl-6" : "pl-6"}>
+          <h2 className="font-serif text-4xl font-medium">{editions.find((edition) => edition.lang === "zh")?.label || "中文"}</h2>
+          {chinese.fields["English line"] ? <p className="mt-4 leading-relaxed">{chinese.fields["English line"]}</p> : null}
+          {chinese.fields["Chinese line"] ? <p className="mt-3 text-xl leading-relaxed">{chinese.fields["Chinese line"]}</p> : null}
+          {chinese.fields.button ? (
+            <div className="mt-6">
+              <ContactLink>{chinese.fields.button}</ContactLink>
+            </div>
+          ) : null}
+        </article>
+      </div>
+    </>
+  );
+}

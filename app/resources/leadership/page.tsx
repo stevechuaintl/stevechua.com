@@ -1,13 +1,15 @@
-import { LeadershipResources } from "@/components/leadership-resources";
+import { ResourceIndex } from "@/components/leadership-resources";
+import { getCopy } from "@/lib/copy";
 import { pageMeta } from "@/lib/seo";
+
+const copy = getCopy();
 
 export const metadata = pageMeta({
   title: "Leadership Resources",
-  description:
-    "Leadership resources from Steve Chua: the Thinking Wavelength Assessment, the podcast, and the YouTube channel.",
+  description: copy.resources.intro,
   path: "/resources/leadership",
 });
 
 export default function LeadershipResourcesPage() {
-  return <LeadershipResources canonicalPath="/resources/leadership" />;
+  return <ResourceIndex active="leadership" path="/resources/leadership" />;
 }

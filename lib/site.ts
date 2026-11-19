@@ -37,10 +37,13 @@ export type Product = {
   billing?: string;
   purchase?: {
     type?: string;
-    env?: string;
-    fallback?: string;
     label?: string;
+    buttons?: { label: string; href: string }[];
+    buyDirect?: { enabled?: boolean };
   };
+  currency?: string;
+  status?: string;
+  editions?: { lang: string; label: string; status: string }[];
 };
 
 export const products = productsJson as Product[];

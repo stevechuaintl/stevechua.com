@@ -1,60 +1,84 @@
 import Image from "next/image";
+import { BuyDirect } from "@/components/BuyDirect";
 import { JsonLd, breadcrumb } from "@/components/json-ld";
-import { publicLink } from "@/lib/commerce";
+import { LiteYouTube } from "@/components/lite-youtube";
+import { RichText } from "@/components/rich-text";
 import { ButtonLink, Kicker } from "@/components/ui";
+import { formatUsd } from "@/lib/commerce";
+import { getCopy, imagePath } from "@/lib/copy";
 import { pageMeta } from "@/lib/seo";
 import { absoluteUrl, personJsonLd, productById, testimonials } from "@/lib/site";
 
+const copy = getCopy();
+const audio = productById("free-to-be-me-audiobook");
+const cover = audio.cover || "/images/book/free-to-be-me-audiobook-cover.jpg";
+
 export const metadata = pageMeta({
-  title: "Free To Be Me",
-  description:
-    "Free To Be Me: Unlocking All You Were Created To Be, by Steve Chua and Barbara Chua. The book, the audiobook narrated by Steve, and a free listening prayer meditation.",
+  title: copy.book.page.fields.h1 || "Free To Be Me",
+  description: copy.book.about.paragraphs[0] || "",
   path: "/resources/spiritual/free-to-be-me",
-  image: "/images/book/free-to-be-me-audiobook-cover.jpg",
+  image: cover,
 });
 
+function isoDuration(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  const hours = value.match(/(\d+)\s*hrs?/);
+  const mins = value.match(/(\d+)\s*mins?/);
+  if (!hours) return undefined;
+  return `PT${hours[1]}H${mins?.[1] ?? "0"}M`;
+}
+
+function youtubeId(url: string | undefined): string {
+  return url?.match(/embed\/([\w-]+)/)?.[1] || "";
+}
+
 export default function FreeToBeMePage() {
-  const audio = productById("free-to-be-me-audiobook");
-  const book = productById("free-to-be-me-book");
-  const audioLink = publicLink(audio.purchase?.env);
+  const printed = productById("free-to-be-me-book");
   const meditation = productById("listening-prayer-meditation");
+  const videoId = youtubeId(meditation.youtube);
+  const signature = imagePath(copy.book.note.fields.signature || "/images/net/stevesig.png");
+  const buttons = audio.purchase?.buttons ?? [];
 
   const bookSchema = {
     "@context": "https://schema.org",
     "@type": "Book",
     name: "Free To Be Me: Unlocking All You Were Created To Be",
     url: absoluteUrl("/resources/spiritual/free-to-be-me"),
-    image: absoluteUrl(audio.cover || "/images/book/free-to-be-me-audiobook-cover.jpg"),
-    author: [
-      { "@id": personJsonLd["@id"] },
-      { "@type": "Person", name: "Barbara Chua", url: "https://www.barbarachua.com" },
-    ],
+    image: absoluteUrl(cover),
+    author: (audio.authors ?? ["Steve Chua", "Barbara Chua"]).map((name) =>
+      name === "Steve Chua" ? { "@id": personJsonLd["@id"] } : { "@type": "Person", name, url: "https://www.barbarachua.com" },
+    ),
     workExample: [
       {
         "@type": "Audiobook",
         name: audio.title,
         bookFormat: "https://schema.org/AudiobookFormat",
-        readBy: { "@type": "Person", name: "Steve Chua" },
-        duration: "PT8H29M",
+        readBy: { "@type": "Person", name: audio.narrator || "Steve Chua" },
+        duration: isoDuration(audio.duration),
         datePublished: audio.audibleReleaseDate,
         url: audio.audibleUrl,
-        identifier: {
-          "@type": "PropertyValue",
-          propertyID: "ASIN",
-          value: audio.audibleAsin,
-        },
+        identifier: audio.audibleAsin
+          ? { "@type": "PropertyValue", propertyID: "ASIN", value: audio.audibleAsin }
+          : undefined,
+        offers:
+          audio.price != null
+            ? {
+                "@type": "Offer",
+                price: audio.price,
+                priceCurrency: audio.currency || "USD",
+                url: audio.audibleUrl,
+              }
+            : undefined,
       },
       {
         "@type": "Book",
         name: "Free To Be Me",
         bookFormat: "https://schema.org/Paperback",
-        datePublished: book.published,
-        url: book.url,
-        identifier: {
-          "@type": "PropertyValue",
-          propertyID: "ASIN",
-          value: book.amazonAsin,
-        },
+        datePublished: printed.published,
+        url: printed.url,
+        identifier: printed.amazonAsin
+          ? { "@type": "PropertyValue", propertyID: "ASIN", value: printed.amazonAsin }
+          : undefined,
       },
     ],
   };
@@ -74,7 +98,7 @@ export default function FreeToBeMePage() {
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-12 md:py-20">
           <div className="md:col-span-5">
             <Image
-              src="/images/book/free-to-be-me-audiobook-cover.jpg"
+              src={cover}
               alt="Cover of the Free To Be Me audiobook by Steve and Barbara Chua"
               width={500}
               height={500}
@@ -83,64 +107,48 @@ export default function FreeToBeMePage() {
             />
           </div>
           <div className="md:col-span-7">
-            <Kicker>Book & audiobook</Kicker>
-            <h1 className="mt-4 font-serif text-5xl leading-tight font-medium md:text-6xl">
-              Free To Be Me
-            </h1>
-            <p className="mt-3 font-sans text-sm tracking-wide text-taupe-deep">
-              Unlocking All You Were Created To Be · Steve Chua and Barbara Chua
-            </p>
-            <p className="mt-6 text-lg leading-relaxed text-ink/80">
-              Do you believe there is more to your life than you are experiencing? Are you held back
-              by internal voices of doubt and fear? Steve shares transformative truths from his life
-              and career: your true identity is the key to unlocking your destiny.
-            </p>
+            <Kicker>Book and audiobook</Kicker>
+            <h1 className="mt-4 font-serif text-5xl leading-tight font-medium md:text-6xl">{copy.book.page.fields.h1}</h1>
+            <p className="mt-3 font-serif text-2xl text-ink/80">{copy.book.page.fields.subtitle}</p>
+            <p className="mt-3 font-sans text-sm tracking-wide text-taupe-deep">{copy.book.page.fields.byline}</p>
+            {audio.price != null ? (
+              <p className="mt-6 font-serif text-4xl">{formatUsd(audio.price)}</p>
+            ) : null}
             <div className="mt-8 flex flex-wrap gap-3">
-              {audioLink && <ButtonLink href={audioLink}>Buy the audiobook</ButtonLink>}
-              {audio.audibleUrl && (
-                <ButtonLink href={audio.audibleUrl} tone={audioLink ? "ghost" : "gold"}>
-                  Listen on Audible
+              {buttons.map((button, index) => (
+                <ButtonLink key={button.href} href={button.href} tone={index === 0 ? "gold" : "ghost"}>
+                  {button.label}
                 </ButtonLink>
-              )}
-              {book.url && (
-                <ButtonLink href={book.url} tone="ghost">
-                  Buy the book on Amazon
-                </ButtonLink>
-              )}
+              ))}
             </div>
-            <p className="mt-4 font-sans text-sm text-ink/70">
-              Audiobook narrated by Steve Chua · {audio.duration}
-              {book.luluEbook ? (
-                <>
-                  {" "}
-                  ·{" "}
-                  <a className="underline" href={book.luluEbook}>
-                    Ebook on Lulu
-                  </a>
-                </>
-              ) : null}
-            </p>
+            <BuyDirect />
           </div>
         </div>
       </header>
 
       <section className="mx-auto max-w-3xl px-5 py-16">
-        <h2 className="font-serif text-4xl font-medium">A note from Steve</h2>
-        <p className="mt-6 text-lg leading-relaxed">
-          I wrote this book to share my journey of identity transformation and the discoveries I made
-          along the way. Through many challenges, I encountered God’s amazing kindness and grace,
-          which transformed my brokenness and redeemed that which was lost. The good news is that He
-          has restored my identity to its original design; He can do the same for you. I am excited
-          to take you on a journey to discover that you are so much more than you ever imagined as
-          you align with who God created you to be.
-        </p>
-        <Image
-          src="/images/net/stevesig.png"
-          alt="Steve Chua’s signature"
-          width={780}
-          height={436}
-          className="mt-6 h-auto w-48"
-        />
+        <h2 className="font-serif text-4xl font-medium">{copy.book.about.heading}</h2>
+        <div className="mt-6 space-y-4 text-lg leading-relaxed">
+          {copy.book.about.paragraphs.map((paragraph) => (
+            <p key={paragraph.slice(0, 24)}>
+              <RichText text={paragraph} />
+            </p>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-3xl px-5 py-16">
+          <h2 className="font-serif text-4xl font-medium">{copy.book.note.heading}</h2>
+          <div className="mt-6 space-y-4 text-lg leading-relaxed">
+            {copy.book.note.paragraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 24)}>
+                <RichText text={paragraph} />
+              </p>
+            ))}
+          </div>
+          <Image src={signature} alt="Signature of Steve Chua" width={780} height={436} className="mt-6 h-auto w-48" />
+        </div>
       </section>
 
       <section className="border-y border-line bg-cream">
@@ -163,24 +171,14 @@ export default function FreeToBeMePage() {
       <section id="meditation" className="scroll-mt-24">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2">
           <div>
-            <h2 className="font-serif text-4xl font-medium">{meditation.title}</h2>
-            <p className="mt-4 leading-relaxed text-ink/80">{meditation.description}</p>
-            <p className="mt-4 leading-relaxed text-ink/80">
-              Give yourself an uninterrupted hour and a half. It is best to soak in the meditation
-              and journal afterward.
-            </p>
+            <h2 className="font-serif text-4xl font-medium">{copy.book.meditation.heading}</h2>
+            {copy.book.meditation.paragraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 24)} className="mt-4 leading-relaxed text-ink/80">
+                <RichText text={paragraph} />
+              </p>
+            ))}
           </div>
-          {meditation.youtube && (
-            <div className="aspect-video bg-ink">
-              <iframe
-                className="h-full w-full"
-                src={meditation.youtube}
-                title="Free To Be Me: Listening Prayer Meditation"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
-          )}
+          {videoId ? <LiteYouTube id={videoId} title={meditation.title} /> : null}
         </div>
       </section>
     </>
