@@ -5,6 +5,8 @@ import { buttonClass } from "@/components/ui";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
+type Inquiry = { value: string; label: string };
+
 declare global {
   interface Window {
     turnstile?: {
@@ -18,10 +20,16 @@ export function ContactForm({
   submitLabel,
   success,
   siteKey,
+  inquiryTypes,
+  defaultInquiry,
+  languageNote,
 }: {
   submitLabel: string;
   success: string;
   siteKey: string;
+  inquiryTypes: Inquiry[];
+  defaultInquiry?: string;
+  languageNote: string;
 }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
@@ -29,6 +37,7 @@ export function ContactForm({
   const [token, setToken] = useState("");
   const widget = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
+  const preselected = inquiryTypes.some((item) => item.value === defaultInquiry) ? defaultInquiry : "";
 
   useEffect(() => {
     if (!siteKey || !widget.current) return;
@@ -73,6 +82,7 @@ export function ContactForm({
     setError("");
     const form = new FormData(event.currentTarget);
     form.set("startedAt", String(startedAt));
+    form.set("page", `${window.location.pathname}${window.location.search}`);
     if (token) form.set("turnstileToken", token);
     const response = await fetch("/api/contact", { method: "POST", body: form });
     const data = (await response.json()) as { error?: string; message?: string };
@@ -104,6 +114,24 @@ export function ContactForm({
         <input name="email" type="email" required autoComplete="email" className="border border-line bg-cream px-3 py-3" />
       </label>
       <label className="grid gap-2">
+        <span className="font-sans text-sm">Inquiry type</span>
+        <select
+          name="inquiryType"
+          required
+          defaultValue={preselected}
+          className="border border-line bg-cream px-3 py-3"
+        >
+          <option value="" disabled>
+            Select one
+          </option>
+          {inquiryTypes.map((item) => (
+            <option key={item.value} value={item.value}>
+              {item.label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="grid gap-2">
         <span className="font-sans text-sm">Message</span>
         <textarea name="message" rows={5} className="border border-line bg-cream px-3 py-3" />
       </label>
@@ -111,6 +139,7 @@ export function ContactForm({
       <button type="submit" disabled={status === "sending"} className={`${buttonClass("ink")} justify-self-start disabled:opacity-60`}>
         {status === "sending" ? "Sending…" : submitLabel}
       </button>
+      <p className="text-sm text-ink/70">{languageNote}</p>
       {status === "error" ? (
         <p className="text-sm" role="alert">
           {error}

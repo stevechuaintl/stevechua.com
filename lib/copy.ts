@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import testimonialsJson from "@/content/data/testimonials.json";
 
 export type CopySection = {
   heading: string;
@@ -95,8 +96,13 @@ export function parseCopy(filename: string): CopySection[] {
   return [preamble, ...sections];
 }
 
+function headingKey(value: string): string {
+  return value.replace(/^\d+\.\s*/, "").trim().toLowerCase();
+}
+
 export function section(sections: CopySection[], heading: string): CopySection {
-  const found = sections.find((item) => item.heading.toLowerCase().startsWith(heading.toLowerCase()));
+  const key = headingKey(heading);
+  const found = sections.find((item) => headingKey(item.heading).startsWith(key));
   if (!found) throw new Error(`Missing copy section "${heading}"`);
   return found;
 }
@@ -143,11 +149,26 @@ export function arrowLinks(value: string): { label: string; href: string }[] {
 export type Quote = { quote: string; attribution: string };
 
 function coachingQuotes(): Quote[] {
-  const raw = fs.readFileSync(path.join(process.cwd(), "content/copy/testimonials.md"), "utf8");
-  return [...raw.matchAll(/\d+\.\s+"([^"]+)"\s*\n\s*—\s*([^\n]+)/g)].map((match) => ({
-    quote: match[1].trim(),
-    attribution: match[2].trim(),
-  }));
+  const list = testimonialsJson.coaching_clients ?? [];
+  return list
+    .filter((item) => item.quote && item.attribution)
+    .map((item) => ({ quote: item.quote, attribution: item.attribution }));
+}
+
+export function buttonLabel(value: string | undefined, fallback = "Contact Steve"): string {
+  const cleaned = (value ?? "").replace(/\s*\(.*$/, "").trim();
+  return cleaned || fallback;
+}
+
+export function titledItem(item: string): { title: string; body: string; href?: string } {
+  const href = item.match(/→\s*(\/[A-Za-z0-9/_\-#?=&%.]+|https?:\/\/\S+)/)?.[1];
+  const cleaned = item.replace(/→\s*\S+/g, "").trim();
+  const match = cleaned.match(/^\*\*(.+?)\*\*:?\s*(.*)$/);
+  return {
+    title: (match?.[1] ?? cleaned).replace(/[.:]\s*$/, ""),
+    body: (match?.[2] ?? "").trim(),
+    href,
+  };
 }
 
 export function getCopy() {
@@ -161,6 +182,8 @@ export function getCopy() {
   const book = parseCopy("free-to-be-me.md");
   const identity = parseCopy("identity-encounter.md");
   const faith = parseCopy("faith.md");
+  const speaking = parseCopy("speaking.md");
+  const media = parseCopy("media.md");
 
   return {
     sitewide: {
@@ -171,13 +194,16 @@ export function getCopy() {
       cta: field(sitewide, "Primary CTA", "label"),
       metaDescription: section(sitewide, "Default meta description").paragraphs[0] ?? "",
       confidentiality: section(sitewide, "Testimonial confidentiality note").paragraphs.join(" "),
+      translationNote: section(sitewide, "Language note").paragraphs.join(" "),
     },
     home: {
       hero: section(home, "Hero"),
       identity: section(home, "Identity-first leadership"),
+      inquiry: section(home, "How Steve works"),
       heart: section(home, "Heart culture"),
       articlesHeading: field(home, "Featured articles", "heading"),
-      focusesHeading: section(home, "Coaching focuses").heading,
+      focusesHeading: "Coaching focuses",
+      books: section(home, "Books"),
       closing: section(home, "Closing CTA"),
     },
     coaching: {
@@ -193,9 +219,9 @@ export function getCopy() {
     contact: {
       title: field(contact, "Contact", "h1"),
       body: field(contact, "Contact", "body"),
-      submit: field(contact, "Contact", "submit"),
-      success: field(contact, "Contact", "success"),
-      closing: field(contact, "Contact", "closing"),
+      submit: field(contact, "Form fields", "submit"),
+      success: field(contact, "Form fields", "success"),
+      closing: field(contact, "Form fields", "closing"),
     },
     podcast: section(podcast, "Podcast"),
     resources: {
@@ -221,6 +247,21 @@ export function getCopy() {
       book: section(faith, "Free To Be Me"),
       identity: section(faith, "Identity Encounter"),
       articles: section(faith, "Articles"),
+    },
+    speaking: {
+      eyebrow: field(speaking, "Speaking", "eyebrow"),
+      title: field(speaking, "Speaking", "h1"),
+      intro: field(speaking, "Speaking", "intro"),
+      button: field(speaking, "Speaking", "button"),
+      topics: section(speaking, "Topics"),
+      formats: section(speaking, "Formats"),
+      hear: section(speaking, "Hear Steve"),
+      cta: section(speaking, "CTA"),
+    },
+    media: {
+      title: field(media, "Media", "h1"),
+      intro: field(media, "Media", "intro"),
+      cta: section(media, "CTA"),
     },
   };
 }

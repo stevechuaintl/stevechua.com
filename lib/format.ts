@@ -24,6 +24,22 @@ export function xmlEscape(value: string): string {
     .replace(/"/g, "&quot;");
 }
 
+export function audibleLabel(releaseDate: string, now = new Date()): string {
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Los_Angeles",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+  if (today >= releaseDate) return "Now on Audible";
+  const [, month, day] = releaseDate.split("-").map(Number);
+  const monthName = new Date(Date.UTC(2000, (month || 1) - 1, day || 1)).toLocaleDateString("en-US", {
+    month: "long",
+    timeZone: "UTC",
+  });
+  return `New on Audible ${monthName} ${day}`;
+}
+
 export function stripHtml(value: string): string {
   return value
     .replace(/<[^>]+>/g, " ")

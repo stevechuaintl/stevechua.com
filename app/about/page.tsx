@@ -1,24 +1,27 @@
-import Image from "next/image";
 import { ContactLink } from "@/components/contact-provider";
 import { JsonLd, breadcrumb } from "@/components/json-ld";
+import { Portrait } from "@/components/portrait";
 import { RichText } from "@/components/rich-text";
 import { Kicker } from "@/components/ui";
-import { getCopy, imagePaths } from "@/lib/copy";
+import { buttonLabel, getCopy } from "@/lib/copy";
 import { pageMeta } from "@/lib/seo";
+import { headshot } from "@/lib/site";
 
 const copy = getCopy();
-const photos = imagePaths(copy.aboutPhotos.fields.Primary || "");
-const primary = photos[0] || "/images/net/_G0A5537.jpeg";
-const secondary = photos[1] || "";
 
 export const metadata = pageMeta({
   title: "About",
   description: copy.about.paragraphs[0] || copy.sitewide.metaDescription,
   path: "/about",
-  image: primary,
+  image: headshot.src,
 });
 
 export default function AboutPage() {
+  const familyAt = copy.about.paragraphs.findIndex((paragraph) => /barbara|life as one/i.test(paragraph));
+  const splitAt = familyAt === -1 ? copy.about.paragraphs.length : familyAt;
+  const lead = copy.about.paragraphs.slice(0, splitAt);
+  const family = copy.about.paragraphs.slice(splitAt);
+
   return (
     <>
       <JsonLd
@@ -39,42 +42,41 @@ export default function AboutPage() {
 
       <section className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-12 md:py-24">
         <div className="md:col-span-5">
-          <Image
-            src={primary}
-            alt="Portrait of Steve Chua"
-            width={2500}
-            height={1674}
-            className="h-auto w-full object-cover"
-            priority
-          />
+          <Portrait image={headshot} priority sizes="(min-width: 768px) 420px, 100vw" className="aspect-[4/5] w-full" />
         </div>
         <div className="md:col-span-7">
           <div className="max-w-xl space-y-5 text-lg leading-relaxed">
-            {copy.about.paragraphs.map((paragraph) => (
+            {lead.map((paragraph) => (
               <p key={paragraph.slice(0, 32)}>
                 <RichText text={paragraph} />
               </p>
             ))}
           </div>
-          {copy.about.fields.closing ? (
-            <p className="mt-8 font-serif text-3xl">{copy.about.fields.closing}</p>
-          ) : null}
-          <div className="mt-8">
-            <ContactLink>{copy.about.fields.button}</ContactLink>
-          </div>
         </div>
       </section>
 
-      {secondary ? (
+      {family.length > 0 ? (
         <section className="border-t border-line">
-          <div className="mx-auto max-w-6xl px-5 py-16">
-            <Image
-              src={secondary}
-              alt="Steve Chua in a coaching conversation"
-              width={640}
-              height={431}
-              className="h-auto w-full max-w-3xl object-cover"
-            />
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-12">
+            <div className="md:col-span-5">
+              <Portrait
+                image={headshot.couple}
+                sizes="(min-width: 768px) 420px, 100vw"
+                className="aspect-[4/5] w-full"
+                position="50% 20%"
+              />
+            </div>
+            <div className="max-w-xl space-y-5 text-lg leading-relaxed md:col-span-7">
+              {family.map((paragraph) => (
+                <p key={paragraph.slice(0, 32)}>
+                  <RichText text={paragraph} />
+                </p>
+              ))}
+              {copy.about.fields.closing ? <p className="font-serif text-3xl">{copy.about.fields.closing}</p> : null}
+              <div>
+                <ContactLink inquiryType="one-on-one-coaching">{buttonLabel(copy.about.fields.button)}</ContactLink>
+              </div>
+            </div>
           </div>
         </section>
       ) : null}

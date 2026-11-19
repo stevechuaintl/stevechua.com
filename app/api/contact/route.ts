@@ -1,16 +1,20 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { inquiryTypes } from "@/lib/site";
 
 const buckets = new Map<string, { count: number; reset: number }>();
 const WINDOW_MS = 10 * 60 * 1000;
 const LIMIT = 5;
 const MIN_MS = 3000;
+const INQUIRY_VALUES = inquiryTypes.map((item) => item.value) as [string, ...string[]];
 
 const schema = z.object({
   firstName: z.string().trim().min(1).max(80),
   lastName: z.string().trim().min(1).max(80),
   email: z.string().trim().email().max(200),
   message: z.string().trim().max(4000),
+  inquiryType: z.enum(INQUIRY_VALUES),
+  page: z.string().trim().max(300).optional(),
   startedAt: z.coerce.number().finite(),
   turnstileToken: z.string().max(2048).optional(),
 });
@@ -28,6 +32,12 @@ function limited(ip: string): boolean {
 
 function urlCount(value: string): number {
   return value.match(/https?:\/\/|www\./gi)?.length ?? 0;
+}
+
+function pagePath(value: string | undefined): string {
+  if (!value || !value.startsWith("/") || value.startsWith("//")) return "";
+  if (!/^\/[A-Za-z0-9/_\-?#=&%.]*$/.test(value)) return "";
+  return value;
 }
 
 async function turnstileOk(token: string | undefined, ip: string): Promise<boolean> {
@@ -70,6 +80,8 @@ export async function POST(request: Request) {
     lastName: form.get("lastName"),
     email: form.get("email"),
     message: String(form.get("message") || ""),
+    inquiryType: form.get("inquiryType"),
+    page: String(form.get("page") || "") || undefined,
     startedAt: form.get("startedAt"),
     turnstileToken: String(form.get("turnstileToken") || "") || undefined,
   });
@@ -88,11 +100,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Please complete the check and try again." }, { status: 400 });
   }
 
+  const inquiry = inquiryTypes.find((item) => item.value === data.inquiryType);
+  const label = inquiry?.label ?? data.inquiryType;
+  const sentFrom = pagePath(data.page);
+
   const key = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
   const from = process.env.CONTACT_FROM_EMAIL;
   if (!key || !to || !from) {
     console.info("contact accepted without mail transport", {
+      inquiryType: data.inquiryType,
       firstName: data.firstName,
       lastName: data.lastName,
       email: data.email,
@@ -111,8 +128,17 @@ export async function POST(request: Request) {
       from,
       to: [to],
       reply_to: data.email,
-      subject: `Contact from ${data.firstName} ${data.lastName}`.slice(0, 180),
-      text: `First name: ${data.firstName}\nLast name: ${data.lastName}\nEmail: ${data.email}\n\n${data.message}`,
+      subject: `Website inquiry: ${label} — ${data.firstName} ${data.lastName}`.slice(0, 180),
+      text: [
+        `Inquiry type: ${label}`,
+        `Name: ${data.firstName} ${data.lastName}`,
+        `Email: ${data.email}`,
+        sentFrom ? `Page: ${sentFrom}` : "",
+        "",
+        data.message,
+      ]
+        .filter((line, index, lines) => line !== "" || lines[index - 1] !== "")
+        .join("\n"),
     }),
   });
 

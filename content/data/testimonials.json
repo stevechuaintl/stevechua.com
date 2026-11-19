@@ -36,14 +36,7 @@
     {
       "quote": "Steve has helped me discover what it means to grow from being a manager of an organization to becoming a leader in my industry. Over the past few years, Steve has coached me to bring the best out of my team by bringing the best out in me. He has been an incredibly helpful sounding board when I have faced challenges both personally and professionally.",
       "attribution": "Executive Director, Technology Company"
-    },
-    {
-      "quote": "Executive coaching with Steve Chua has been transformative for my leadership journey and the development of our organization. I have a greater sense of purpose and clarity in both my personal and professional life that has in turn impacted everyone around me.",
-      "attribution": "CEO, Non-profit Organization"
-    },
-    {
-      "quote": "I worked closely with Steve during a complicated sale of my business to a publicly listed company. Steve’s insight and guidance was invaluable towards a very successful conclusion. His knowledge, wisdom and structured coaching are simply extraordinary. I cannot recommend Steve enough.",
-      "attribution": "Regional Managing Director, Project Management Firm"
     }
-  ]
+  ],
+  "_coachingNote": "Data list: add more {quote, attribution} objects to coaching_clients later. Title only; no names, photos or logos. Render with the confidentiality note."
 }

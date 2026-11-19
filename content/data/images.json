@@ -1,5 +1,71 @@
 [
  {
+  "path": "/images/steve-headshot.jpg",
+  "webp": "/images/steve-headshot.webp",
+  "from": "Steve's high-res photos, Drive folder 'High-Res Headshots (Nov 19)' c5ef5a29cf844412833cb005318e242b.jpg (2400x3000)",
+  "size": [
+   1200,
+   1500
+  ],
+  "alt": "Steve Chua, executive life and leadership coach",
+  "role": "PRIMARY headshot, 4:5 portrait (grey suit, black background): home hero + About"
+ },
+ {
+  "path": "/images/steve-headshot-square.jpg",
+  "webp": "/images/steve-headshot-square.webp",
+  "from": "Steve's high-res photos, Drive folder 'High-Res Headshots (Nov 19)' c5ef5a29cf844412833cb005318e242b.jpg",
+  "size": [
+   800,
+   800
+  ],
+  "alt": "Steve Chua",
+  "role": "Square face-and-shoulders crop: small or circular slots (cards, author bylines, media headshot thumb, OG fallback)"
+ },
+ {
+  "path": "/images/steve-alt-1.jpg",
+  "webp": "/images/steve-alt-1.webp",
+  "from": "Steve's high-res photos, Drive folder 'High-Res Headshots (Nov 19)' IMG_6950.JPG",
+  "size": [
+   857,
+   1200
+  ],
+  "alt": "Steve Chua smiling in a cream jacket against a blue backdrop",
+  "role": "Alternate portrait (optional: Speaking or Media)"
+ },
+ {
+  "path": "/images/steve-alt-2.jpg",
+  "webp": "/images/steve-alt-2.webp",
+  "from": "Steve's high-res photos, Drive folder 'High-Res Headshots (Nov 19)' 05608e1a5a5c4440ba51beb0f06ea0d6.jpg",
+  "size": [
+   960,
+   1200
+  ],
+  "alt": "Steve Chua seated in a light blue shirt",
+  "role": "Alternate portrait, relaxed (optional: Coaching or Contact)"
+ },
+ {
+  "path": "/images/steve-couple-1.jpg",
+  "webp": "/images/steve-couple-1.webp",
+  "from": "Steve's high-res photos, Drive folder 'High-Res Headshots (Nov 19)' 2b9c9e434c62484caaf7aa112e1ca3a9.jpg",
+  "size": [
+   1280,
+   1600
+  ],
+  "alt": "Steve Chua with his wife",
+  "role": "Couple photo (formal studio): About, next to the family/ministry paragraph"
+ },
+ {
+  "path": "/images/steve-couple-2.jpg",
+  "webp": "/images/steve-couple-2.webp",
+  "from": "Steve's high-res photos, Drive folder 'High-Res Headshots (Nov 19)' 0f1393a113a144dd811c564aafbe4e2f.jpg",
+  "size": [
+   1280,
+   1600
+  ],
+  "alt": "Steve Chua with his wife",
+  "role": "Couple photo (casual studio): optional on Media, or /faith"
+ },
+ {
   "path": "/images/net/72f9767d-shutterstock_687861598.jpg",
   "from": "stevechua.net",
   "size": [
@@ -312,7 +378,7 @@
    2500,
    1674
   ],
-  "role": "Steve headshot, suit, wood door (primary portrait)"
+  "role": "Steve headshot, suit, wood door (primary portrait) (superseded as primary by /images/steve-headshot.jpg)"
  },
  {
   "path": "/images/net/aaaaYoung-green-leaves-growing-in-forest-1262211.jpg",

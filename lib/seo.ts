@@ -5,7 +5,7 @@ export function pageMeta({
   title,
   description,
   path,
-  image = "/images/net/_G0A5537.jpeg",
+  image = "/images/steve-headshot.jpg",
   noindex = false,
   type = "website",
   absolute = false,

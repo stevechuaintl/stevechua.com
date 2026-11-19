@@ -1,8 +1,9 @@
 import { ContactForm } from "@/components/contact-form";
 import { JsonLd, breadcrumb } from "@/components/json-ld";
+import { Portrait } from "@/components/portrait";
 import { getCopy } from "@/lib/copy";
 import { pageMeta } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { inquiryByValue, inquiryTypes, shotByPath, site } from "@/lib/site";
 
 const copy = getCopy();
 
@@ -19,8 +20,11 @@ const socials = [
   ["Facebook", site.social.facebook],
 ] as const;
 
-export default function ContactPage() {
+export default async function ContactPage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
+  const params = await searchParams;
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
+  const selected = inquiryByValue(params.type)?.value;
+  const alt = shotByPath("/images/steve-alt-2.jpg");
 
   return (
     <>
@@ -38,9 +42,17 @@ export default function ContactPage() {
       </header>
       <section className="mx-auto grid max-w-6xl gap-16 px-5 py-16 md:grid-cols-2">
         <div className="relative">
-          <ContactForm submitLabel={copy.contact.submit} success={copy.contact.success} siteKey={siteKey} />
+          <ContactForm
+            submitLabel={copy.contact.submit}
+            success={copy.contact.success}
+            siteKey={siteKey}
+            inquiryTypes={inquiryTypes}
+            defaultInquiry={selected}
+            languageNote={site.languages.note}
+          />
         </div>
         <div>
+          <Portrait image={alt} sizes="(min-width: 768px) 360px, 100vw" className="mb-8 aspect-[4/5] w-full max-w-sm" />
           <p className="font-serif text-3xl leading-snug">{copy.contact.closing}</p>
           <ul className="mt-8 space-y-2">
             {socials.map(([label, href]) => (

@@ -4,7 +4,9 @@ import { createContext, useContext, useEffect, useId, useRef, useState } from "r
 import { ContactForm } from "@/components/contact-form";
 import { buttonClass } from "@/components/ui";
 
-type ContactContextValue = { open: () => void };
+type Inquiry = { value: string; label: string };
+
+type ContactContextValue = { open: (inquiryType?: string) => void };
 
 const ContactContext = createContext<ContactContextValue>({ open: () => {} });
 
@@ -17,22 +19,25 @@ export function ContactLink({
   tone = "gold",
   className = "",
   onOpen,
+  inquiryType,
 }: {
   children: React.ReactNode;
   tone?: "gold" | "ink" | "ghost" | "cream";
   className?: string;
   onOpen?: () => void;
+  inquiryType?: string;
 }) {
   const { open } = useContact();
+  const href = inquiryType ? `/contact?type=${encodeURIComponent(inquiryType)}` : "/contact";
   return (
     <a
-      href="/contact"
+      href={href}
       className={`${buttonClass(tone)} ${className}`}
       aria-haspopup="dialog"
       onClick={(event) => {
         event.preventDefault();
         onOpen?.();
-        open();
+        open(inquiryType);
       }}
     >
       {children}
@@ -44,6 +49,7 @@ export function ContactButton(props: {
   children: React.ReactNode;
   tone?: "gold" | "ink" | "ghost" | "cream";
   className?: string;
+  inquiryType?: string;
 }) {
   return <ContactLink {...props} />;
 }
@@ -53,21 +59,27 @@ export function ContactProvider({
   success,
   submitLabel,
   siteKey,
+  inquiryTypes,
+  languageNote,
   children,
 }: {
   label: string;
   success: string;
   submitLabel: string;
   siteKey: string;
+  inquiryTypes: Inquiry[];
+  languageNote: string;
   children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const [inquiryType, setInquiryType] = useState<string | undefined>();
   const titleId = useId();
   const dialog = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
 
-  function show() {
+  function show(type?: string) {
     opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setInquiryType(type);
     setOpen(true);
   }
 
@@ -135,7 +147,15 @@ export function ContactProvider({
               </button>
             </div>
             <div className="relative mt-6">
-              <ContactForm submitLabel={submitLabel} success={success} siteKey={siteKey} />
+              <ContactForm
+                key={inquiryType ?? "none"}
+                submitLabel={submitLabel}
+                success={success}
+                siteKey={siteKey}
+                inquiryTypes={inquiryTypes}
+                defaultInquiry={inquiryType}
+                languageNote={languageNote}
+              />
             </div>
           </div>
         </div>

@@ -7,7 +7,9 @@ export const revalidate = 3600;
 const STATIC_PATHS = [
   "/",
   "/coaching",
+  "/speaking",
   "/about",
+  "/media",
   "/podcast",
   "/blog",
   "/faith",

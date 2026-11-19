@@ -10,8 +10,22 @@
       "href": "/coaching"
     },
     {
+      "label": "Speaking",
+      "href": "/speaking"
+    },
+    {
       "label": "About",
-      "href": "/about"
+      "href": "/about",
+      "children": [
+        {
+          "label": "About Steve",
+          "href": "/about"
+        },
+        {
+          "label": "Media",
+          "href": "/media"
+        }
+      ]
     },
     {
       "label": "Podcast",
@@ -24,10 +38,6 @@
     {
       "label": "Resources",
       "href": "/resources"
-    },
-    {
-      "label": "Contact",
-      "href": "/contact"
     }
   ],
   "navCta": {
@@ -51,6 +61,14 @@
     {
       "label": "Contact",
       "href": "/contact"
+    },
+    {
+      "label": "Speaking",
+      "href": "/speaking"
+    },
+    {
+      "label": "Media",
+      "href": "/media"
     }
   ],
   "glass": {
@@ -121,8 +139,80 @@
   },
   "contact": {
     "toEmailEnv": "CONTACT_TO_EMAIL",
-    "currentDestination": "stevechua@stevechuaintl.com",
-    "futureDestination": "steve@stevechua.net (after a Google Workspace account exists)",
-    "newsletter": "none (tool TBD)"
+    "currentDestination": "stevechuaintl@gmail.com",
+    "note": "Set on Vercel only; never hard-code. Replaces stevechua@stevechuaintl.com (2026-11-19).",
+    "newsletter": "none (tool TBD)",
+    "inquiryTypes": [
+      {
+        "value": "one-on-one-coaching",
+        "label": "One-on-One Coaching"
+      },
+      {
+        "value": "small-group",
+        "label": "Small Group"
+      },
+      {
+        "value": "workshops",
+        "label": "Workshops"
+      },
+      {
+        "value": "speaking",
+        "label": "Seminar & Conference Speaking"
+      }
+    ]
+  },
+  "navNote": "Contact is reached through the header 'Contact Steve' button (opens the modal), with /contact in the footer. Media sits under the About dropdown and in the footer.",
+  "headshot": {
+    "src": "/images/steve-headshot.jpg",
+    "webp": "/images/steve-headshot.webp",
+    "width": 1200,
+    "height": 1500,
+    "aspect": "4:5",
+    "alt": "Steve Chua, executive life and leadership coach",
+    "square": {
+      "src": "/images/steve-headshot-square.jpg",
+      "webp": "/images/steve-headshot-square.webp",
+      "width": 800,
+      "height": 800,
+      "alt": "Steve Chua"
+    },
+    "couple": {
+      "src": "/images/steve-couple-1.jpg",
+      "webp": "/images/steve-couple-1.webp",
+      "width": 1280,
+      "height": 1600,
+      "alt": "Steve Chua with his wife"
+    },
+    "coupleMedia": {
+      "src": "/images/steve-couple-2.jpg",
+      "webp": "/images/steve-couple-2.webp",
+      "width": 1280,
+      "height": 1600,
+      "alt": "Steve Chua with his wife"
+    }
+  },
+  "languages": {
+    "priority": "nice-to-have",
+    "locales": [
+      {
+        "code": "en",
+        "label": "English"
+      },
+      {
+        "code": "zh-CN",
+        "label": "中文"
+      },
+      {
+        "code": "es",
+        "label": "Español"
+      },
+      {
+        "code": "ko",
+        "label": "한국어"
+      }
+    ],
+    "method": "machine translation",
+    "enabled": true,
+    "note": "Coaching sessions are conducted in English."
   }
 }

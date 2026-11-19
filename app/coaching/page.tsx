@@ -1,23 +1,25 @@
-import Image from "next/image";
 import { ContactLink } from "@/components/contact-provider";
 import { JsonLd, breadcrumb } from "@/components/json-ld";
+import { Portrait } from "@/components/portrait";
 import { RichText } from "@/components/rich-text";
 import { Testimonials } from "@/components/testimonials";
 import { Kicker } from "@/components/ui";
-import { anchorId, arrowLinks, getCopy, imagePaths } from "@/lib/copy";
+import { anchorId, arrowLinks, buttonLabel, getCopy } from "@/lib/copy";
 import { pageMeta } from "@/lib/seo";
+import { shotByPath } from "@/lib/site";
 
 const copy = getCopy();
+const photo = shotByPath("/images/steve-alt-2.jpg");
+const COACHING = "one-on-one-coaching";
 
 export const metadata = pageMeta({
   title: "Coaching",
   description: copy.coaching.intro.fields.body || copy.sitewide.metaDescription,
   path: "/coaching",
-  image: imagePaths(copy.aboutPhotos.fields.Primary || "")[1] || "/images/net/IMG_2692.jpeg",
+  image: photo.src,
 });
 
 export default function CoachingPage() {
-  const photo = imagePaths(copy.aboutPhotos.fields.Primary || "")[1] || "/images/net/IMG_2692.jpeg";
   const insightLink = arrowLinks(copy.coaching.insight.fields.link || "")[0];
 
   return (
@@ -39,17 +41,10 @@ export default function CoachingPage() {
               <RichText text={copy.coaching.intro.fields.body || ""} />
             </p>
             <div className="mt-8">
-              <ContactLink>{copy.coaching.intro.fields.button}</ContactLink>
+              <ContactLink inquiryType={COACHING}>{buttonLabel(copy.coaching.intro.fields.button)}</ContactLink>
             </div>
           </div>
-          <Image
-            src={photo}
-            alt="Steve Chua in a coaching conversation"
-            width={640}
-            height={431}
-            className="h-auto w-full object-cover"
-            priority
-          />
+          <Portrait image={photo} priority sizes="(min-width: 768px) 480px, 100vw" className="aspect-[4/5] w-full" />
         </div>
       </header>
 
@@ -104,7 +99,7 @@ export default function CoachingPage() {
             </p>
           ) : null}
         </div>
-        <Image src={photo} alt="Steve Chua coaching" width={640} height={431} className="h-auto w-full object-cover" />
+        <Portrait image={photo} sizes="(min-width: 768px) 480px, 100vw" className="aspect-[4/5] w-full" />
       </section>
 
       <section className="border-t border-line bg-ink text-cream">
@@ -113,7 +108,9 @@ export default function CoachingPage() {
             <h2 className="font-serif text-5xl font-medium">{copy.coaching.closing.fields.heading}</h2>
             <p className="mt-4 max-w-xl text-lg text-cream/75">{copy.coaching.closing.fields.body}</p>
           </div>
-          <ContactLink tone="gold">{copy.coaching.closing.fields.button}</ContactLink>
+          <ContactLink tone="gold" inquiryType={COACHING}>
+            {buttonLabel(copy.coaching.closing.fields.button)}
+          </ContactLink>
         </div>
       </section>
     </>

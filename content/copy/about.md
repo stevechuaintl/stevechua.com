@@ -18,5 +18,7 @@ closing: Why strive when you can thrive?
 button: Contact Steve
 
 ## Photos
-Primary: /images/net/_G0A5537.jpeg. Secondary: /images/net/IMG_2692.jpeg (coaching).
-Steve has flagged one older (pre-COVID) photo and will send a current one. The /images/intl/Screen-Shot-2023-08-28-at-8.26.44-PM.png office photo is the likely older one, so prefer the two above.
+Headshot: /images/steve-headshot.jpg (.webp), 1200x1500 (4:5), next to the bio.
+Couple photo: /images/steve-couple-1.jpg (.webp), 1280x1600, alt "Steve Chua with his wife". Place it beside the paragraph about Barbara, the church and the family.
+Secondary (optional): /images/net/IMG_2692.jpeg (coaching).
+All paths come from site.config.json `headshot`.

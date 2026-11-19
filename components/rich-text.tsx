@@ -41,6 +41,31 @@ function tokenize(text: string, titles: Map<string, string>): Piece[] {
   return pieces;
 }
 
+const PROTECTED = [
+  "Transformational Leadership: From the Insight Out",
+  "Identity Encounter",
+  "Free To Be Me",
+  "Steve Chua",
+];
+
+function Name({ text }: { text: string }) {
+  return PROTECTED.includes(text) ? <span translate="no">{text}</span> : text;
+}
+
+function protect(text: string): { value: string; locked: boolean }[] {
+  const pattern = new RegExp(PROTECTED.map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "g");
+  const parts: { value: string; locked: boolean }[] = [];
+  let cursor = 0;
+  for (const match of text.matchAll(pattern)) {
+    const index = match.index ?? 0;
+    if (index > cursor) parts.push({ value: text.slice(cursor, index), locked: false });
+    parts.push({ value: match[0], locked: true });
+    cursor = index + match[0].length;
+  }
+  if (cursor < text.length) parts.push({ value: text.slice(cursor), locked: false });
+  return parts;
+}
+
 export function RichText({ text, className }: { text: string; className?: string }) {
   const titles = liveByTitle();
   return (
@@ -51,19 +76,27 @@ export function RichText({ text, className }: { text: string; className?: string
           if (piece.href.startsWith("/")) {
             return (
               <Link key={index} href={piece.href} className={className}>
-                {piece.value}
+                <Name text={piece.value} />
               </Link>
             );
           }
           return (
             <a key={index} href={piece.href} className={className}>
-              {piece.value}
+              <Name text={piece.value} />
             </a>
           );
         }
-        if (piece.type === "em") return <em key={index}>{piece.value}</em>;
-        if (piece.type === "strong") return <strong key={index}>{piece.value}</strong>;
-        return <span key={index}>{piece.value}</span>;
+        if (piece.type === "em") return <em key={index}><Name text={piece.value} /></em>;
+        if (piece.type === "strong") return <strong key={index}><Name text={piece.value} /></strong>;
+        return protect(piece.value).map((part, partIndex) =>
+          part.locked ? (
+            <span key={`${index}-${partIndex}`} translate="no">
+              {part.value}
+            </span>
+          ) : (
+            <span key={`${index}-${partIndex}`}>{part.value}</span>
+          ),
+        );
       })}
     </span>
   );

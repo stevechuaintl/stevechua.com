@@ -4,7 +4,14 @@
 eyebrow: Executive Life and Leadership Coach
 h1: Coaching that starts with identity
 body: Coaching with Steve is a conversation, not a course you click through. He works with executives and leaders on who they are, and on how they lead, from the inside out.
-button: Contact Steve
+button: Contact Steve (preselected: One-on-One Coaching)
+
+## Ways to work with Steve
+- **One-on-One Coaching**: personal executive coaching on identity, purpose, and the way you lead.
+- **Small Group**: coaching for a leadership team or peer group.
+- **Workshops**: focused sessions on culture, communication, and team development.
+- **Seminar & Conference Speaking**: see /speaking.
+Each card opens the Contact Steve modal with that inquiry type preselected. No prices.
 
 ## Coaching focuses (full; anchor ids are the kebab-case titles)
 
@@ -44,7 +51,7 @@ Transactional, function-only cultures create discontent and fatigue. Lasting cul
 When people are confident in their identity, they add value in a way that is unique to them. This is the heart of Steve's coaching. John Maxwell says leadership is influence. Simon Sinek says start with why. Steve starts with identity — identity first, purpose second, everything from the inside out. A workplace that gives people the security to be who they are is not a luxury. It is how a healthy culture is built. As Steve writes in *Breakthrough Begins on the Inside* and *If You Know Your Value, You Add Value*, the breakthrough people applaud on the outside almost always begins with a shift no one else can see.
 
 ## Testimonials
-All three from testimonials.md, titles only, plus the confidentiality note.
+Render the `coaching_clients` list (one quote today), titles only, with the confidentiality note. See testimonials.md.
 
 ## InsightOut
 heading: Building thriving organizations from the inside out

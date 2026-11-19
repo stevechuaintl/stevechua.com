@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/json-ld";
 import { assertContentValid } from "@/lib/articles";
 import { getCopy } from "@/lib/copy";
 import { allowIndexing } from "@/lib/indexing";
-import { origin, personJsonLd, site } from "@/lib/site";
+import { headshot, inquiryTypes, origin, personJsonLd, site } from "@/lib/site";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: copy.sitewide.name,
-    images: [{ url: "/images/net/_G0A5537.jpeg", alt: "Portrait of Steve Chua" }],
+    images: [{ url: headshot.src, alt: headshot.alt, width: headshot.width, height: headshot.height }],
   },
   twitter: { card: "summary_large_image" },
 };
@@ -85,6 +85,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           success={copy.contact.success}
           submitLabel={copy.contact.submit}
           siteKey={siteKey}
+          inquiryTypes={inquiryTypes}
+          languageNote={site.languages.note}
         >
           <Header nav={site.nav} ctaLabel={copy.sitewide.cta} eyebrow={copy.sitewide.title} />
           <main id="content">{children}</main>

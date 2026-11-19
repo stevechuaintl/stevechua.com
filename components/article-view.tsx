@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import {
   articlePath,
@@ -8,7 +9,7 @@ import {
   type Article,
 } from "@/lib/articles";
 import { formatDate } from "@/lib/format";
-import { absoluteUrl, personJsonLd } from "@/lib/site";
+import { absoluteUrl, headshot, personJsonLd } from "@/lib/site";
 import { JsonLd, breadcrumb } from "@/components/json-ld";
 import { ArticleCard } from "@/components/article-card";
 
@@ -29,7 +30,7 @@ export function ArticleView({ article }: { article: Article }) {
     datePublished: article.publishDate,
     author: { "@id": personJsonLd["@id"] },
     mainEntityOfPage: article.canonical || absoluteUrl(path),
-    image: article.heroImage ? absoluteUrl(article.heroImage) : absoluteUrl("/images/net/_G0A5537.jpeg"),
+    image: article.heroImage ? absoluteUrl(article.heroImage) : absoluteUrl(headshot.src),
     articleSection: article.category,
   };
 
@@ -58,9 +59,19 @@ export function ArticleView({ article }: { article: Article }) {
           </p>
           <h1 className="mt-4 font-serif text-5xl leading-[1.05] font-medium md:text-6xl">{article.title}</h1>
           <p className="mt-6 text-xl leading-relaxed text-ink/80">{article.excerpt}</p>
-          <p className="mt-6 font-sans text-sm text-taupe-deep">
-            {article.author} · {formatDate(article.publishDate)}
-            {article.series ? ` · ${article.series.name}, part ${article.series.part}` : ""}
+          <p className="mt-6 flex items-center gap-3 font-sans text-sm text-taupe-deep">
+            <Image
+              src={headshot.square.src}
+              alt=""
+              width={headshot.square.width}
+              height={headshot.square.height}
+              sizes="32px"
+              className="size-8 rounded-full object-cover"
+            />
+            <span>
+              <span translate="no">{article.author}</span> · {formatDate(article.publishDate)}
+              {article.series ? ` · ${article.series.name}, part ${article.series.part}` : ""}
+            </span>
           </p>
         </div>
       </header>
