@@ -10,7 +10,9 @@ Since 1993, Steve has served in executive leadership roles with nonprofit organi
 
 Steve later moved from counseling into executive coaching, with a focus on leadership. He helps leaders resolve what still shapes them from the past, find clarity and purpose in the present, and step into what is next with a secure identity — not a title they have to keep proving. He has worked with startups, nonprofits, and leaders inside multi-billion-dollar companies, and brings a personal, relational style to building cultures that thrive.
 
-Steve and his wife, Barbara, are the founding pastors of Life as One Church in Claremont, California, and he has served in ministry since 1991. [Learn more about Steve's faith and ministry →](/faith)
+Steve and his wife, Barbara, are the founding pastors of Life as One Church in Claremont, California, and he has served in ministry since 1991.
+
+[Read about Steve's faith and ministry](/faith)
 
 Steve lives in Claremont, California, with his wife, Barbara. They have five children.
 

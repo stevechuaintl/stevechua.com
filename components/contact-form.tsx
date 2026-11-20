@@ -26,6 +26,7 @@ export function ContactForm({
   languageNote,
   emailConfigured,
   directEmail,
+  inquiryTypeRequired = false,
 }: {
   submitLabel: string;
   success: string;
@@ -36,6 +37,7 @@ export function ContactForm({
   languageNote: string;
   emailConfigured: boolean;
   directEmail: string;
+  inquiryTypeRequired?: boolean;
 }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
@@ -141,12 +143,12 @@ export function ContactForm({
         <span className="font-sans text-sm">Inquiry type</span>
         <select
           name="inquiryType"
-          required
+          required={inquiryTypeRequired}
           value={inquiry}
           onChange={(event) => setInquiry(event.target.value)}
           className="border border-line bg-cream px-3 py-3"
         >
-          <option value="" disabled>
+          <option value="" disabled={inquiryTypeRequired}>
             Select one
           </option>
           {inquiryTypes.map((item) => (

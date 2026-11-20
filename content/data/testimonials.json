@@ -38,5 +38,5 @@
       "attribution": "Executive Director, Technology Company"
     }
   ],
-  "_coachingNote": "Data list: add more {quote, attribution} objects to coaching_clients later. Title only; no names, photos or logos. Render with the confidentiality note."
+  "_coachingNote": "Data list: add more {quote, attribution} objects to coaching_clients later. Title only; no names, photos or logos. Render with the short anonymity line from content/copy/sitewide.md."
 }

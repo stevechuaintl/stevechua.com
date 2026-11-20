@@ -53,6 +53,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             languageNote={site.languages.note}
             emailConfigured={emailConfigured}
             directEmail={site.contact.directEmail}
+            inquiryTypeRequired={site.contact.inquiryTypeRequired}
           />
         </div>
         <div>

@@ -13,7 +13,7 @@ const schema = z.object({
   lastName: z.string().trim().min(1).max(80),
   email: z.string().trim().email().max(200),
   message: z.string().trim().max(4000),
-  inquiryType: z.enum(INQUIRY_VALUES),
+  inquiryType: z.enum(INQUIRY_VALUES).optional(),
   page: z.string().trim().max(300).optional(),
   startedAt: z.coerce.number().finite(),
   turnstileToken: z.string().max(2048).optional(),
@@ -75,12 +75,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
+  const rawInquiry = String(form.get("inquiryType") || "").trim();
   const parsed = schema.safeParse({
     firstName: form.get("firstName"),
     lastName: form.get("lastName"),
     email: form.get("email"),
     message: String(form.get("message") || ""),
-    inquiryType: form.get("inquiryType"),
+    inquiryType: rawInquiry || undefined,
     page: String(form.get("page") || "") || undefined,
     startedAt: form.get("startedAt"),
     turnstileToken: String(form.get("turnstileToken") || "") || undefined,
@@ -100,9 +101,24 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Please complete the check and try again." }, { status: 400 });
   }
 
-  const inquiry = inquiryTypes.find((item) => item.value === data.inquiryType);
-  const label = inquiry?.label ?? data.inquiryType;
+  const inquiry = data.inquiryType ? inquiryTypes.find((item) => item.value === data.inquiryType) : undefined;
+  const label = inquiry?.label;
   const sentFrom = pagePath(data.page);
+  const subject = (
+    label
+      ? `Website inquiry: ${label} — ${data.firstName} ${data.lastName}`
+      : `Website inquiry — ${data.firstName} ${data.lastName}`
+  ).slice(0, 180);
+  const text = [
+    label ? `Inquiry type: ${label}` : null,
+    `Name: ${data.firstName} ${data.lastName}`,
+    `Email: ${data.email}`,
+    sentFrom ? `Page: ${sentFrom}` : null,
+    "",
+    data.message,
+  ]
+    .filter((line): line is string => line !== null)
+    .join("\n");
 
   const key = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
@@ -112,7 +128,7 @@ export async function POST(request: Request) {
       firstName: data.firstName,
       lastName: data.lastName,
       email: data.email,
-      inquiryType: label,
+      inquiryType: label ?? "none",
       message: data.message,
       page: sentFrom,
     });
@@ -130,17 +146,8 @@ export async function POST(request: Request) {
       from,
       to: [to],
       reply_to: data.email,
-      subject: `Website inquiry: ${label} — ${data.firstName} ${data.lastName}`.slice(0, 180),
-      text: [
-        `Inquiry type: ${label}`,
-        `Name: ${data.firstName} ${data.lastName}`,
-        `Email: ${data.email}`,
-        sentFrom ? `Page: ${sentFrom}` : "",
-        "",
-        data.message,
-      ]
-        .filter((line, index, lines) => line !== "" || lines[index - 1] !== "")
-        .join("\n"),
+      subject,
+      text,
     }),
   });
 

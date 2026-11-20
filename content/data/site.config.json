@@ -161,7 +161,8 @@
       }
     ],
     "directEmail": "stevechuaintl@gmail.com",
-    "emailTransport": "pending: Steve's own Google Workspace sender (Brett, 2026-11-19). No Resend/Turnstile/webhook for now. While RESEND_API_KEY or CONTACT_FROM_EMAIL is unset, the form shows the honest fallback copy (content/copy/contact.md)."
+    "emailTransport": "pending: Steve's own Google Workspace sender (Brett, 2026-11-19). No Resend/Turnstile/webhook/visible bot check. Inquiry type is optional. While RESEND_API_KEY or CONTACT_FROM_EMAIL is unset, the form shows the honest fallback copy (content/copy/contact.md).",
+    "inquiryTypeRequired": false
   },
   "navNote": "Contact is reached through the header 'Contact Steve' button (opens the modal), with /contact in the footer. Media sits under the About dropdown and in the footer.",
   "headshot": {

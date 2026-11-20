@@ -91,6 +91,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           languageNote={site.languages.note}
           emailConfigured={emailConfigured}
           directEmail={site.contact.directEmail}
+          inquiryTypeRequired={site.contact.inquiryTypeRequired}
         >
           <Header nav={site.nav} ctaLabel={copy.sitewide.cta} eyebrow={copy.sitewide.title} />
           <main id="content">{children}</main>

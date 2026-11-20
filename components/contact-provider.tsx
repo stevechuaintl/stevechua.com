@@ -64,6 +64,7 @@ export function ContactProvider({
   languageNote,
   emailConfigured,
   directEmail,
+  inquiryTypeRequired = false,
   children,
 }: {
   label: string;
@@ -75,6 +76,7 @@ export function ContactProvider({
   languageNote: string;
   emailConfigured: boolean;
   directEmail: string;
+  inquiryTypeRequired?: boolean;
   children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -90,14 +92,20 @@ export function ContactProvider({
   }
 
   function hide() {
+    const target = opener.current;
     setOpen(false);
-    opener.current?.focus();
+    window.requestAnimationFrame(() => target?.focus());
   }
 
   useEffect(() => {
     if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const node = dialog.current;
-    if (!node) return;
+    if (!node) {
+      document.body.style.overflow = previous;
+      return;
+    }
     const focusable = () =>
       [...node.querySelectorAll<HTMLElement>('a[href], button, input, textarea, select, [tabindex]:not([tabindex="-1"])')].filter(
         (element) => !element.hasAttribute("disabled"),
@@ -126,6 +134,7 @@ export function ContactProvider({
 
     document.addEventListener("keydown", onKey);
     return () => {
+      document.body.style.overflow = previous;
       window.cancelAnimationFrame(frame);
       document.removeEventListener("keydown", onKey);
     };
@@ -133,7 +142,9 @@ export function ContactProvider({
 
   return (
     <ContactContext.Provider value={{ open: show }}>
-      {children}
+      <div inert={open ? true : undefined} aria-hidden={open ? true : undefined}>
+        {children}
+      </div>
       {open ? (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/50 p-4 sm:items-center">
           <button type="button" className="absolute inset-0 cursor-default" aria-label="Close" onClick={hide} />
@@ -164,6 +175,7 @@ export function ContactProvider({
                 languageNote={languageNote}
                 emailConfigured={emailConfigured}
                 directEmail={directEmail}
+                inquiryTypeRequired={inquiryTypeRequired}
               />
             </div>
           </div>

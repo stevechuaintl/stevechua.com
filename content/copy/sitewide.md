@@ -27,7 +27,7 @@ On mobile, the menu is a flat list: Coaching, Speaking, About, Media, Podcast, B
 Steve Chua is an Executive Life and Leadership Coach who helps leaders lead from the inside out: identity first, purpose second.
 
 ## Testimonial confidentiality note (use under or above every testimonials block)
-These testimonials are anonymous on purpose. Because of the high-profile nature of the leaders Steve works with, we share their words and a general title, not names, photos, or company logos. Client names are kept confidential by design.
+Names withheld to protect client confidentiality.
 
 ## Language note (shown with the language switcher and under the contact form)
 Translations on this site are automatic. Coaching sessions are conducted in English.
