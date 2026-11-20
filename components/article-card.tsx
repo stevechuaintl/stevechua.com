@@ -26,7 +26,9 @@ export function ArticleCard({ article }: { article: Article }) {
           </Link>
         </h3>
         <p className="mt-3 line-clamp-4 flex-1 leading-relaxed text-ink/80">{article.excerpt}</p>
-        <p className="mt-6 font-sans text-xs tracking-wide text-taupe-deep">{formatDate(article.publishDate)}</p>
+        <p className="mt-6 font-sans text-xs tracking-wide text-taupe-deep">
+          <span translate="no">{article.author}</span> · {formatDate(article.publishDate)}
+        </p>
       </div>
     </article>
   );
