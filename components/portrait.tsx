@@ -15,15 +15,18 @@ export function Portrait({
   position?: string;
 }) {
   return (
-    <Image
-      src={image.src}
-      alt={image.alt}
-      width={image.width}
-      height={image.height}
-      priority={priority}
-      sizes={sizes}
-      className={`h-auto max-w-full object-cover ${className}`}
-      style={{ maxWidth: image.width, objectPosition: position }}
-    />
+    <div className={`photo-frame ${className}`}>
+      <span className="photo-frame-offset" aria-hidden="true" />
+      <Image
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        priority={priority}
+        sizes={sizes}
+        className="photo-shot photo-angle h-full max-w-full"
+        style={{ maxWidth: image.width, objectPosition: position }}
+      />
+    </div>
   );
 }

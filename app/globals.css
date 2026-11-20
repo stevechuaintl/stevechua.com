@@ -2,15 +2,15 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --color-gold: #fbc75a;
-  --color-olive: #556b47;
-  --color-olive-deep: #2c3a24;
+  --color-gold: #e0a82e;
+  --color-olive: #6b635a;
+  --color-olive-deep: #3d3730;
   --color-taupe: #b19d80;
-  --color-taupe-deep: #6e5c45;
-  --color-ink: #1c1915;
-  --color-paper: #f6f3ee;
-  --color-cream: #fbf8f4;
-  --color-line: #e5ddd2;
+  --color-taupe-deep: #6b635a;
+  --color-ink: #17140f;
+  --color-paper: #fcfaf6;
+  --color-cream: #f4efe6;
+  --color-line: #e2dbcf;
   --font-serif: var(--font-cormorant), "Iowan Old Style", Palatino, "Palatino Linotype", serif;
   --font-body: var(--font-source), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -19,21 +19,23 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: var(--color-paper);
   }
 
   body {
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    background: #fbc75a;
-    color: #1c1915;
+    background: var(--color-ink);
+    color: var(--color-paper);
   }
 
   :focus-visible {
-    outline: 2px solid #2c3a24;
+    outline: 2px solid var(--color-gold);
     outline-offset: 3px;
   }
 
@@ -42,13 +44,137 @@
   summary {
     cursor: pointer;
   }
+
+  a,
+  button,
+  summary,
+  input,
+  textarea,
+  select,
+  label {
+    transition-property: color, background-color, border-color, text-decoration-color, opacity, box-shadow, transform;
+    transition-duration: 160ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
 }
 
 .prose-article {
-  --tw-prose-body: #1c1915;
-  --tw-prose-headings: #1c1915;
-  --tw-prose-links: #2c3a24;
-  --tw-prose-bold: #1c1915;
-  --tw-prose-quotes: #2c3a24;
-  --tw-prose-quote-borders: #fbc75a;
+  --tw-prose-body: #17140f;
+  --tw-prose-headings: #17140f;
+  --tw-prose-links: #17140f;
+  --tw-prose-bold: #17140f;
+  --tw-prose-quotes: #17140f;
+  --tw-prose-quote-borders: #e0a82e;
+}
+
+/* Pressed-object button with the Legacy Publishing hover sweep. */
+.btn-shine {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--color-ink);
+  background-color: var(--color-ink);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(0, 0, 0, 0.14) 100%);
+  color: var(--color-paper);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 1px 2px rgba(23, 20, 15, 0.2),
+    0 12px 32px -10px rgba(23, 20, 15, 0.4);
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.22) 48%, transparent 76%);
+  transform: translateX(-130%);
+  transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@media (hover: hover) {
+  .btn-shine:hover,
+  .btn-shine:focus-visible {
+    background-color: #2a251f;
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 2px 4px rgba(23, 20, 15, 0.2),
+      0 16px 36px -10px rgba(23, 20, 15, 0.45);
+  }
+  .btn-shine:hover::after,
+  .btn-shine:focus-visible::after {
+    transform: translateX(130%);
+  }
+}
+.btn-shine:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 2px 6px rgba(0, 0, 0, 0.35),
+    0 1px 1px rgba(23, 20, 15, 0.12);
+}
+
+.btn-shine.btn-brand {
+  border-color: #b8861b;
+  background-color: var(--color-gold);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(23, 20, 15, 0.08) 100%);
+  color: var(--color-ink);
+}
+@media (hover: hover) {
+  .btn-shine.btn-brand:hover,
+  .btn-shine.btn-brand:focus-visible {
+    background-color: #f2c14b;
+  }
+}
+
+.btn-shine.btn-paper {
+  border-color: var(--color-paper);
+  background-color: var(--color-paper);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(23, 20, 15, 0.06) 100%);
+  color: var(--color-ink);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 12px 32px -10px rgba(0, 0, 0, 0.6);
+}
+.btn-shine.btn-paper::after {
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.7) 48%, transparent 76%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-shine,
+  .btn-shine:hover,
+  .btn-shine:focus-visible,
+  .btn-shine:active {
+    transform: none;
+  }
+  .btn-shine::after,
+  .btn-shine:hover::after {
+    transition: none;
+    transform: translateX(-130%);
+  }
+}
+
+/* Angled offset square, from the Legacy Publishing author photos. */
+.photo-frame {
+  position: relative;
+  display: block;
+}
+.photo-frame-offset {
+  position: absolute;
+  z-index: 0;
+  inset: 7% -4% -7% 5%;
+  background: var(--color-gold);
+  clip-path: polygon(0 18%, 100% 0, 100% 82%, 0 100%);
+}
+.photo-shot {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo-angle {
+  clip-path: polygon(0 18%, 100% 0, 100% 82%, 0 100%);
 }

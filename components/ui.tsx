@@ -2,12 +2,12 @@ import Link from "next/link";
 
 export function buttonClass(tone: "gold" | "ink" | "ghost" | "cream" = "gold"): string {
   const tones = {
-    gold: "bg-gold text-ink hover:bg-[#e8b64a]",
-    ink: "bg-ink text-cream hover:bg-olive-deep",
+    gold: "btn-shine btn-brand",
+    ink: "btn-shine",
     ghost: "border border-ink/25 text-ink hover:border-ink",
-    cream: "bg-cream text-ink hover:bg-white",
+    cream: "btn-shine btn-paper",
   };
-  return `inline-flex items-center justify-center px-5 py-3 text-center font-sans text-sm font-medium tracking-wide transition ${tones[tone]}`;
+  return `inline-flex min-h-11 items-center justify-center rounded-lg px-5 py-2.5 text-center font-sans text-sm font-semibold whitespace-nowrap ${tones[tone]}`;
 }
 
 export function ButtonLink({
@@ -36,6 +36,6 @@ export function ButtonLink({
 
 export function Kicker({ children }: { children: React.ReactNode }) {
   return (
-    <p className="font-sans text-xs font-medium uppercase tracking-[0.2em] text-olive">{children}</p>
+    <p className="font-sans text-xs font-medium uppercase tracking-[0.2em] text-gold">{children}</p>
   );
 }

@@ -46,10 +46,10 @@ export function Header({ nav, ctaLabel, eyebrow }: { nav: NavLink[]; ctaLabel: s
                 key={item.href}
                 href={item.href}
                 aria-current={pathname === item.href || pathname.startsWith(`${item.href}/`) ? "page" : undefined}
-                className={`font-sans text-sm tracking-wide ${
+                className={`font-sans text-sm tracking-wide underline-offset-4 ${
                   pathname === item.href || pathname.startsWith(`${item.href}/`)
-                    ? "text-olive-deep"
-                    : "text-ink/80 hover:text-ink"
+                    ? "text-ink underline decoration-gold decoration-2"
+                    : "text-ink/80 hover:text-ink hover:underline hover:decoration-gold"
                 }`}
               >
                 {item.label}
@@ -133,7 +133,7 @@ function NavDropdown({ item, pathname }: { item: NavLink; pathname: string }) {
     <div ref={root} className="relative">
       <button
         type="button"
-        className={`font-sans text-sm tracking-wide ${childActive ? "text-olive-deep" : "text-ink/80 hover:text-ink"}`}
+        className={`font-sans text-sm tracking-wide underline-offset-4 ${childActive ? "text-ink underline decoration-gold decoration-2" : "text-ink/80 hover:text-ink hover:underline hover:decoration-gold"}`}
         aria-expanded={open}
         aria-controls={panelId}
         aria-haspopup="true"
