@@ -87,7 +87,7 @@ export default async function HomePage() {
 
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-5 py-16">
-          <h2 className="font-serif text-4xl font-medium md:text-5xl">How Steve works with leaders</h2>
+          <h2 className="font-serif text-4xl font-medium md:text-5xl">How to work with Steve</h2>
           <div className="mt-10 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
             {cards.map((card) => (
               <article key={card.value} className="flex flex-col bg-paper p-6">

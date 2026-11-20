@@ -210,7 +210,7 @@ export function getCopy() {
       inquiry: section(home, "How Steve works"),
       heart: section(home, "Heart culture"),
       articlesHeading: field(home, "Featured articles", "heading"),
-      focusesHeading: "Coaching focuses",
+      focusesHeading: "Where the work goes",
       books: section(home, "Books"),
       closing: section(home, "Closing CTA"),
     },
