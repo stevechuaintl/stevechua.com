@@ -14,23 +14,8 @@ const WORDS = [
   "Success",
 ] as const;
 
-const TONES = [
-  "#1b4a36",
-  "#215840",
-  "#286848",
-  "#326848",
-  "#3d7040",
-  "#4a7438",
-  "#567a34",
-  "#627f38",
-  "#6e8b3d",
-  "#1e4034",
-  "#24543c",
-  "#315c32",
-];
-
 type Edge = -1 | 0 | 1;
-type PieceStyle = CSSProperties & { "--tone": string };
+type PieceStyle = CSSProperties & { "--c": number; "--r": number };
 
 function kind(seed: number): Edge {
   return seed % 2 === 0 ? 1 : -1;
@@ -92,7 +77,6 @@ export function JigsawBoard({ variant }: { variant: "hero" | "banner" }) {
       column,
       row,
       word: WORDS[(column * 2 + row) % WORDS.length],
-      tone: TONES[(column + row * 3) % TONES.length],
       id: `${variant}-${column}-${row}`,
     })),
   );
@@ -117,7 +101,7 @@ export function JigsawBoard({ variant }: { variant: "hero" | "banner" }) {
             <div
               key={tile.id}
               className="jigsaw-piece"
-              style={{ "--tone": tile.tone, clipPath: `url(#${tile.id})` } as PieceStyle}
+              style={{ "--c": tile.column, "--r": tile.row, clipPath: `url(#${tile.id})` } as PieceStyle}
             >
               <span>{tile.word}</span>
             </div>
