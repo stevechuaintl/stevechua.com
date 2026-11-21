@@ -200,79 +200,88 @@
   color: #f6f1e7;
 }
 .jigsaw-home {
-  min-height: 100svh;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.72)),
+    #10281c;
 }
 .jigsaw-page {
   height: clamp(280px, 42vh, 460px);
 }
-.jigsaw-board {
+.jigsaw-field {
+  position: relative;
+}
+.jigsaw-page .jigsaw-field {
   position: absolute;
   inset: 0;
+}
+.jigsaw-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.jigsaw-board {
   display: grid;
-  gap: 8px;
-  padding: 8px;
+  gap: 10px;
+  padding: 10px;
   animation: jigsaw-settle 0.45s ease-out both;
 }
-.jigsaw-board-hero {
+.jigsaw-home .jigsaw-board-hero {
+  position: relative;
+  min-height: 72vh;
+}
+.jigsaw-page .jigsaw-board {
+  position: absolute;
+  inset: 0;
+}
+.jigsaw-wide {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-rows: repeat(3, minmax(0, 1fr));
 }
-.jigsaw-board-banner {
+.jigsaw-board-banner.jigsaw-wide {
   grid-template-columns: repeat(6, minmax(0, 1fr));
   grid-template-rows: minmax(0, 1fr);
 }
+.jigsaw-narrow {
+  display: none;
+}
 .jigsaw-piece {
+  container-type: inline-size;
   position: relative;
+  display: flex;
   min-width: 0;
   min-height: 0;
-  overflow: hidden;
-  border-radius: 14px;
-  background-color: #143028;
-  background-image: url("/images/steve-headshot.jpg");
-  background-repeat: no-repeat;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  align-items: center;
+  justify-content: center;
+  padding: 16% 14%;
+  background-color: var(--tone);
+  background-image:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.18), transparent 42%, rgba(0, 0, 0, 0.24)),
+    radial-gradient(90% 70% at 18% 0%, rgba(255, 255, 255, 0.16), transparent 55%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
   animation: jigsaw-drift 18s ease-in-out infinite;
   animation-delay: calc(var(--c) * -3.2s);
 }
-.jigsaw-board-hero .jigsaw-piece {
-  background-size: 400% 300%;
-  background-position: calc(var(--c) * 100% / 3) calc(var(--r) * 100% / 2);
-}
-.jigsaw-board-banner .jigsaw-piece {
-  background-size: 600% 220%;
-  background-position: calc(var(--c) * 20%) 22%;
-}
 .jigsaw-piece span {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  left: 12px;
-  overflow: hidden;
-  font-family: var(--font-inter), sans-serif;
-  font-size: clamp(0.58rem, 1.05vw, 0.74rem);
+  display: block;
+  max-width: 100%;
+  font-family: var(--font-cormorant), serif;
+  font-size: 10.8cqi;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-  white-space: nowrap;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-align: center;
   color: #f6f1e7;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
 }
-.jigsaw-tab {
-  position: absolute;
-  top: 46%;
-  right: -7px;
-  width: 14px;
-  height: 14px;
-  border-radius: 999px;
-  background: #6e8b3d;
-  box-shadow: 0 0 0 3px #10281c;
+.jigsaw-piece-name span {
+  color: #c6d36a;
+  font-style: italic;
 }
 .jigsaw-shine {
   pointer-events: none;
   position: absolute;
   inset: 0;
-  background: linear-gradient(105deg, transparent 36%, rgba(255, 255, 255, 0.2) 50%, transparent 64%);
+  background: linear-gradient(105deg, transparent 36%, rgba(255, 255, 255, 0.16) 50%, transparent 64%);
   transform: translateX(-120%);
   animation: jigsaw-shine 12s ease-in-out infinite;
 }
@@ -280,15 +289,15 @@
   pointer-events: none;
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.74) 0%, rgba(0, 0, 0, 0.34) 46%, rgba(0, 0, 0, 0.8) 100%);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.1) 24%, rgba(0, 0, 0, 0.16) 72%, rgba(0, 0, 0, 0.62) 100%);
 }
 .jigsaw-glow {
   pointer-events: none;
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(440px 280px at 90% 0%, rgba(110, 139, 61, 0.5), transparent 70%),
-    radial-gradient(380px 260px at 0% 100%, rgba(198, 211, 106, 0.2), transparent 72%);
+    radial-gradient(440px 280px at 90% 0%, rgba(110, 139, 61, 0.42), transparent 70%),
+    radial-gradient(380px 260px at 0% 100%, rgba(198, 211, 106, 0.16), transparent 72%);
 }
 .jigsaw-copy h1,
 .jigsaw-copy h2 {
@@ -316,40 +325,23 @@
 }
 
 @media (max-width: 767px) {
-  .jigsaw-board {
-    gap: 6px;
-    padding: 6px;
-  }
-  .jigsaw-board-hero {
+  .jigsaw-wide { display: none; }
+  .jigsaw-narrow {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(6, minmax(96px, 15vh));
+    gap: 8px;
+    padding: 8px;
+  }
+  .jigsaw-board-banner.jigsaw-narrow {
     grid-template-rows: repeat(3, minmax(0, 1fr));
   }
-  .jigsaw-board-hero .jigsaw-piece:nth-child(n + 7) {
-    display: none;
+  .jigsaw-home .jigsaw-board-hero.jigsaw-narrow {
+    min-height: 0;
   }
-  .jigsaw-board-hero .jigsaw-piece {
-    background-size: 200% 300%;
+  .jigsaw-piece span {
+    font-size: clamp(1.05rem, 11cqi, 1.55rem);
   }
-  .jigsaw-board-hero .jigsaw-piece:nth-child(1) { background-position: 0% 0%; }
-  .jigsaw-board-hero .jigsaw-piece:nth-child(2) { background-position: 100% 0%; }
-  .jigsaw-board-hero .jigsaw-piece:nth-child(3) { background-position: 0% 50%; }
-  .jigsaw-board-hero .jigsaw-piece:nth-child(4) { background-position: 100% 50%; }
-  .jigsaw-board-hero .jigsaw-piece:nth-child(5) { background-position: 0% 100%; }
-  .jigsaw-board-hero .jigsaw-piece:nth-child(6) { background-position: 100% 100%; }
-  .jigsaw-board-banner {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(0, 1fr));
-  }
-  .jigsaw-board-banner .jigsaw-piece:nth-child(n + 5) {
-    display: none;
-  }
-  .jigsaw-board-banner .jigsaw-piece {
-    background-size: 200% 200%;
-  }
-  .jigsaw-board-banner .jigsaw-piece:nth-child(1) { background-position: 0% 12%; }
-  .jigsaw-board-banner .jigsaw-piece:nth-child(2) { background-position: 100% 12%; }
-  .jigsaw-board-banner .jigsaw-piece:nth-child(3) { background-position: 0% 78%; }
-  .jigsaw-board-banner .jigsaw-piece:nth-child(4) { background-position: 100% 78%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

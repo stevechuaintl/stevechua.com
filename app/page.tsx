@@ -80,10 +80,12 @@ export default async function HomePage() {
   return (
     <>
       <section className="jigsaw-stage jigsaw-home">
-        <JigsawBoard variant="hero" />
-        <div className="jigsaw-shade" />
-        <div className="jigsaw-glow" />
-        <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-5 pt-28 pb-16 md:justify-center md:py-28">
+        <div className="jigsaw-field">
+          <JigsawBoard variant="hero" />
+          <div className="jigsaw-shade" />
+          <div className="jigsaw-glow" />
+        </div>
+        <div className="relative z-10 mx-auto max-w-6xl px-5 pt-8 pb-16 md:pt-12">
           <div className="max-w-3xl">
             <Image
               src="/images/brand/tree-mark.png"
