@@ -7,7 +7,6 @@ button: Invite Steve to speak (opens the Contact Steve modal with Inquiry type "
 image: /images/intl/Talk-in-conference-hall-369735.jpg (stock conference image, already in the pack), or the headshot
 
 ## Topics
-Each topic draws on the coaching focus areas and the podcast. Show them as cards with a title and a line.
 
 1. **Identity First: Leading From the Inside Out.** Influence and why matter, but lasting leadership starts with a secure identity. When you know your value, you add value.
 2. **Building Cultures That Thrive, Not Just Survive.** Culture is what you promote and permit. How leaders build cultures of honor, trust, and emotional safety.
@@ -18,7 +17,7 @@ Each topic draws on the coaching focus areas and the podcast. Show them as cards
 7. **You Cannot Pour From an Empty Cup.** Boundaries, capacity, and sustainable leadership, so success at work doesn't cost the rest of your life.
 8. **Stop Chasing Success. Start Living Your Purpose.** Purpose comes after identity. Finding the work you were designed for.
 
-For church and ministry audiences, Steve also speaks on identity and destiny, drawing on *Free To Be Me* (see /faith).
+For church and ministry audiences, Steve also speaks on identity and destiny, drawing on [Free To Be Me](/resources/spiritual/free-to-be-me).
 
 ## Formats
 - **Keynotes** for conferences and leadership events

@@ -165,7 +165,9 @@ export default async function HomePage() {
               <Link href={`/coaching#${anchorId(focus.heading)}`} className="block p-6 hover:bg-[#f4f7ef] md:p-8">
                 <p className="font-sans text-xs text-[#6e8b3d]">{String(index + 1).padStart(2, "0")}</p>
                 <h3 className="mt-3 font-serif text-3xl font-medium">{focus.heading}</h3>
-                <p className="mt-2 leading-relaxed text-ink/75">{firstSentence(focus.paragraphs[0] || "")}</p>
+                <p className="mt-2 leading-relaxed text-ink/75">
+                  {focus.fields.card || firstSentence(focus.paragraphs[0] || "")}
+                </p>
               </Link>
             </li>
           ))}
@@ -304,12 +306,19 @@ export default async function HomePage() {
                   height={1600}
                   className="h-56 w-auto"
                 />
+                <div className="flex h-56 w-36 items-center justify-center border border-dashed border-ink/30 bg-paper px-3 text-center">
+                  <p className="font-sans text-xs leading-relaxed text-ink/70">
+                    English workbook
+                    <span className="mt-2 block tracking-wide uppercase">Cover coming</span>
+                  </p>
+                </div>
                 <div>
                   <h3 className="font-serif text-3xl font-medium">
                     <span translate="no">Identity Encounter</span>
                   </h3>
                   <p className="mt-3 leading-relaxed text-ink/75">
-                    A seven-session course. The English program is here, and the Chinese workbook is 遇見真的你.
+                    A seven-session course, coming soon and not yet for sale. The Chinese workbook is ready to view.
+                    The English workbook cover is still to come.
                   </p>
                   <div className="mt-5">
                     <ButtonLink href="/resources/spiritual/identity-encounter" tone="ghost">

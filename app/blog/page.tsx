@@ -1,9 +1,9 @@
-import Link from "next/link";
-import { ArticleGrid } from "@/components/article-card";
+import { BlogFilter } from "@/components/blog-filter";
 import { JigsawBanner } from "@/components/jigsaw";
 import { JsonLd, breadcrumb } from "@/components/json-ld";
 import { Kicker } from "@/components/ui";
-import { categoryPath, liveArticles, PLAIN_CATEGORIES } from "@/lib/articles";
+import { articlePath, categoryPath, liveArticles, PLAIN_CATEGORIES } from "@/lib/articles";
+import { formatDate } from "@/lib/format";
 import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 3600;
@@ -16,7 +16,20 @@ export const metadata = pageMeta({
 });
 
 export default function BlogPage() {
-  const articles = liveArticles("plain");
+  const articles = liveArticles("plain").map((article) => ({
+    href: articlePath(article),
+    title: article.title,
+    excerpt: article.excerpt,
+    category: article.category,
+    author: article.author,
+    date: formatDate(article.publishDate),
+    image: article.heroImage,
+  }));
+  const categories = PLAIN_CATEGORIES.map((category) => ({
+    label: category,
+    href: categoryPath(category),
+  }));
+
   return (
     <>
       <JsonLd
@@ -36,26 +49,7 @@ export default function BlogPage() {
         </p>
       </JigsawBanner>
       <section className="mx-auto max-w-6xl px-5 py-12">
-        <nav aria-label="Categories" className="flex flex-wrap gap-2">
-          {PLAIN_CATEGORIES.map((category) => (
-            <Link
-              key={category}
-              href={categoryPath(category)}
-              className="border border-line bg-cream px-3 py-2 font-sans text-xs tracking-wide text-ink hover:border-olive"
-            >
-              {category}
-            </Link>
-          ))}
-        </nav>
-        <div className="mt-10">
-          {articles.length > 0 ? (
-            <ArticleGrid articles={articles} />
-          ) : (
-            <p className="max-w-xl text-lg leading-relaxed text-ink/75">
-              New essays are published on this page. Choose a topic above to browse by category.
-            </p>
-          )}
-        </div>
+        <BlogFilter articles={articles} categories={categories} />
       </section>
     </>
   );

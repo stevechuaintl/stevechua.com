@@ -52,7 +52,7 @@ Show a short line plus a link to /podcast (copy in podcast.md).
 ## 9. Books & courses (lower section)
 heading: Books & courses
 - **Free To Be Me (audiobook)**, narrated by Steve, $9.99. Label: "New on Audible November 29" until 2026-11-29, then "Now on Audible". → /resources/spiritual/free-to-be-me
-- **Identity Encounter**: a seven-session course in English, with a Chinese-language edition on the way. Coming soon. → /resources/spiritual/identity-encounter
+- **Identity Encounter**: a seven-session course. Coming soon, not yet for sale. The Chinese workbook can be viewed now. → /resources/spiritual/identity-encounter
 
 ## 10. Closing CTA
 heading: A short note is enough.

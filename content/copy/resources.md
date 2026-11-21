@@ -12,5 +12,5 @@ intro: Tools, teaching, and books from Steve, for leadership and for life.
 ## Tab: Spiritual Resources (/resources/spiritual)
 - **Free To Be Me (audiobook)**, $9.99. → /resources/spiritual/free-to-be-me
 - **Free To Be Me (book)**: Kindle and paperback on Amazon, ebook on Lulu. → same page
-- **Identity Encounter**: a seven-session course in English, with a Chinese-language version planned. → /resources/spiritual/identity-encounter
+- **Identity Encounter**: a seven-session course. Coming soon, not yet for sale. The Chinese workbook is ready to view, and the English workbook cover is still to come. → /resources/spiritual/identity-encounter
 - **Listening Prayer Meditation**: a free guided meditation that accompanies Chapter 21 of *Free To Be Me*. → on the Free To Be Me page (YouTube TgTTMiHz5OI)

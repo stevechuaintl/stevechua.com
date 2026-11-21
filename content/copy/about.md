@@ -4,7 +4,7 @@
 h1: About Steve
 eyebrow: Executive Life and Leadership Coach
 
-Steve Chua is an executive life and leadership coach who helps leaders discover who they are, so they can lead from the inside out. Identity first, purpose second. He is motivated by a simple belief: better people create a better company — and a better life outside the office as well.
+Steve Chua is an executive life and leadership coach who helps leaders discover who they are, so they can lead from the inside out. Identity, aligned with purpose, becomes destiny. He is motivated by a simple belief: better people create a better company — and a better life outside the office as well.
 
 Since 1993, Steve has served in executive leadership roles with nonprofit organizations in the UK, Canada, and the USA. Trained in counseling, he became a sought-after troubleshooter for international leaders and their organizations, and began traveling as a speaker with the message that still shapes his work: Transform Your Life, Transform Your World.
 

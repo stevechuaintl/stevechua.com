@@ -34,7 +34,8 @@ Most leadership problems are identity and relationship problems in disguise. Usi
 You cannot pour from an empty cup, and your calendar already reveals your leadership. From *You Cannot Pour From an Empty Cup*, *Before You Say Yes*, and *Your Calendar Reveals Your Leadership*, Steve helps executives set boundaries that protect their identity and their families, so success at work does not cost them the rest of their life.
 
 ### Discovering Identity
-This is the center of Steve's work. In *If You Know Your Value, You Add Value*, *Stop Proving. Start Thriving*, and *You'll Never Achieve Enough to Feel Enough*, he helps leaders stop building their worth on a title or a résumé and recover a secure identity. When you know who you are, you no longer have to prove it.
+card: Your worth is already yours. A title did not give it to you, and the next win will not take it away.
+Your worth is already yours. A title did not give it to you, and the next win will not take it away. From *If You Know Your Value, You Add Value*, *Breakthrough Begins on the Inside*, and *When Success Is No Longer Enough*, Steve helps leaders stop performing a role and start living from a secure identity, so purpose and influence can flow from who they are.
 
 ### Finding Purpose
 Purpose is not a job title, and success is not the same as a calling. Purpose comes after identity, not before it. From *Stop Chasing Success. Start Living Your Purpose*, *When Success Is No Longer Enough*, and *The Work That Energizes You Is the Work You Were Designed For*, Steve helps leaders find the work they were designed for, once it is clear who they are.

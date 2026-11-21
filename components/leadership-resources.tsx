@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { JigsawBanner } from "@/components/jigsaw";
 import { JsonLd, breadcrumb } from "@/components/json-ld";
 import { ResourceTabs } from "@/components/resource-tabs";
@@ -72,6 +73,49 @@ export function ResourceIndex({
           </div>
         </div>
       </div>
+      {active === "spiritual" ? (
+        <section className="border-b border-line bg-[#f3ebe1]">
+          <div className="mx-auto grid max-w-6xl items-end gap-6 px-5 py-12 md:grid-cols-[1.3fr_0.7fr]">
+            <figure>
+              <Image
+                src="/images/book/identity-encounter-en.jpg"
+                alt="Identity Encounter with Steve Chua"
+                width={960}
+                height={540}
+                className="h-auto w-full"
+              />
+              <figcaption className="mt-2 font-sans text-xs tracking-wide text-taupe-deep uppercase">
+                Identity Encounter
+              </figcaption>
+            </figure>
+            <div className="grid grid-cols-2 gap-4">
+              <figure>
+                <div className="flex aspect-[3/4] items-center justify-center border border-dashed border-ink/30 bg-paper px-3 text-center">
+                  <p className="font-sans text-sm leading-relaxed text-ink/70">
+                    English workbook
+                    <span className="mt-2 block text-[11px] tracking-wide uppercase">Cover coming</span>
+                  </p>
+                </div>
+                <figcaption className="mt-2 font-sans text-xs tracking-wide text-taupe-deep uppercase">
+                  English workbook
+                </figcaption>
+              </figure>
+              <figure>
+                <Image
+                  src="/images/book/identity-encounter-zh-workbook.jpg"
+                  alt="Identity Encounter Chinese workbook cover"
+                  width={1220}
+                  height={1600}
+                  className="aspect-[3/4] w-full object-cover"
+                />
+                <figcaption className="mt-2 font-sans text-xs tracking-wide text-taupe-deep uppercase">
+                  Chinese workbook
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+      ) : null}
       <section className="mx-auto grid max-w-6xl gap-5 px-5 py-14 md:grid-cols-2">
         {items.map((item) => {
           const external = item.href.startsWith("http");

@@ -37,21 +37,44 @@ export function IdentityEncounter({ lang }: { lang: "en" | "zh" }) {
       <header className="border-b border-line bg-[#f3ebe1]">
         <div className="mx-auto max-w-5xl px-5 py-12">
           <p className="text-xl leading-relaxed text-ink/80">{copy.identity.page.fields.subtitle}</p>
-          <div className="mt-8 grid items-start gap-6 sm:grid-cols-[1.4fr_0.8fr]">
-            <Image
-              src="/images/book/identity-encounter-en.jpg"
-              alt="Identity Encounter with Steve Chua"
-              width={960}
-              height={540}
-              className="h-auto w-full"
-            />
-            <Image
-              src="/images/book/identity-encounter-zh-workbook.jpg"
-              alt="Identity Encounter Chinese workbook cover"
-              width={1220}
-              height={1600}
-              className="h-auto w-full"
-            />
+          <div className="mt-8 grid items-start gap-6 md:grid-cols-[1.3fr_0.7fr]">
+            <figure>
+              <Image
+                src="/images/book/identity-encounter-en.jpg"
+                alt="Identity Encounter with Steve Chua"
+                width={960}
+                height={540}
+                className="h-auto w-full"
+              />
+              <figcaption className="mt-2 font-sans text-xs tracking-wide text-taupe-deep uppercase">
+                Identity Encounter
+              </figcaption>
+            </figure>
+            <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-1">
+              <figure>
+                <div className="flex aspect-[3/4] items-center justify-center border border-dashed border-ink/30 bg-paper px-4 text-center">
+                  <p className="font-sans text-sm leading-relaxed text-ink/70">
+                    English workbook
+                    <span className="mt-2 block text-xs tracking-wide uppercase">Cover coming</span>
+                  </p>
+                </div>
+                <figcaption className="mt-2 font-sans text-xs tracking-wide text-taupe-deep uppercase">
+                  English workbook
+                </figcaption>
+              </figure>
+              <figure>
+                <Image
+                  src="/images/book/identity-encounter-zh-workbook.jpg"
+                  alt="Identity Encounter Chinese workbook cover"
+                  width={1220}
+                  height={1600}
+                  className="h-auto w-full"
+                />
+                <figcaption className="mt-2 font-sans text-xs tracking-wide text-taupe-deep uppercase">
+                  Chinese workbook
+                </figcaption>
+              </figure>
+            </div>
           </div>
           <nav aria-label="Language" className="mt-8 flex gap-3 font-sans text-sm">
             {editions.map((edition) => {
