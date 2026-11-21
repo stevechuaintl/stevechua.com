@@ -2,7 +2,7 @@
 
 eyebrow: Seminar & Conference Speaking
 h1: Identity-first leadership for your stage
-intro: Steve Chua has traveled internationally as a conference speaker with a message that still shapes his work: Transform Your Life, Transform Your World. He brings the same identity-first approach he uses with executives to keynotes, seminars, and workshops. He starts with who leaders are, then moves to how they lead.
+intro: Steve Chua is a sought-after conference and motivational speaker. He empowers identity, and he transforms it, so the change reaches the world each person touches. He has carried that message into rooms since 1993.
 button: Invite Steve to speak (opens the Contact Steve modal with Inquiry type "Seminar & Conference Speaking" preselected; no-JS fallback /contact?type=speaking)
 image: /images/intl/Talk-in-conference-hall-369735.jpg (stock conference image, already in the pack), or the headshot
 

@@ -7,16 +7,18 @@ export function Portrait({
   sizes,
   className = "",
   position = "50% 25%",
+  offset = "gold",
 }: {
   image: Shot;
   priority?: boolean;
   sizes: string;
   className?: string;
   position?: string;
+  offset?: "gold" | "leaf";
 }) {
   return (
     <div className={`photo-frame ${className}`}>
-      <span className="photo-frame-offset" aria-hidden="true" />
+      <span className={`photo-frame-offset ${offset === "leaf" ? "photo-frame-leaf" : ""}`} aria-hidden="true" />
       <Image
         src={image.src}
         alt={image.alt}

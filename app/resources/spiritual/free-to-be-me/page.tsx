@@ -98,13 +98,32 @@ export default function FreeToBeMePage() {
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-12 md:py-20">
           <div className="md:col-span-5">
             <Image
-              src={cover}
-              alt="Cover of the Free To Be Me audiobook by Steve and Barbara Chua"
-              width={500}
-              height={500}
+              src="/images/book/free-to-be-me-mockup.jpg"
+              alt="Free To Be Me, the book by Steve and Barbara Chua"
+              width={453}
+              height={467}
               priority
               className="h-auto w-full max-w-md"
             />
+            <div className="mt-5 flex items-end gap-4">
+              <Image
+                src="/images/book/free-to-be-me-front.jpg"
+                alt="Front cover of Free To Be Me"
+                width={1770}
+                height={2775}
+                className="h-36 w-auto"
+              />
+              <a href={audio.audibleUrl} className="block">
+                <Image
+                  src="/images/book/free-to-be-me-audible-qr.png"
+                  alt="QR code for the Free To Be Me audiobook on Audible"
+                  width={480}
+                  height={480}
+                  className="h-28 w-28 bg-paper p-1"
+                />
+                <span className="mt-2 block font-sans text-xs text-ink/70">Audiobook on Audible</span>
+              </a>
+            </div>
           </div>
           <div className="md:col-span-7">
             <Kicker>Book and audiobook</Kicker>

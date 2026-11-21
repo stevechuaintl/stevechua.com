@@ -5,29 +5,41 @@ Order matters. Executive coaching clients are the primary audience, so the page 
 ## 1. Hero (coaching)
 eyebrow: Executive Life and Leadership Coach
 h1: Leadership that starts with who you are.
-body: Steve Chua coaches executives who are done proving their worth on a title. The work starts with identity, not a new system. Purpose comes after that. The team, the culture, and the rest of life follow.
+body: Steve Chua coaches executives who are done proving their worth through a title. Once identity and purpose are aligned, purpose flows from who you are. The team, the culture, and the rest of life follow.
 button: Contact Steve (opens the modal with Inquiry type "One-on-One Coaching" preselected)
 secondary link: The full approach → /coaching
 image: /images/steve-headshot.jpg (site.config.json `headshot`)
 
 ## 2. Identity-first leadership
-heading: Influence is not the starting point
-body: John Maxwell says leadership is influence. Simon Sinek says start with why. Steve starts with identity. A leader who knows who they are stops performing the role and starts leading from it.
+heading: Everything rises and falls on identity
+body: Some say leadership is influence. Others say it starts with why. Steve believes everything rises and falls on identity. A leader who knows who they are stops performing the role and starts leading from it, and from that place your why and your influence flow.
 
 ## 3. How Steve works with leaders
 A row of four cards, each opening the modal with its inquiry type preselected:
-- **One-on-One Coaching**: A private conversation about who you are, and how that shows up in the decisions you make.
-- **Small Group**: The same work with a leadership team willing to be honest with each other.
-- **Workshops**: A working session on culture, communication, or the team. Not a poster of values.
-- **Seminar & Conference Speaking**: The message he has carried since 1993. Transform your life, and the world around you changes with it. → /speaking
+- **One-on-One Coaching**: Contact Steve if you want to become the best version of yourself, aligning the flow of your identity and purpose toward success and significance.
+- **Small-Group Workshops**: A small-group workshop brings a team into the same room to build a dynamic, cohesive culture, with clear communication and a vision, a purpose, and an ownership they share.
+- **Speaking**: Steve is a sought-after conference and motivational speaker. He empowers identity, and he transforms it, so the change reaches the world each person touches. → /speaking
 
-## 4. Coaching focuses (grid of 8, short; each links to /coaching#<slug>)
+## 4. The work for you
+heading: What this work does for you
+body: These are the places Steve has spent his life, and the places he will work with you. The point is not a list of what he has already done. It is what changes in you, and then in the people who have to live with your leadership.
+
+## 5. Coaching focuses (grid of 8, short; each links to /coaching#<slug>)
 Creating Culture, Enhancing Communication, Relationship Building, Developing Teams, Troubleshooting, Balancing Life, Discovering Identity, Finding Purpose (the first sentence of each, from coaching.md).
 
 ## 5. Heart culture
-body: Steve works on the heart culture of a company and of the people who lead it. Honor, life, and empowerment. A memo from the top rarely lasts. A leader who is secure in who they are changes the room.
+body: You do not leave with a slogan. You leave knowing who you are, and with a way of leading that your team can feel. Honor, life, and empowerment stop being words on a wall. They become the room you walk into, and the room you leave behind you.
 
-## 6. Testimonial
+## 6. Discovering your identity
+heading: Discovering your identity
+body: The essays keep returning to the same ground. This is the work underneath the work.
+- Your worth is already yours. A title did not give it to you, and the next win will not take it away.
+- Live from the value you already have, instead of spending every room trying to prove it.
+- The story you tell yourself is already leading. It decides what you attempt, what you avoid, and what you tolerate.
+- A strength you have never examined will eventually run you. What built the last chapter can trap the next one.
+- Fear and guilt are visitors. Left alone, they start answering to your name.
+
+## 7. Testimonial
 Render the `coaching_clients` list from content/data/testimonials.json (one quote today) with the confidentiality note from sitewide.md.
 
 ## 7. Featured articles

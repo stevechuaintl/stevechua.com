@@ -115,15 +115,15 @@
 }
 
 .btn-shine.btn-brand {
-  border-color: #b8861b;
-  background-color: var(--color-gold);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(23, 20, 15, 0.08) 100%);
-  color: var(--color-ink);
+  border-color: #3e5a22;
+  background-color: #6e8b3d;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(16, 40, 28, 0.12) 100%);
+  color: #f6f1e7;
 }
 @media (hover: hover) {
   .btn-shine.btn-brand:hover,
   .btn-shine.btn-brand:focus-visible {
-    background-color: #f2c14b;
+    background-color: #7ea14a;
   }
 }
 
@@ -166,6 +166,10 @@
   inset: 7% -4% -7% 5%;
   background: var(--color-gold);
   clip-path: polygon(0 18%, 100% 0, 100% 82%, 0 100%);
+}
+
+.photo-frame-leaf {
+  background: #6e8b3d;
 }
 .photo-shot {
   position: relative;

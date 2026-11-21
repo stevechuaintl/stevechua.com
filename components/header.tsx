@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { ContactLink } from "@/components/contact-provider";
@@ -28,12 +29,22 @@ export function Header({ nav, ctaLabel, eyebrow }: { nav: NavLink[]; ctaLabel: s
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-4">
-        <Link href="/" className="group block min-w-0">
-          <span translate="no" className="block font-serif text-2xl leading-none font-medium tracking-tight text-ink">
-            Steve Chua
-          </span>
-          <span className="mt-1 block font-sans text-[10px] tracking-[0.16em] text-taupe-deep uppercase">
-            {eyebrow}
+        <Link href="/" className="group flex min-w-0 items-center gap-3">
+          <Image
+            src="/images/brand/tree-mark.png"
+            alt=""
+            width={1180}
+            height={840}
+            className="h-11 w-auto"
+            priority
+          />
+          <span className="block min-w-0">
+            <span translate="no" className="block font-serif text-2xl leading-none font-medium tracking-tight text-ink">
+              Steve Chua
+            </span>
+            <span className="mt-1 hidden font-sans text-[10px] tracking-[0.16em] text-taupe-deep uppercase sm:block">
+              {eyebrow}
+            </span>
           </span>
         </Link>
 

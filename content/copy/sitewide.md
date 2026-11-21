@@ -3,7 +3,7 @@
 ## Identity
 name: Steve Chua
 title: Executive Life and Leadership Coach
-brandLine: Identity first. Purpose second.
+brandLine: Identity, aligned with purpose, becomes destiny.
 tagline: Leadership that starts with who you are.
 
 ## Primary CTA (every instance opens the shared Contact Steve modal; /contact is the no-JS fallback)
@@ -24,7 +24,7 @@ On mobile, the menu is a flat list: Coaching, Speaking, About, Media, Podcast, B
 - No newsletter signup until Steve picks a newsletter tool.
 
 ## Default meta description
-Steve Chua coaches executives on identity first, then purpose. The work shows up in how they lead, at work and in the rest of life.
+Steve Chua coaches executives who are done proving their worth through a title. When identity and purpose are aligned, purpose flows from who you are.
 
 ## Testimonial confidentiality note (use under or above every testimonials block)
 Names withheld to protect client confidentiality.

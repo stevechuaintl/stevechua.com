@@ -148,12 +148,8 @@
         "label": "One-on-One Coaching"
       },
       {
-        "value": "small-group",
-        "label": "Small Group"
-      },
-      {
-        "value": "workshops",
-        "label": "Workshops"
+        "value": "small-group-workshops",
+        "label": "Small-Group Workshops"
       },
       {
         "value": "speaking",

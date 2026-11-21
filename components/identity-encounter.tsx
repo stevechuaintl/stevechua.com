@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ContactLink } from "@/components/contact-provider";
 import { JsonLd, breadcrumb } from "@/components/json-ld";
 import { RichText } from "@/components/rich-text";
@@ -25,7 +26,7 @@ export function IdentityEncounter({ lang }: { lang: "en" | "zh" }) {
         ])}
       />
       <header className="border-b border-line bg-[#f3ebe1]">
-        <div className="mx-auto max-w-3xl px-5 py-16 md:py-20">
+        <div className="mx-auto max-w-5xl px-5 py-16 md:py-20">
           <p className="font-sans text-sm text-olive-deep">
             <Link href="/resources/spiritual" className="underline-offset-4 hover:underline">
               Spiritual resources
@@ -33,6 +34,22 @@ export function IdentityEncounter({ lang }: { lang: "en" | "zh" }) {
           </p>
           <h1 className="mt-4 font-serif text-5xl font-medium md:text-6xl">{copy.identity.page.fields.h1}</h1>
           <p className="mt-4 text-xl leading-relaxed text-ink/80">{copy.identity.page.fields.subtitle}</p>
+          <div className="mt-8 grid items-start gap-6 sm:grid-cols-[1.4fr_0.8fr]">
+            <Image
+              src="/images/book/identity-encounter-en.jpg"
+              alt="Identity Encounter with Steve Chua"
+              width={960}
+              height={540}
+              className="h-auto w-full"
+            />
+            <Image
+              src="/images/book/identity-encounter-zh-workbook.jpg"
+              alt="Identity Encounter Chinese workbook cover"
+              width={1220}
+              height={1600}
+              className="h-auto w-full"
+            />
+          </div>
           <nav aria-label="Language" className="mt-8 flex gap-3 font-sans text-sm">
             {editions.map((edition) => {
               const href = edition.lang === "zh" ? `${base}/zh` : base;
