@@ -10,8 +10,9 @@ import {
 } from "@/lib/articles";
 import { formatDate } from "@/lib/format";
 import { absoluteUrl, headshot, personJsonLd } from "@/lib/site";
-import { JsonLd, breadcrumb } from "@/components/json-ld";
 import { ArticleCard } from "@/components/article-card";
+import { JigsawBanner } from "@/components/jigsaw";
+import { JsonLd, breadcrumb } from "@/components/json-ld";
 
 export function ArticleView({ article }: { article: Article }) {
   const neighbors = seriesNeighbors(article);
@@ -44,21 +45,23 @@ export function ArticleView({ article }: { article: Article }) {
           { name: article.title, path },
         ])}
       />
+      <JigsawBanner>
+        <p className="font-sans text-xs font-medium tracking-[0.18em] uppercase">
+          {article.glass === "plain" ? (
+            <Link href={categoryPath(article.category)} className="hover:underline">
+              {article.category}
+            </Link>
+          ) : (
+            <Link href="/faith" className="hover:underline">
+              Faith
+            </Link>
+          )}
+        </p>
+        <h1 className="mt-4 font-serif text-4xl leading-[1.05] font-medium md:text-5xl">{article.title}</h1>
+      </JigsawBanner>
       <header className="border-b border-line">
-        <div className="mx-auto max-w-3xl px-5 py-16 md:py-24">
-          <p className="font-sans text-xs font-medium tracking-[0.18em] text-olive uppercase">
-            {article.glass === "plain" ? (
-              <Link href={categoryPath(article.category)} className="hover:underline">
-                {article.category}
-              </Link>
-            ) : (
-              <Link href="/faith" className="hover:underline">
-                Faith
-              </Link>
-            )}
-          </p>
-          <h1 className="mt-4 font-serif text-5xl leading-[1.05] font-medium md:text-6xl">{article.title}</h1>
-          <p className="mt-6 text-xl leading-relaxed text-ink/80">{article.excerpt}</p>
+        <div className="mx-auto max-w-3xl px-5 py-10">
+          <p className="text-xl leading-relaxed text-ink/80">{article.excerpt}</p>
           <p className="mt-6 flex items-center gap-3 font-sans text-sm text-taupe-deep">
             <Image
               src={headshot.square.src}

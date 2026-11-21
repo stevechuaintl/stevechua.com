@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { BuyDirect } from "@/components/BuyDirect";
+import { JigsawBanner } from "@/components/jigsaw";
 import { JsonLd, breadcrumb } from "@/components/json-ld";
 import { LiteYouTube } from "@/components/lite-youtube";
 import { RichText } from "@/components/rich-text";
@@ -94,8 +95,13 @@ export default function FreeToBeMePage() {
           { name: "Free To Be Me", path: "/resources/spiritual/free-to-be-me" },
         ])}
       />
+      <JigsawBanner>
+        <Kicker>Book and audiobook</Kicker>
+        <h1 className="mt-4 font-serif text-4xl leading-tight font-medium md:text-6xl">{copy.book.page.fields.h1}</h1>
+        <p className="mt-3 font-serif text-2xl">{copy.book.page.fields.subtitle}</p>
+      </JigsawBanner>
       <header className="border-b border-line bg-[#f3ebe1]">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-12 md:py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <Image
               src="/images/book/free-to-be-me-mockup.jpg"
@@ -126,10 +132,7 @@ export default function FreeToBeMePage() {
             </div>
           </div>
           <div className="md:col-span-7">
-            <Kicker>Book and audiobook</Kicker>
-            <h1 className="mt-4 font-serif text-5xl leading-tight font-medium md:text-6xl">{copy.book.page.fields.h1}</h1>
-            <p className="mt-3 font-serif text-2xl text-ink/80">{copy.book.page.fields.subtitle}</p>
-            <p className="mt-3 font-sans text-sm tracking-wide text-taupe-deep">{copy.book.page.fields.byline}</p>
+            <p className="font-sans text-sm tracking-wide text-taupe-deep">{copy.book.page.fields.byline}</p>
             {audio.price != null ? (
               <p className="mt-6 font-serif text-4xl">{formatUsd(audio.price)}</p>
             ) : null}

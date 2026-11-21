@@ -12,7 +12,6 @@ const WORDS = [
   "Significance",
   "Succession",
   "Success",
-  "Identity",
 ] as const;
 
 type PieceStyle = CSSProperties & { "--c": number; "--r": number; "--drift": string };
@@ -20,9 +19,9 @@ type PieceStyle = CSSProperties & { "--c": number; "--r": number; "--drift": str
 function pieces(variant: "hero" | "banner") {
   const count = variant === "hero" ? 12 : 6;
   const cols = variant === "hero" ? 4 : 6;
-  return WORDS.slice(0, count).map((word, index) => {
+  return Array.from({ length: count }, (_, index) => {
     const column = index % cols;
-    return { word, index, column, row: Math.floor(index / cols) };
+    return { word: WORDS[index], index, column, row: Math.floor(index / cols) };
   });
 }
 
@@ -31,7 +30,7 @@ export function JigsawBoard({ variant }: { variant: "hero" | "banner" }) {
     <div className={`jigsaw-board jigsaw-board-${variant}`} aria-hidden="true">
       {pieces(variant).map((piece) => (
         <div
-          key={`${piece.word}-${piece.index}`}
+          key={piece.word ?? "portrait"}
           className="jigsaw-piece"
           style={
             {
@@ -41,7 +40,7 @@ export function JigsawBoard({ variant }: { variant: "hero" | "banner" }) {
             } as PieceStyle
           }
         >
-          <span>{piece.word}</span>
+          {piece.word ? <span>{piece.word}</span> : null}
           <i className="jigsaw-tab" />
         </div>
       ))}
