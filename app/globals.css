@@ -191,7 +191,7 @@
   clip-path: polygon(0 18%, 100% 0, 100% 82%, 0 100%);
 }
 
-/* Locked jigsaw field. Pieces are in place on load. Columns drift a few pixels. */
+/* Keyword columns. Assembled on load, drifting the way the panel walls do. */
 .jigsaw-stage {
   position: relative;
   isolation: isolate;
@@ -200,87 +200,68 @@
   color: #f6f1e7;
 }
 .jigsaw-home {
-  background:
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.72)),
-    #10281c;
+  min-height: 100svh;
 }
 .jigsaw-page {
   height: clamp(280px, 42vh, 460px);
 }
-.jigsaw-field {
-  position: relative;
-}
-.jigsaw-page .jigsaw-field {
+.jigsaw-wall {
   position: absolute;
-  inset: 0;
+  inset: -22% -8%;
+  display: flex;
+  gap: 10px;
+  transform: rotate(-11deg);
+  pointer-events: none;
 }
 .jigsaw-defs {
   position: absolute;
   width: 0;
   height: 0;
 }
-.jigsaw-board {
-  display: grid;
+.jigsaw-col {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
   gap: 10px;
-  padding: 10px;
-  animation: jigsaw-settle 0.45s ease-out both;
+  min-width: 0;
 }
-.jigsaw-home .jigsaw-board-hero {
-  position: relative;
-  min-height: 72vh;
+.jigsaw-col-up {
+  padding-top: 54px;
+  animation: jigsaw-up 32s linear infinite alternate;
 }
-.jigsaw-page .jigsaw-board {
-  position: absolute;
-  inset: 0;
-}
-.jigsaw-wide {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: repeat(3, minmax(0, 1fr));
-}
-.jigsaw-board-banner.jigsaw-wide {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  grid-template-rows: minmax(0, 1fr);
-}
-.jigsaw-narrow {
-  display: none;
+.jigsaw-col-down {
+  animation: jigsaw-down 36s linear infinite alternate;
 }
 .jigsaw-piece {
   container-type: inline-size;
-  position: relative;
   display: flex;
-  min-width: 0;
-  min-height: 0;
+  flex: none;
   align-items: center;
   justify-content: center;
-  padding: 16% 14%;
+  height: 168px;
+  padding: 14% 12%;
   background-color: var(--tone);
   background-image:
-    linear-gradient(155deg, rgba(255, 255, 255, 0.18), transparent 42%, rgba(0, 0, 0, 0.24)),
-    radial-gradient(90% 70% at 18% 0%, rgba(255, 255, 255, 0.16), transparent 55%);
+    linear-gradient(155deg, rgba(255, 255, 255, 0.18), transparent 40%, rgba(0, 0, 0, 0.22)),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 4px);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-  animation: jigsaw-drift 18s ease-in-out infinite;
-  animation-delay: calc(var(--c) * -3.2s);
 }
 .jigsaw-piece span {
   display: block;
   max-width: 100%;
   font-family: var(--font-cormorant), serif;
-  font-size: 10.8cqi;
+  font-size: 11.5cqi;
   font-weight: 600;
   line-height: 0.95;
   letter-spacing: -0.03em;
   text-align: center;
   color: #f6f1e7;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
-}
-.jigsaw-piece-name span {
-  color: #c6d36a;
-  font-style: italic;
+  transform: rotate(11deg);
 }
 .jigsaw-shine {
   pointer-events: none;
   position: absolute;
-  inset: 0;
+  inset: -10%;
   background: linear-gradient(105deg, transparent 36%, rgba(255, 255, 255, 0.16) 50%, transparent 64%);
   transform: translateX(-120%);
   animation: jigsaw-shine 12s ease-in-out infinite;
@@ -289,15 +270,21 @@
   pointer-events: none;
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.1) 24%, rgba(0, 0, 0, 0.16) 72%, rgba(0, 0, 0, 0.62) 100%);
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.62) 0%,
+    rgba(0, 0, 0, 0.22) 28%,
+    rgba(0, 0, 0, 0.28) 58%,
+    rgba(0, 0, 0, 0.82) 100%
+  );
 }
 .jigsaw-glow {
   pointer-events: none;
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(440px 280px at 90% 0%, rgba(110, 139, 61, 0.42), transparent 70%),
-    radial-gradient(380px 260px at 0% 100%, rgba(198, 211, 106, 0.16), transparent 72%);
+    radial-gradient(440px 280px at 88% 0%, rgba(110, 139, 61, 0.45), transparent 70%),
+    radial-gradient(380px 240px at 0% 100%, rgba(198, 211, 106, 0.16), transparent 72%);
 }
 .jigsaw-copy h1,
 .jigsaw-copy h2 {
@@ -311,13 +298,13 @@
   color: #c6d36a;
 }
 
-@keyframes jigsaw-settle {
-  from { transform: translate3d(0, 8px, 0); }
-  to { transform: translate3d(0, 0, 0); }
+@keyframes jigsaw-up {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -72px, 0); }
 }
-@keyframes jigsaw-drift {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, var(--drift), 0); }
+@keyframes jigsaw-down {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, 72px, 0); }
 }
 @keyframes jigsaw-shine {
   0%, 58% { transform: translateX(-120%); }
@@ -325,28 +312,30 @@
 }
 
 @media (max-width: 767px) {
-  .jigsaw-wide { display: none; }
-  .jigsaw-narrow {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(6, minmax(96px, 15vh));
+  .jigsaw-wall {
+    inset: -16% -4%;
     gap: 8px;
-    padding: 8px;
+    transform: rotate(-8deg);
   }
-  .jigsaw-board-banner.jigsaw-narrow {
-    grid-template-rows: repeat(3, minmax(0, 1fr));
+  .jigsaw-col:nth-child(n + 3) {
+    display: none;
   }
-  .jigsaw-home .jigsaw-board-hero.jigsaw-narrow {
-    min-height: 0;
+  .jigsaw-col {
+    gap: 8px;
+  }
+  .jigsaw-piece {
+    height: 148px;
+    padding: 16% 10%;
   }
   .jigsaw-piece span {
-    font-size: clamp(1.05rem, 11cqi, 1.55rem);
+    font-size: clamp(1.15rem, 5.2vw, 1.45rem);
+    transform: rotate(8deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .jigsaw-board,
-  .jigsaw-piece,
+  .jigsaw-col-up,
+  .jigsaw-col-down,
   .jigsaw-shine {
     animation: none;
   }
