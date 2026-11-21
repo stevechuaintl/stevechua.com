@@ -287,6 +287,32 @@
   inset: 0;
   background: none;
 }
+.jigsaw-home .puzzle-wall {
+  filter: brightness(0.82) saturate(0.86);
+}
+.hero-copy {
+  position: relative;
+  isolation: isolate;
+}
+.hero-copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -10%;
+  right: -4%;
+  top: -10%;
+  bottom: -12%;
+  pointer-events: none;
+  border-radius: 46%;
+  background: radial-gradient(
+    90% 80% at 28% 46%,
+    rgba(6, 12, 10, 0.82) 0%,
+    rgba(6, 12, 10, 0.64) 46%,
+    rgba(6, 12, 10, 0.22) 70%,
+    transparent 84%
+  );
+  filter: blur(18px);
+}
 .jigsaw-home h1,
 .jigsaw-home p,
 .jigsaw-home a {
@@ -332,6 +358,24 @@
   }
   .puzzle-strip:nth-child(n + 3) {
     display: none;
+  }
+  .jigsaw-home .puzzle-wall {
+    transform: translate(-50%, -56%) rotate(-30deg);
+  }
+  .hero-copy::before {
+    left: -18%;
+    right: -18%;
+    top: -8%;
+    bottom: -8%;
+    border-radius: 40%;
+    background: radial-gradient(
+      100% 90% at 50% 42%,
+      rgba(6, 12, 10, 0.9) 0%,
+      rgba(6, 12, 10, 0.78) 50%,
+      rgba(6, 12, 10, 0.28) 72%,
+      transparent 86%
+    );
+    filter: blur(14px);
   }
 }
 

@@ -85,7 +85,7 @@ export default async function HomePage() {
         <div className="jigsaw-glow" />
         <div className="jigsaw-read" aria-hidden="true" />
         <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-5 pt-28 pb-16">
-          <div className="max-w-3xl">
+          <div className="hero-copy max-w-3xl">
             <Image
               src="/images/brand/tree-mark.png"
               alt=""
@@ -103,7 +103,7 @@ export default async function HomePage() {
             <p className="mt-6 max-w-xl font-sans text-sm tracking-wide text-[#c6d36a] uppercase">
               {copy.sitewide.brandLine}
             </p>
-            <p className="mt-6 max-w-xl text-xl leading-relaxed text-[#f6f1e7]/85">
+            <p className="mt-6 max-w-xl text-xl leading-relaxed text-[#f6f1e7]">
               <RichText text={copy.home.hero.fields.body || ""} />
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
