@@ -1,4 +1,5 @@
 import { ContactLink } from "@/components/contact-provider";
+import { JigsawBanner } from "@/components/jigsaw";
 import { JsonLd, breadcrumb } from "@/components/json-ld";
 import { Portrait } from "@/components/portrait";
 import { RichText } from "@/components/rich-text";
@@ -30,15 +31,13 @@ export default function AboutPage() {
           { name: "About", path: "/about" },
         ])}
       />
-      <header className="border-b border-line">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-          <Kicker>{copy.about.fields.eyebrow}</Kicker>
-          <h1 className="mt-4 max-w-4xl font-serif text-5xl leading-[1.02] font-medium md:text-7xl">
-            {copy.about.fields.h1}
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg text-olive-deep">{copy.sitewide.brandLine}</p>
-        </div>
-      </header>
+      <JigsawBanner>
+        <Kicker>{copy.about.fields.eyebrow}</Kicker>
+        <h1 className="mt-4 max-w-4xl font-serif text-5xl leading-[1.02] font-medium md:text-6xl">
+          {copy.about.fields.h1}
+        </h1>
+        <p className="mt-5 max-w-2xl text-lg">{copy.sitewide.brandLine}</p>
+      </JigsawBanner>
 
       <section className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-12 md:py-24">
         <div className="md:col-span-5">

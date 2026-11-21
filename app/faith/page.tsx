@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArticleGrid } from "@/components/article-card";
+import { JigsawBanner } from "@/components/jigsaw";
 import { JsonLd, breadcrumb } from "@/components/json-ld";
 import { RichText } from "@/components/rich-text";
 import { liveArticles } from "@/lib/articles";
@@ -35,24 +36,24 @@ export default function FaithPage() {
           { name: "Faith & Ministry", path: "/faith" },
         ])}
       />
-      <header className="bg-[#f3ebe1]">
-        <div className="mx-auto max-w-3xl px-5 py-16 md:py-24">
-          <p className="font-sans text-xs font-medium tracking-[0.2em] text-taupe-deep uppercase">Faith and ministry</p>
-          <h1 className="mt-4 font-serif text-5xl leading-[1.02] font-medium md:text-7xl">{copy.faith.hero.fields.h1}</h1>
-          <div className="mt-6 space-y-4 text-xl leading-relaxed text-ink/80">
-            {copy.faith.hero.fields.body ? (
-              <p>
-                <RichText text={copy.faith.hero.fields.body} />
-              </p>
-            ) : null}
-            {copy.faith.hero.paragraphs.map((paragraph) => (
-              <p key={paragraph.slice(0, 24)}>
-                <RichText text={paragraph} />
-              </p>
-            ))}
-          </div>
+      <JigsawBanner>
+        <p className="font-sans text-xs font-medium tracking-[0.2em] text-[#c6d36a] uppercase">Faith and ministry</p>
+        <h1 className="mt-4 font-serif text-5xl leading-[1.02] font-medium md:text-6xl">{copy.faith.hero.fields.h1}</h1>
+      </JigsawBanner>
+      <section className="border-b border-line bg-[#f3ebe1]">
+        <div className="mx-auto max-w-3xl space-y-4 px-5 py-14 text-xl leading-relaxed text-ink/80">
+          {copy.faith.hero.fields.body ? (
+            <p>
+              <RichText text={copy.faith.hero.fields.body} />
+            </p>
+          ) : null}
+          {copy.faith.hero.paragraphs.map((paragraph) => (
+            <p key={paragraph.slice(0, 24)}>
+              <RichText text={paragraph} />
+            </p>
+          ))}
         </div>
-      </header>
+      </section>
 
       <section className="mx-auto max-w-3xl px-5 py-16">
         <h2 className="font-serif text-4xl font-medium">{copy.faith.ministry.heading}</h2>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ContactLink } from "@/components/contact-provider";
+import { JigsawBanner } from "@/components/jigsaw";
 import { JsonLd, breadcrumb } from "@/components/json-ld";
 import { RichText } from "@/components/rich-text";
 import { ButtonLink, Kicker } from "@/components/ui";
@@ -52,8 +53,14 @@ export default async function PodcastPage() {
           { name: "Podcast", path: "/podcast" },
         ])}
       />
+      <JigsawBanner>
+        <Kicker>
+          <RichText text={copy.podcast.fields.eyebrow || ""} />
+        </Kicker>
+        <h1 className="mt-4 font-serif text-4xl leading-[1.05] font-medium md:text-6xl">{copy.podcast.fields.h1}</h1>
+      </JigsawBanner>
       <header className="border-b border-line">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-12 md:py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-12">
           <div className="md:col-span-5">
             <Image
               src="/images/net/REBRANDupdated.jpg"
@@ -65,11 +72,7 @@ export default async function PodcastPage() {
             />
           </div>
           <div className="md:col-span-7">
-            <Kicker>
-              <RichText text={copy.podcast.fields.eyebrow || ""} />
-            </Kicker>
-            <h1 className="mt-4 font-serif text-5xl leading-[1.05] font-medium md:text-6xl">{copy.podcast.fields.h1}</h1>
-            <p className="mt-6 text-lg leading-relaxed text-ink/80">
+            <p className="text-lg leading-relaxed text-ink/80">
               <RichText text={copy.podcast.fields.body || ""} />
             </p>
             <div className="mt-8 flex flex-wrap gap-3">

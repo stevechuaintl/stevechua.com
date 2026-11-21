@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleGrid } from "@/components/article-card";
+import { JigsawBanner } from "@/components/jigsaw";
 import { JsonLd, breadcrumb } from "@/components/json-ld";
 import { Kicker } from "@/components/ui";
 import {
@@ -44,18 +45,14 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           { name: category, path: categoryPath(category) },
         ])}
       />
-      <header className="border-b border-line">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <Kicker>
-            <Link href="/blog" className="hover:underline">
-              Blog
-            </Link>
-          </Kicker>
-          <h1 className="mt-4 max-w-3xl font-serif text-5xl leading-tight font-medium md:text-6xl">
-            {category}
-          </h1>
-        </div>
-      </header>
+      <JigsawBanner>
+        <Kicker>
+          <Link href="/blog" className="hover:underline">
+            Blog
+          </Link>
+        </Kicker>
+        <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight font-medium md:text-6xl">{category}</h1>
+      </JigsawBanner>
       <section className="mx-auto max-w-6xl px-5 py-12">
         {articles.length > 0 ? (
           <ArticleGrid articles={articles} />

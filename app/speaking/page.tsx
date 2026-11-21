@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ContactLink } from "@/components/contact-provider";
+import { JigsawBanner } from "@/components/jigsaw";
 import { JsonLd, breadcrumb } from "@/components/json-ld";
 import { Portrait } from "@/components/portrait";
 import { RichText } from "@/components/rich-text";
@@ -35,12 +36,14 @@ export default function SpeakingPage() {
           { name: "Speaking", path: "/speaking" },
         ])}
       />
-      <header className="border-b border-line">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-24">
+      <JigsawBanner>
+        <Kicker>{copy.speaking.eyebrow}</Kicker>
+        <h1 className="mt-4 font-serif text-5xl leading-[1.05] font-medium md:text-6xl">{copy.speaking.title}</h1>
+      </JigsawBanner>
+      <section className="border-b border-line">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2">
           <div>
-            <Kicker>{copy.speaking.eyebrow}</Kicker>
-            <h1 className="mt-4 font-serif text-5xl leading-[1.05] font-medium md:text-6xl">{copy.speaking.title}</h1>
-            <p className="mt-6 max-w-xl text-xl leading-relaxed text-ink/80">
+            <p className="max-w-xl text-xl leading-relaxed text-ink/80">
               <RichText text={copy.speaking.intro} />
             </p>
             <div className="mt-8">
@@ -49,7 +52,7 @@ export default function SpeakingPage() {
           </div>
           <Portrait image={photo} priority sizes="(min-width: 768px) 420px, 100vw" className="aspect-[4/5] w-full" />
         </div>
-      </header>
+      </section>
 
       <section className="mx-auto max-w-6xl px-5 py-20">
         <h2 className="font-serif text-4xl font-medium">Topics</h2>

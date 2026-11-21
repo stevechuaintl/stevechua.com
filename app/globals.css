@@ -113,6 +113,10 @@
     inset 0 2px 6px rgba(0, 0, 0, 0.35),
     0 1px 1px rgba(23, 20, 15, 0.12);
 }
+.btn-shine:active::after {
+  transform: translateX(130%);
+  transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
 
 .btn-shine.btn-brand {
   border-color: #3e5a22;
@@ -153,6 +157,10 @@
     transition: none;
     transform: translateX(-130%);
   }
+  .btn-shine:active::after {
+    transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+    transform: translateX(130%);
+  }
 }
 
 /* Angled offset square, from the Legacy Publishing author photos. */
@@ -181,4 +189,173 @@
 }
 .photo-angle {
   clip-path: polygon(0 18%, 100% 0, 100% 82%, 0 100%);
+}
+
+/* Locked jigsaw field. Pieces are in place on load. Columns drift a few pixels. */
+.jigsaw-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #10281c;
+  color: #f6f1e7;
+}
+.jigsaw-home {
+  min-height: 100svh;
+}
+.jigsaw-page {
+  height: clamp(280px, 42vh, 460px);
+}
+.jigsaw-board {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+  animation: jigsaw-settle 0.45s ease-out both;
+}
+.jigsaw-board-hero {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+.jigsaw-board-banner {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+}
+.jigsaw-piece {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background-color: #143028;
+  background-image: url("/images/steve-headshot.jpg");
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  animation: jigsaw-drift 18s ease-in-out infinite;
+  animation-delay: calc(var(--c) * -3.2s);
+}
+.jigsaw-board-hero .jigsaw-piece {
+  background-size: 400% 300%;
+  background-position: calc(var(--c) * 100% / 3) calc(var(--r) * 100% / 2);
+}
+.jigsaw-board-banner .jigsaw-piece {
+  background-size: 600% 220%;
+  background-position: calc(var(--c) * 20%) 22%;
+}
+.jigsaw-piece span {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  overflow: hidden;
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(0.58rem, 1.05vw, 0.74rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #f6f1e7;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
+}
+.jigsaw-tab {
+  position: absolute;
+  top: 46%;
+  right: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #6e8b3d;
+  box-shadow: 0 0 0 3px #10281c;
+}
+.jigsaw-shine {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 36%, rgba(255, 255, 255, 0.2) 50%, transparent 64%);
+  transform: translateX(-120%);
+  animation: jigsaw-shine 12s ease-in-out infinite;
+}
+.jigsaw-shade {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.74) 0%, rgba(0, 0, 0, 0.34) 46%, rgba(0, 0, 0, 0.8) 100%);
+}
+.jigsaw-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(440px 280px at 90% 0%, rgba(110, 139, 61, 0.5), transparent 70%),
+    radial-gradient(380px 260px at 0% 100%, rgba(198, 211, 106, 0.2), transparent 72%);
+}
+.jigsaw-copy h1,
+.jigsaw-copy h2 {
+  color: #f6f1e7;
+}
+.jigsaw-copy p {
+  color: rgba(246, 241, 231, 0.88);
+}
+.jigsaw-copy .text-gold,
+.jigsaw-copy a {
+  color: #c6d36a;
+}
+
+@keyframes jigsaw-settle {
+  from { transform: translate3d(0, 8px, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes jigsaw-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, var(--drift), 0); }
+}
+@keyframes jigsaw-shine {
+  0%, 58% { transform: translateX(-120%); }
+  82%, 100% { transform: translateX(120%); }
+}
+
+@media (max-width: 767px) {
+  .jigsaw-board {
+    gap: 6px;
+    padding: 6px;
+  }
+  .jigsaw-board-hero {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+  .jigsaw-board-hero .jigsaw-piece:nth-child(n + 7) {
+    display: none;
+  }
+  .jigsaw-board-hero .jigsaw-piece {
+    background-size: 200% 300%;
+  }
+  .jigsaw-board-hero .jigsaw-piece:nth-child(1) { background-position: 0% 0%; }
+  .jigsaw-board-hero .jigsaw-piece:nth-child(2) { background-position: 100% 0%; }
+  .jigsaw-board-hero .jigsaw-piece:nth-child(3) { background-position: 0% 50%; }
+  .jigsaw-board-hero .jigsaw-piece:nth-child(4) { background-position: 100% 50%; }
+  .jigsaw-board-hero .jigsaw-piece:nth-child(5) { background-position: 0% 100%; }
+  .jigsaw-board-hero .jigsaw-piece:nth-child(6) { background-position: 100% 100%; }
+  .jigsaw-board-banner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .jigsaw-board-banner .jigsaw-piece:nth-child(n + 5) {
+    display: none;
+  }
+  .jigsaw-board-banner .jigsaw-piece {
+    background-size: 200% 200%;
+  }
+  .jigsaw-board-banner .jigsaw-piece:nth-child(1) { background-position: 0% 12%; }
+  .jigsaw-board-banner .jigsaw-piece:nth-child(2) { background-position: 100% 12%; }
+  .jigsaw-board-banner .jigsaw-piece:nth-child(3) { background-position: 0% 78%; }
+  .jigsaw-board-banner .jigsaw-piece:nth-child(4) { background-position: 100% 78%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jigsaw-board,
+  .jigsaw-piece,
+  .jigsaw-shine {
+    animation: none;
+  }
 }

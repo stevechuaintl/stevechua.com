@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArticleGrid } from "@/components/article-card";
+import { JigsawBanner } from "@/components/jigsaw";
 import { JsonLd, breadcrumb } from "@/components/json-ld";
 import { Kicker } from "@/components/ui";
 import { categoryPath, liveArticles, PLAIN_CATEGORIES } from "@/lib/articles";
@@ -24,18 +25,16 @@ export default function BlogPage() {
           { name: "Blog", path: "/blog" },
         ])}
       />
-      <header className="border-b border-line">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-          <Kicker>Blog</Kicker>
-          <h1 className="mt-4 max-w-3xl font-serif text-5xl leading-tight font-medium md:text-7xl">
-            Leadership, written plainly.
-          </h1>
-          <p className="mt-6 max-w-2xl text-xl leading-relaxed text-ink/80">
-            Notes from the coaching work: trust, culture, identity, and the habits that make a
-            leader someone people can follow.
-          </p>
-        </div>
-      </header>
+      <JigsawBanner>
+        <Kicker>Blog</Kicker>
+        <h1 className="mt-4 max-w-3xl font-serif text-5xl leading-tight font-medium md:text-6xl">
+          Leadership, written plainly.
+        </h1>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed">
+          Notes from the coaching work: trust, culture, identity, and the habits that make a
+          leader someone people can follow.
+        </p>
+      </JigsawBanner>
       <section className="mx-auto max-w-6xl px-5 py-12">
         <nav aria-label="Categories" className="flex flex-wrap gap-2">
           {PLAIN_CATEGORIES.map((category) => (

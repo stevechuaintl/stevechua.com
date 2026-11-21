@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ContactLink } from "@/components/contact-provider";
 import { FeaturedThemes } from "@/components/featured-themes";
+import { JigsawBoard } from "@/components/jigsaw";
 import { LiteYouTube } from "@/components/lite-youtube";
-import { Portrait } from "@/components/portrait";
 import { Testimonials } from "@/components/testimonials";
 import { ButtonLink } from "@/components/ui";
 import { RichText } from "@/components/rich-text";
@@ -79,11 +79,12 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-[#10281c] text-[#f6f1e7]">
-        <div className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[#6e8b3d]/40 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-0 left-0 h-64 w-64 rounded-full bg-[#c6d36a]/20 blur-3xl" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-12 md:py-24">
-          <div className="md:col-span-7">
+      <section className="jigsaw-stage jigsaw-home">
+        <JigsawBoard variant="hero" />
+        <div className="jigsaw-shade" />
+        <div className="jigsaw-glow" />
+        <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-5 pt-28 pb-16 md:justify-center md:py-28">
+          <div className="max-w-3xl">
             <Image
               src="/images/brand/tree-mark.png"
               alt=""
@@ -112,16 +113,7 @@ export default async function HomePage() {
                 </Link>
               ) : null}
             </div>
-          </div>
-          <div className="md:col-span-5">
-            <Portrait
-              image={headshot}
-              priority
-              offset="leaf"
-              sizes="(min-width: 768px) 420px, 100vw"
-              className="aspect-[4/5] w-full"
-            />
-            <p className="mt-4 font-sans text-xs tracking-[0.16em] text-[#c6d36a] uppercase">Claremont, California</p>
+            <p className="mt-6 font-sans text-xs tracking-[0.16em] text-[#c6d36a] uppercase">Claremont, California</p>
           </div>
         </div>
       </section>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ContactLink } from "@/components/contact-provider";
+import { JigsawBanner } from "@/components/jigsaw";
 import { JsonLd, breadcrumb } from "@/components/json-ld";
 import { LiteYouTube } from "@/components/lite-youtube";
 import { Portrait } from "@/components/portrait";
@@ -36,12 +37,10 @@ export default async function MediaPage() {
           { name: "Media", path: "/media" },
         ])}
       />
-      <header className="border-b border-line">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <h1 className="font-serif text-5xl font-medium md:text-7xl">{copy.media.title}</h1>
-          <p className="mt-6 max-w-2xl text-xl leading-relaxed text-ink/80">{copy.media.intro}</p>
-        </div>
-      </header>
+      <JigsawBanner>
+        <h1 className="font-serif text-5xl font-medium md:text-6xl">{copy.media.title}</h1>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed">{copy.media.intro}</p>
+      </JigsawBanner>
 
       <section className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-12">
         <div className="md:col-span-7">

@@ -1,4 +1,5 @@
 import { ContactLink } from "@/components/contact-provider";
+import { JigsawBanner } from "@/components/jigsaw";
 import { JsonLd, breadcrumb } from "@/components/json-ld";
 import { Portrait } from "@/components/portrait";
 import { RichText } from "@/components/rich-text";
@@ -30,14 +31,16 @@ export default function CoachingPage() {
           { name: "Coaching", path: "/coaching" },
         ])}
       />
-      <header className="border-b border-line">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-24">
+      <JigsawBanner>
+        <Kicker>{copy.coaching.intro.fields.eyebrow}</Kicker>
+        <h1 className="mt-4 font-serif text-5xl leading-[1.05] font-medium md:text-6xl">
+          {copy.coaching.intro.fields.h1}
+        </h1>
+      </JigsawBanner>
+      <section className="border-b border-line">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2">
           <div>
-            <Kicker>{copy.coaching.intro.fields.eyebrow}</Kicker>
-            <h1 className="mt-4 font-serif text-5xl leading-[1.05] font-medium md:text-7xl">
-              {copy.coaching.intro.fields.h1}
-            </h1>
-            <p className="mt-6 max-w-xl text-xl leading-relaxed text-ink/80">
+            <p className="max-w-xl text-xl leading-relaxed text-ink/80">
               <RichText text={copy.coaching.intro.fields.body || ""} />
             </p>
             <div className="mt-8">
@@ -46,7 +49,7 @@ export default function CoachingPage() {
           </div>
           <Portrait image={photo} priority sizes="(min-width: 768px) 480px, 100vw" className="aspect-[4/5] w-full" />
         </div>
-      </header>
+      </section>
 
       <section className="mx-auto max-w-6xl px-5 py-20">
         <h2 className="font-serif text-4xl font-medium">{copy.home.focusesHeading}</h2>

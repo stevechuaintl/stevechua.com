@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { JigsawBanner } from "@/components/jigsaw";
 import { JsonLd, breadcrumb } from "@/components/json-ld";
 import { ResourceTabs } from "@/components/resource-tabs";
 import { RichText } from "@/components/rich-text";
@@ -57,18 +58,20 @@ export function ResourceIndex({
   return (
     <>
       <JsonLd data={breadcrumb(crumbs)} />
-      <header className={`border-b border-line ${active === "spiritual" ? "bg-[#f3ebe1]" : ""}`}>
-        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <Kicker>Resources</Kicker>
-          <h1 className="mt-4 font-serif text-5xl font-medium md:text-6xl">
-            {path === "/resources" ? copy.resources.title : section.heading.replace(/^Tab:\s*/, "").replace(/ \(.*/, "")}
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/80">{copy.resources.intro}</p>
-          <div className="mt-8">
+      <JigsawBanner>
+        <Kicker>Resources</Kicker>
+        <h1 className="mt-4 font-serif text-4xl font-medium md:text-6xl">
+          {path === "/resources" ? copy.resources.title : section.heading.replace(/^Tab:\s*/, "").replace(/ \(.*/, "")}
+        </h1>
+      </JigsawBanner>
+      <div className="border-b border-line">
+        <div className="mx-auto max-w-6xl px-5 py-8">
+          <p className="max-w-2xl text-lg leading-relaxed text-ink/80">{copy.resources.intro}</p>
+          <div className="mt-6">
             <ResourceTabs active={active} />
           </div>
         </div>
-      </header>
+      </div>
       <section className="mx-auto grid max-w-6xl gap-5 px-5 py-14 md:grid-cols-2">
         {items.map((item) => {
           const external = item.href.startsWith("http");

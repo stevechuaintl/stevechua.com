@@ -1,4 +1,5 @@
 import { ContactForm } from "@/components/contact-form";
+import { JigsawBanner } from "@/components/jigsaw";
 import { JsonLd, breadcrumb } from "@/components/json-ld";
 import { Portrait } from "@/components/portrait";
 import { getCopy } from "@/lib/copy";
@@ -35,12 +36,10 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           { name: "Contact", path: "/contact" },
         ])}
       />
-      <header className="border-b border-line">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <h1 className="max-w-3xl font-serif text-5xl font-medium md:text-7xl">{copy.contact.title}</h1>
-          <p className="mt-6 max-w-2xl text-xl leading-relaxed text-ink/80">{copy.contact.body}</p>
-        </div>
-      </header>
+      <JigsawBanner>
+        <h1 className="max-w-3xl font-serif text-5xl font-medium md:text-6xl">{copy.contact.title}</h1>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed">{copy.contact.body}</p>
+      </JigsawBanner>
       <section className="mx-auto grid max-w-6xl gap-16 px-5 py-16 md:grid-cols-2">
         <div className="relative">
           <ContactForm
