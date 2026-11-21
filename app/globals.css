@@ -215,9 +215,9 @@
   top: 50%;
   left: 50%;
   display: flex;
-  gap: 22px;
+  gap: 8px;
   width: max-content;
-  height: min(140vh, 2100px);
+  height: min(130vh, 1600px);
   transform: translate(-50%, -50%) rotate(-42deg);
   pointer-events: none;
 }
@@ -228,7 +228,7 @@
 .puzzle-track {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 8px;
   animation: puzzle-down 64s linear infinite;
 }
 .puzzle-strip-rev .puzzle-track {
@@ -237,36 +237,26 @@
 }
 .puzzle-row {
   display: flex;
-  gap: 22px;
+  gap: 8px;
 }
 .puzzle-piece {
   display: block;
-  width: 300px;
-  height: 300px;
+  width: 168px;
+  height: 168px;
   flex: none;
   overflow: visible;
 }
-.puzzle-etch {
-  font-family: var(--font-cormorant), Georgia, serif;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-.puzzle-label {
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: rotate(42deg);
-}
 .jigsaw-page .puzzle-piece {
-  width: 168px;
-  height: 168px;
+  width: 112px;
+  height: 112px;
 }
 .jigsaw-page .puzzle-wall {
-  height: min(88vh, 1200px);
-  gap: 16px;
+  height: min(88vh, 1000px);
+  gap: 8px;
 }
 .jigsaw-page .puzzle-track,
 .jigsaw-page .puzzle-row {
-  gap: 16px;
+  gap: 8px;
 }
 .jigsaw-shade {
   pointer-events: none;
@@ -286,9 +276,6 @@
   position: absolute;
   inset: 0;
   background: none;
-}
-.jigsaw-home .puzzle-wall {
-  filter: brightness(0.82) saturate(0.86);
 }
 .hero-copy {
   position: relative;
@@ -341,26 +328,20 @@
 
 @media (max-width: 767px) {
   .puzzle-wall {
-    gap: 14px;
-    height: min(160vh, 1600px);
-    transform: translate(-50%, -42%) rotate(-30deg);
+    gap: 8px;
+    height: min(120vh, 1100px);
+    transform: translate(-50%, -50%) rotate(-34deg);
   }
   .puzzle-track,
   .puzzle-row {
-    gap: 14px;
+    gap: 8px;
   }
   .puzzle-piece {
-    width: 214px;
-    height: 214px;
+    width: 118px;
+    height: 118px;
   }
-  .puzzle-label {
-    transform: rotate(30deg);
-  }
-  .puzzle-strip:nth-child(n + 3) {
+  .puzzle-strip:nth-child(n + 5) {
     display: none;
-  }
-  .jigsaw-home .puzzle-wall {
-    transform: translate(-50%, -56%) rotate(-30deg);
   }
   .hero-copy::before {
     left: -18%;
