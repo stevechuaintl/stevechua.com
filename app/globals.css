@@ -215,9 +215,9 @@
   top: 50%;
   left: 50%;
   display: flex;
-  gap: 16px;
+  gap: 22px;
   width: max-content;
-  height: min(130vh, 1680px);
+  height: min(140vh, 2100px);
   transform: translate(-50%, -50%) rotate(-42deg);
   pointer-events: none;
 }
@@ -228,21 +228,21 @@
 .puzzle-track {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  animation: puzzle-down 56s linear infinite;
+  gap: 22px;
+  animation: puzzle-down 64s linear infinite;
 }
 .puzzle-strip-rev .puzzle-track {
   animation-name: puzzle-up;
-  animation-delay: -18s;
+  animation-delay: -16s;
 }
 .puzzle-row {
   display: flex;
-  gap: 16px;
+  gap: 22px;
 }
 .puzzle-piece {
   display: block;
-  width: 168px;
-  height: 168px;
+  width: 300px;
+  height: 300px;
   flex: none;
   overflow: visible;
 }
@@ -257,16 +257,16 @@
   transform: rotate(42deg);
 }
 .jigsaw-page .puzzle-piece {
-  width: 118px;
-  height: 118px;
+  width: 168px;
+  height: 168px;
 }
 .jigsaw-page .puzzle-wall {
-  height: 78vh;
-  gap: 14px;
+  height: min(88vh, 1200px);
+  gap: 16px;
 }
 .jigsaw-page .puzzle-track,
 .jigsaw-page .puzzle-row {
-  gap: 14px;
+  gap: 16px;
 }
 .jigsaw-shade {
   pointer-events: none;
@@ -274,10 +274,10 @@
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.62) 0%,
-    rgba(0, 0, 0, 0.22) 28%,
-    rgba(0, 0, 0, 0.28) 58%,
-    rgba(0, 0, 0, 0.82) 100%
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(0, 0, 0, 0.1) 30%,
+    rgba(0, 0, 0, 0.14) 64%,
+    rgba(0, 0, 0, 0.7) 100%
   );
 }
 .jigsaw-glow {
@@ -285,12 +285,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(440px 280px at 88% 0%, rgba(110, 139, 61, 0.45), transparent 70%),
-    radial-gradient(380px 240px at 0% 100%, rgba(198, 211, 106, 0.16), transparent 72%);
-}
-.jigsaw-home .puzzle-wall {
-  -webkit-mask-image: radial-gradient(115% 88% at 16% 68%, transparent 0%, transparent 34%, rgba(0, 0, 0, 0.12) 50%, #000 72%);
-  mask-image: radial-gradient(115% 88% at 16% 68%, transparent 0%, transparent 34%, rgba(0, 0, 0, 0.12) 50%, #000 72%);
+    radial-gradient(440px 280px at 88% 0%, rgba(110, 139, 61, 0.28), transparent 70%),
+    radial-gradient(380px 240px at 0% 100%, rgba(198, 211, 106, 0.1), transparent 72%);
 }
 .jigsaw-read {
   pointer-events: none;
@@ -298,11 +294,10 @@
   inset: 0;
   z-index: 1;
   background: radial-gradient(
-    92% 80% at 18% 66%,
-    rgba(8, 16, 14, 0.96) 0%,
-    rgba(8, 16, 14, 0.9) 42%,
-    rgba(8, 16, 14, 0.4) 64%,
-    transparent 80%
+    52% 46% at 16% 84%,
+    rgba(8, 16, 14, 0.88) 0%,
+    rgba(8, 16, 14, 0.55) 38%,
+    transparent 68%
   );
 }
 .jigsaw-copy h1,
@@ -328,36 +323,41 @@
 
 @media (max-width: 767px) {
   .puzzle-wall {
-    gap: 12px;
-    height: min(150vh, 1400px);
-    transform: translate(-50%, -50%) rotate(-34deg);
+    gap: 14px;
+    height: min(160vh, 1600px);
+    transform: translate(-50%, -42%) rotate(-30deg);
   }
   .puzzle-track,
   .puzzle-row {
-    gap: 12px;
+    gap: 14px;
   }
   .puzzle-piece {
-    width: 150px;
-    height: 150px;
+    width: 214px;
+    height: 214px;
   }
   .puzzle-label {
-    transform: rotate(34deg);
+    transform: rotate(30deg);
   }
-  .puzzle-strip:nth-child(n + 4) {
+  .puzzle-strip:nth-child(n + 3) {
     display: none;
   }
-  .jigsaw-home .puzzle-wall {
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 6%, rgba(0, 0, 0, 0.2) 22%, transparent 40%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 6%, rgba(0, 0, 0, 0.2) 22%, transparent 40%);
+  .jigsaw-home .jigsaw-shade {
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.28) 0%,
+      rgba(0, 0, 0, 0.05) 36%,
+      rgba(0, 0, 0, 0.2) 52%,
+      rgba(0, 0, 0, 0.78) 100%
+    );
   }
   .jigsaw-read {
     background: linear-gradient(
       to bottom,
       transparent 0%,
-      transparent 8%,
-      rgba(8, 16, 14, 0.72) 24%,
-      rgba(8, 16, 14, 0.94) 40%,
-      rgba(8, 16, 14, 0.97) 100%
+      transparent 40%,
+      rgba(8, 16, 14, 0.45) 52%,
+      rgba(8, 16, 14, 0.92) 68%,
+      rgba(8, 16, 14, 0.96) 100%
     );
   }
 }

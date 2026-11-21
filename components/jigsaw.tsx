@@ -65,13 +65,13 @@ function piecePath(top: Edge, right: Edge, bottom: Edge, left: Edge) {
 }
 
 function fontSize(word: string) {
-  if (word.length > 10) return 15;
+  if (word.length > 10) return 16;
   if (word.length > 7) return 18;
-  return 24;
+  return 20;
 }
 
-const ROWS = 11;
-const STRIPS = 6;
+const ROWS = 8;
+const STRIPS = 5;
 
 function Piece({
   word,
@@ -99,17 +99,18 @@ function Piece({
           <path d={d} />
         </clipPath>
       </defs>
-      <path d={d} fill="#06140e" opacity="0.4" transform="translate(4 6)" />
+      <path d={d} fill="#04110c" opacity="0.62" transform="translate(7 10)" />
       <g clipPath={`url(#${id})`}>
         <path d={d} fill={`url(#${tone})`} />
-        <path d={d} fill="none" stroke="rgba(255,248,230,0.55)" strokeWidth="8" />
-        <path d={d} fill="none" stroke="rgba(4,16,10,0.4)" strokeWidth="9" transform="translate(2.5 3.5)" />
-        <ellipse cx="52" cy="42" rx="34" ry="16" fill="rgba(255,255,255,0.2)" />
+        <path d={d} fill="url(#stone-light)" opacity="0.9" />
+        <path d={d} fill="none" stroke="rgba(255,248,220,0.85)" strokeWidth="11" />
+        <path d={d} fill="none" stroke="rgba(4,12,8,0.55)" strokeWidth="14" transform="translate(4 5)" />
+        <ellipse cx="48" cy="38" rx="42" ry="20" fill="rgba(255,255,255,0.38)" />
         <g className="puzzle-label">
-          <text className="puzzle-etch" x="70" y="72" textAnchor="middle" dominantBaseline="middle" fontSize={size} fill="#07140e" opacity="0.55">
+          <text className="puzzle-etch" x="71" y="73.5" textAnchor="middle" dominantBaseline="middle" fontSize={size} fill="#1a1408" opacity="0.8">
             {word}
           </text>
-          <text className="puzzle-etch" x="70" y="70.4" textAnchor="middle" dominantBaseline="middle" fontSize={size} fill="#f6f1e7">
+          <text className="puzzle-etch" x="70" y="71" textAnchor="middle" dominantBaseline="middle" fontSize={size} fill="#f8f1d2">
             {word}
           </text>
         </g>
@@ -140,30 +141,35 @@ export function JigsawBoard({ variant }: { variant: "hero" | "banner" }) {
     <div className={`puzzle-wall puzzle-wall-${variant}`} aria-hidden="true">
       <svg className="puzzle-defs" aria-hidden="true">
         <defs>
+          <linearGradient id="stone-light" x1="0" y1="0" x2="0.7" y2="1">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.28" />
+            <stop offset="42%" stopColor="#ffffff" stopOpacity="0" />
+            <stop offset="100%" stopColor="#04140c" stopOpacity="0.35" />
+          </linearGradient>
           <linearGradient id="stone-a" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#d5e2a4" />
-            <stop offset="42%" stopColor="#7d9a4c" />
-            <stop offset="100%" stopColor="#2d4a28" />
+            <stop offset="0%" stopColor="#f4f8d4" />
+            <stop offset="38%" stopColor="#8fb34a" />
+            <stop offset="100%" stopColor="#163018" />
           </linearGradient>
           <linearGradient id="stone-b" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#c5d7b4" />
-            <stop offset="48%" stopColor="#5d7d52" />
-            <stop offset="100%" stopColor="#1d3a2c" />
+            <stop offset="0%" stopColor="#e7f2c8" />
+            <stop offset="46%" stopColor="#3f6e34" />
+            <stop offset="100%" stopColor="#0c2216" />
           </linearGradient>
           <linearGradient id="stone-c" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#e4efc0" />
-            <stop offset="40%" stopColor="#8ea85a" />
-            <stop offset="100%" stopColor="#3e5a22" />
+            <stop offset="0%" stopColor="#fff3c4" />
+            <stop offset="40%" stopColor="#c6a24a" />
+            <stop offset="100%" stopColor="#3a4014" />
           </linearGradient>
           <linearGradient id="stone-d" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#b7c99a" />
-            <stop offset="50%" stopColor="#4f6b45" />
-            <stop offset="100%" stopColor="#1a3328" />
+            <stop offset="0%" stopColor="#d7eccc" />
+            <stop offset="48%" stopColor="#1f5c40" />
+            <stop offset="100%" stopColor="#071610" />
           </linearGradient>
           <linearGradient id="stone-e" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#f0f4d4" />
-            <stop offset="38%" stopColor="#9aaf62" />
-            <stop offset="100%" stopColor="#3a5224" />
+            <stop offset="0%" stopColor="#f7f6e4" />
+            <stop offset="36%" stopColor="#6e8b3d" />
+            <stop offset="100%" stopColor="#14280e" />
           </linearGradient>
         </defs>
       </svg>
