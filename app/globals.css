@@ -299,6 +299,23 @@
     radial-gradient(440px 280px at 88% 0%, rgba(110, 139, 61, 0.45), transparent 70%),
     radial-gradient(380px 240px at 0% 100%, rgba(198, 211, 106, 0.16), transparent 72%);
 }
+.jigsaw-home .jigsaw-wall {
+  -webkit-mask-image: radial-gradient(115% 88% at 16% 68%, transparent 0%, transparent 34%, rgba(0, 0, 0, 0.12) 50%, #000 72%);
+  mask-image: radial-gradient(115% 88% at 16% 68%, transparent 0%, transparent 34%, rgba(0, 0, 0, 0.12) 50%, #000 72%);
+}
+.jigsaw-read {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    92% 80% at 18% 66%,
+    rgba(8, 16, 14, 0.96) 0%,
+    rgba(8, 16, 14, 0.9) 42%,
+    rgba(8, 16, 14, 0.4) 64%,
+    transparent 80%
+  );
+}
 .jigsaw-copy h1,
 .jigsaw-copy h2 {
   color: #f6f1e7;
@@ -325,6 +342,20 @@
 }
 
 @media (max-width: 767px) {
+  .jigsaw-home .jigsaw-wall {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 6%, rgba(0, 0, 0, 0.2) 22%, transparent 40%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 6%, rgba(0, 0, 0, 0.2) 22%, transparent 40%);
+  }
+  .jigsaw-read {
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 8%,
+      rgba(8, 16, 14, 0.72) 24%,
+      rgba(8, 16, 14, 0.94) 40%,
+      rgba(8, 16, 14, 0.97) 100%
+    );
+  }
   .jigsaw-wall {
     inset: -16% -4%;
     gap: 8px;
