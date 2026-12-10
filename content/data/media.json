@@ -1,0 +1,20 @@
+{
+  "note": "Real items only. Add press/interviews here when they exist; the Press section renders only when the press array is non-empty.",
+  "podcast": {
+    "title": "Transformational Leadership: From the Insight Out",
+    "formerly": "Transform Your Life with Steve and Pete",
+    "hosts": ["Steve Chua", "Pete Cafarchio"],
+    "rss": "https://feeds.buzzsprout.com/1926993.rss",
+    "page": "/podcast"
+  },
+  "audiobook": { "productId": "free-to-be-me-audiobook", "page": "/resources/spiritual/free-to-be-me" },
+  "book": { "productId": "free-to-be-me-book", "page": "/resources/spiritual/free-to-be-me" },
+  "video": [
+    { "title": "Steve Chua International on YouTube", "href": "https://www.youtube.com/@SteveChuaInternational" },
+    { "title": "Free To Be Me: Listening Prayer Meditation", "youtubeId": "TgTTMiHz5OI", "href": "/resources/spiritual/free-to-be-me#meditation" }
+  ],
+  "elsewhere": [
+    { "title": "Steve Chua at InsightOut", "href": "https://www.insightoutcorp.com/steve-chua-1" }
+  ],
+  "press": []
+}

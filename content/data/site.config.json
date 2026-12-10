@@ -1,0 +1,217 @@
+{
+  "siteName": "Steve Chua",
+  "domain": "stevechua.net",
+  "canonicalOrigin": "https://www.stevechua.net",
+  "tagline": "Transform Your Life to Transform Your World",
+  "indexingEnvFlag": "NEXT_PUBLIC_ALLOW_INDEXING",
+  "nav": [
+    {
+      "label": "Coaching",
+      "href": "/coaching"
+    },
+    {
+      "label": "Speaking",
+      "href": "/speaking"
+    },
+    {
+      "label": "About",
+      "href": "/about",
+      "children": [
+        {
+          "label": "About Steve",
+          "href": "/about"
+        },
+        {
+          "label": "Media",
+          "href": "/media"
+        }
+      ]
+    },
+    {
+      "label": "Podcast",
+      "href": "/podcast"
+    },
+    {
+      "label": "Blog",
+      "href": "/blog"
+    },
+    {
+      "label": "Resources",
+      "href": "/resources"
+    }
+  ],
+  "navCta": {
+    "label": "Contact Steve",
+    "action": "open-contact-modal",
+    "href": "/contact"
+  },
+  "footerLinks": [
+    {
+      "label": "Faith & Ministry",
+      "href": "/faith"
+    },
+    {
+      "label": "Resources",
+      "href": "/resources"
+    },
+    {
+      "label": "Podcast",
+      "href": "/podcast"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    },
+    {
+      "label": "Speaking",
+      "href": "/speaking"
+    },
+    {
+      "label": "Media",
+      "href": "/media"
+    }
+  ],
+  "glass": {
+    "plain": {
+      "label": "Leadership",
+      "listPath": "/blog",
+      "articlePath": "/blog/[slug]",
+      "rss": "/blog/rss.xml",
+      "inMainNav": true
+    },
+    "stained": {
+      "label": "Faith",
+      "listPath": "/faith",
+      "articlePath": "/faith/[slug]",
+      "rss": "/faith/rss.xml",
+      "inMainNav": false,
+      "linkedFrom": [
+        "footer",
+        "about bio"
+      ]
+    }
+  },
+  "flexibility_note": "Paths, nav visibility and labels for each glass live here so the faith section can move (subfolder, unlisted, or a separate domain later) by editing config, not code.",
+  "brand": {
+    "colors": {
+      "gold": "#FBC75A",
+      "olive": "#556B47",
+      "taupe": "#B19D80",
+      "black": "#000000",
+      "white": "#FFFFFF"
+    },
+    "legacyFonts": {
+      "headings": "Ivy Mode (Adobe Fonts/Typekit)",
+      "body": "Athelas (Adobe Fonts/Typekit)"
+    },
+    "logos": {
+      "steveChuaInternational": "/images/net/SteveChuaInternational.png",
+      "seekFirstInternational": "/images/net/SeekFirstInternationalFinalFinal.png",
+      "signature": "/images/net/stevesig.png"
+    }
+  },
+  "social": {
+    "linkedin": "https://www.linkedin.com/in/steve-chua-1387123a",
+    "facebook": "https://www.facebook.com/www.steve.chua.net",
+    "instagram": "https://www.instagram.com/stevechuaintl/",
+    "youtube": "https://www.youtube.com/@SteveChuaInternational"
+  },
+  "podcast": {
+    "currentName": "Transformational Leadership: From the Insight Out",
+    "formerName": "Transform Your Life with Steve and Pete",
+    "rss": "https://feeds.buzzsprout.com/1926993.rss",
+    "buzzsprout": "https://transformyourlifewithsteveandpete.buzzsprout.com",
+    "apple": "https://podcasts.apple.com/us/podcast/transform-your-life-with-steve-and-pete/id1608590784",
+    "spotify": "https://open.spotify.com/show/5xcTsgpIpPq2v5CWVS0d9v",
+    "stitcher": "https://www.stitcher.com/show/transform-your-life-with-steve-and-pete",
+    "episodeCountAt20261119": 209,
+    "cohost": "Pete Cafarchio"
+  },
+  "related": {
+    "insightOut": "https://www.insightoutcorp.com",
+    "insightOutBio": "https://www.insightoutcorp.com/steve-chua-1",
+    "lifeAsOneChurch": "https://www.lifeasone.org",
+    "barbaraChua": "https://www.barbarachua.com"
+  },
+  "commerce": {
+    "audiobookBuyDirect": "disabled",
+    "note": "No Stripe account yet. Steve will open his own later. Show Audible/Amazon/Lulu buttons only. The BuyDirect component stays hidden/disabled. No Stripe keys, env vars or objects."
+  },
+  "contact": {
+    "toEmailEnv": "CONTACT_TO_EMAIL",
+    "currentDestination": "stevechuaintl@gmail.com",
+    "note": "Set on Vercel only; never hard-code. Replaces stevechua@stevechuaintl.com (2026-11-19).",
+    "newsletter": "none (tool TBD)",
+    "inquiryTypes": [
+      {
+        "value": "one-on-one-coaching",
+        "label": "One-on-One Coaching"
+      },
+      {
+        "value": "small-group-workshops",
+        "label": "Small-Group Workshops"
+      },
+      {
+        "value": "speaking",
+        "label": "Seminar & Conference Speaking"
+      }
+    ],
+    "directEmail": "stevechuaintl@gmail.com",
+    "emailTransport": "pending: Steve's own Google Workspace sender (Brett, 2026-11-19). No Resend/Turnstile/webhook/visible bot check. Inquiry type is optional. While RESEND_API_KEY or CONTACT_FROM_EMAIL is unset, the form shows the honest fallback copy (content/copy/contact.md).",
+    "inquiryTypeRequired": false
+  },
+  "navNote": "Contact is reached through the header 'Contact Steve' button (opens the modal), with /contact in the footer. Media sits under the About dropdown and in the footer.",
+  "headshot": {
+    "src": "/images/steve-headshot.jpg",
+    "webp": "/images/steve-headshot.webp",
+    "width": 1200,
+    "height": 1500,
+    "aspect": "4:5",
+    "alt": "Steve Chua, executive life and leadership coach",
+    "square": {
+      "src": "/images/steve-headshot-square.jpg",
+      "webp": "/images/steve-headshot-square.webp",
+      "width": 800,
+      "height": 800,
+      "alt": "Steve Chua"
+    },
+    "couple": {
+      "src": "/images/steve-couple-1.jpg",
+      "webp": "/images/steve-couple-1.webp",
+      "width": 1280,
+      "height": 1600,
+      "alt": "Steve Chua with his wife"
+    },
+    "coupleMedia": {
+      "src": "/images/steve-couple-2.jpg",
+      "webp": "/images/steve-couple-2.webp",
+      "width": 1280,
+      "height": 1600,
+      "alt": "Steve Chua with his wife"
+    }
+  },
+  "languages": {
+    "priority": "nice-to-have",
+    "locales": [
+      {
+        "code": "en",
+        "label": "English"
+      },
+      {
+        "code": "zh-CN",
+        "label": "中文"
+      },
+      {
+        "code": "es",
+        "label": "Español"
+      },
+      {
+        "code": "ko",
+        "label": "한국어"
+      }
+    ],
+    "method": "machine translation",
+    "enabled": true,
+    "note": "Coaching sessions are conducted in English."
+  }
+}

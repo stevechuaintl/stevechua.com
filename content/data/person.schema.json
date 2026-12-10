@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://www.stevechua.net/#person",
+  "name": "Steve Chua",
+  "url": "https://www.stevechua.net/",
+  "image": "https://www.stevechua.net/images/steve-headshot.jpg",
+  "jobTitle": "Executive Life and Leadership Coach",
+  "description": "Executive life and leadership coach, author of Free To Be Me, host of Transformational Leadership: From the Insight Out, and founding pastor of Life as One Church.",
+  "worksFor": [
+    {
+      "@type": "Organization",
+      "name": "Steve Chua International",
+      "url": "https://www.stevechua.net/"
+    },
+    {
+      "@type": "Organization",
+      "name": "From The InsightOut",
+      "url": "https://www.insightoutcorp.com"
+    }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Claremont",
+    "addressRegion": "CA",
+    "addressCountry": "US"
+  },
+  "spouse": {
+    "@type": "Person",
+    "name": "Barbara Chua",
+    "url": "https://www.barbarachua.com"
+  },
+  "sameAs": [
+    "https://www.stevechua.net/",
+    "https://www.stevechuaintl.com/",
+    "https://www.linkedin.com/in/steve-chua-1387123a",
+    "https://www.facebook.com/www.steve.chua.net",
+    "https://www.instagram.com/stevechuaintl/",
+    "https://www.youtube.com/@SteveChuaInternational",
+    "https://www.insightoutcorp.com/steve-chua-1",
+    "https://podcasts.apple.com/us/podcast/transform-your-life-with-steve-and-pete/id1608590784",
+    "https://open.spotify.com/show/5xcTsgpIpPq2v5CWVS0d9v",
+    "https://www.amazon.com/dp/B0C6P2S84Y"
+  ],
+  "_notes": "Add Audible author page (US) and Amazon author page URLs when confirmed. Do not add personal email/phone."
+}

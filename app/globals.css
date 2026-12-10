@@ -1,0 +1,367 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-gold: #e0a82e;
+  --color-olive: #6b635a;
+  --color-olive-deep: #3d3730;
+  --color-taupe: #b19d80;
+  --color-taupe-deep: #6b635a;
+  --color-ink: #17140f;
+  --color-paper: #fcfaf6;
+  --color-cream: #f4efe6;
+  --color-line: #e2dbcf;
+  --font-serif: var(--font-cormorant), "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+  --font-body: var(--font-source), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-paper);
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  button,
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+
+  a,
+  button,
+  summary,
+  input,
+  textarea,
+  select,
+  label {
+    transition-property: color, background-color, border-color, text-decoration-color, opacity, box-shadow, transform;
+    transition-duration: 160ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.prose-article {
+  --tw-prose-body: #17140f;
+  --tw-prose-headings: #17140f;
+  --tw-prose-links: #17140f;
+  --tw-prose-bold: #17140f;
+  --tw-prose-quotes: #17140f;
+  --tw-prose-quote-borders: #e0a82e;
+}
+
+/* Pressed-object button with the Legacy Publishing hover sweep. */
+.btn-shine {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--color-ink);
+  background-color: var(--color-ink);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(0, 0, 0, 0.14) 100%);
+  color: var(--color-paper);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 1px 2px rgba(23, 20, 15, 0.2),
+    0 12px 32px -10px rgba(23, 20, 15, 0.4);
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.22) 48%, transparent 76%);
+  transform: translateX(-130%);
+  transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@media (hover: hover) {
+  .btn-shine:hover,
+  .btn-shine:focus-visible {
+    background-color: #2a251f;
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 2px 4px rgba(23, 20, 15, 0.2),
+      0 16px 36px -10px rgba(23, 20, 15, 0.45);
+  }
+  .btn-shine:hover::after,
+  .btn-shine:focus-visible::after {
+    transform: translateX(130%);
+  }
+}
+.btn-shine:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 2px 6px rgba(0, 0, 0, 0.35),
+    0 1px 1px rgba(23, 20, 15, 0.12);
+}
+.btn-shine:active::after {
+  transform: translateX(130%);
+  transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.btn-shine.btn-brand {
+  border-color: #3e5a22;
+  background-color: #6e8b3d;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(16, 40, 28, 0.12) 100%);
+  color: #f6f1e7;
+}
+@media (hover: hover) {
+  .btn-shine.btn-brand:hover,
+  .btn-shine.btn-brand:focus-visible {
+    background-color: #7ea14a;
+  }
+}
+
+.btn-shine.btn-paper {
+  border-color: var(--color-paper);
+  background-color: var(--color-paper);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(23, 20, 15, 0.06) 100%);
+  color: var(--color-ink);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 12px 32px -10px rgba(0, 0, 0, 0.6);
+}
+.btn-shine.btn-paper::after {
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.7) 48%, transparent 76%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-shine,
+  .btn-shine:hover,
+  .btn-shine:focus-visible,
+  .btn-shine:active {
+    transform: none;
+  }
+  .btn-shine::after,
+  .btn-shine:hover::after {
+    transition: none;
+    transform: translateX(-130%);
+  }
+  .btn-shine:active::after {
+    transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+    transform: translateX(130%);
+  }
+}
+
+/* Angled offset square, from the Legacy Publishing author photos. */
+.photo-frame {
+  position: relative;
+  display: block;
+}
+.photo-frame-offset {
+  position: absolute;
+  z-index: 0;
+  inset: 7% -4% -7% 5%;
+  background: var(--color-gold);
+  clip-path: polygon(0 18%, 100% 0, 100% 82%, 0 100%);
+}
+
+.photo-frame-leaf {
+  background: #6e8b3d;
+}
+.photo-shot {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo-angle {
+  clip-path: polygon(0 18%, 100% 0, 100% 82%, 0 100%);
+}
+
+/* Diagonal puzzle strips. Even gutters, opposite cinematic drift. */
+.jigsaw-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #10281c;
+  color: #f6f1e7;
+}
+.jigsaw-home {
+  min-height: 100svh;
+}
+.jigsaw-page {
+  height: clamp(280px, 42vh, 460px);
+}
+.puzzle-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.puzzle-wall {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  gap: 8px;
+  width: max-content;
+  height: min(130vh, 1600px);
+  transform: translate(-50%, -50%) rotate(-42deg);
+  pointer-events: none;
+}
+.puzzle-strip {
+  height: 100%;
+  overflow: hidden;
+}
+.puzzle-track {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: puzzle-down 64s linear infinite;
+}
+.puzzle-strip-rev .puzzle-track {
+  animation-name: puzzle-up;
+  animation-delay: -16s;
+}
+.puzzle-row {
+  display: flex;
+  gap: 8px;
+}
+.puzzle-piece {
+  display: block;
+  width: 168px;
+  height: 168px;
+  flex: none;
+  overflow: visible;
+}
+.jigsaw-page .puzzle-piece {
+  width: 112px;
+  height: 112px;
+}
+.jigsaw-page .puzzle-wall {
+  height: min(88vh, 1000px);
+  gap: 8px;
+}
+.jigsaw-page .puzzle-track,
+.jigsaw-page .puzzle-row {
+  gap: 8px;
+}
+.jigsaw-shade {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.72) 0%,
+    rgba(0, 0, 0, 0.46) 38%,
+    rgba(0, 0, 0, 0.22) 68%,
+    rgba(0, 0, 0, 0.08) 100%
+  );
+}
+.jigsaw-glow,
+.jigsaw-read {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: none;
+}
+.hero-copy {
+  position: relative;
+  isolation: isolate;
+}
+.hero-copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -10%;
+  right: -4%;
+  top: -10%;
+  bottom: -12%;
+  pointer-events: none;
+  border-radius: 46%;
+  background: radial-gradient(
+    90% 80% at 28% 46%,
+    rgba(6, 12, 10, 0.82) 0%,
+    rgba(6, 12, 10, 0.64) 46%,
+    rgba(6, 12, 10, 0.22) 70%,
+    transparent 84%
+  );
+  filter: blur(18px);
+}
+.jigsaw-home h1,
+.jigsaw-home p,
+.jigsaw-home a {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+.jigsaw-copy h1,
+.jigsaw-copy h2 {
+  color: #f6f1e7;
+}
+.jigsaw-copy p {
+  color: rgba(246, 241, 231, 0.88);
+}
+.jigsaw-copy .text-gold,
+.jigsaw-copy a {
+  color: #c6d36a;
+}
+
+@keyframes puzzle-down {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -50%, 0); }
+}
+@keyframes puzzle-up {
+  from { transform: translate3d(0, -50%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@media (max-width: 767px) {
+  .puzzle-wall {
+    gap: 8px;
+    height: min(120vh, 1100px);
+    transform: translate(-50%, -50%) rotate(-34deg);
+  }
+  .puzzle-track,
+  .puzzle-row {
+    gap: 8px;
+  }
+  .puzzle-piece {
+    width: 118px;
+    height: 118px;
+  }
+  .puzzle-strip:nth-child(n + 5) {
+    display: none;
+  }
+  .hero-copy::before {
+    left: -18%;
+    right: -18%;
+    top: -8%;
+    bottom: -8%;
+    border-radius: 40%;
+    background: radial-gradient(
+      100% 90% at 50% 42%,
+      rgba(6, 12, 10, 0.9) 0%,
+      rgba(6, 12, 10, 0.78) 50%,
+      rgba(6, 12, 10, 0.28) 72%,
+      transparent 86%
+    );
+    filter: blur(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .puzzle-track {
+    animation: none;
+  }
+}

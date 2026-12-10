@@ -1,0 +1,42 @@
+{
+  "book_endorsements_FreeToBeMe": [
+    {
+      "quote": "It might just be the best thing ever written on identity.",
+      "name": "Shawn Bolz",
+      "title": "Author, Speaker, TV Host"
+    },
+    {
+      "quote": "Steve shares candidly and eloquently in a most engaging manner how God rescued him and turned his mess into his message. Read on and be transformed!",
+      "name": "Ed Silvoso",
+      "title": "Founder and President, Transform Our World"
+    },
+    {
+      "quote": "In this book, my friend Steve Chua shares truth from the heart of God that will open your eyes to His breathtaking purposes for your life.",
+      "name": "Dr. Ché Ahn",
+      "title": "Senior Leader, Harvest Rock Church | President, Harvest International Ministry | Chancellor, Wagner University"
+    },
+    {
+      "quote": "What a timely book! Steve takes a fresh and insightful approach to discovering our true identity. Free to Be Me answers this generation's ache for authenticity. I encourages you to dig into this treasure and experience your life changed.",
+      "name": "Cheryl Allen",
+      "title": "Executive Director, Pasadena International House of Prayer",
+      "note": "'I encourages' is verbatim from the legacy site; fix to 'I encourage' only with Steve's OK"
+    },
+    {
+      "quote": "Steve and Barbara Chua are a premier example of combining instruments of healing, teaching, and life coaching, to help others become all that they can be in Christ Jesus.",
+      "name": "James W. Goll",
+      "title": "Founder, God Encounter Ministries"
+    },
+    {
+      "quote": "Steve Chua’s story of overcoming cycles of shame … [and his] years of experience in helping others walk out of those same cycles enable him to be a trusted voice of transformation.",
+      "name": "Bill Johnson",
+      "title": "Bethel Church, Redding, CA"
+    }
+  ],
+  "coaching_clients": [
+    {
+      "quote": "Steve has helped me discover what it means to grow from being a manager of an organization to becoming a leader in my industry. Over the past few years, Steve has coached me to bring the best out of my team by bringing the best out in me. He has been an incredibly helpful sounding board when I have faced challenges both personally and professionally.",
+      "attribution": "Executive Director, Technology Company"
+    }
+  ],
+  "_coachingNote": "Data list: add more {quote, attribution} objects to coaching_clients later. Title only; no names, photos or logos. Render with the short anonymity line from content/copy/sitewide.md."
+}
