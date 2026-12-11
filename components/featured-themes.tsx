@@ -21,8 +21,8 @@ export function FeaturedThemes({ groups }: { groups: ThemeGroup[] }) {
   if (!current) return null;
 
   return (
-    <div>
-      <div className="flex gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Essay themes">
+    <div className="min-w-0 max-w-full">
+      <div className="flex w-full min-w-0 max-w-full gap-2 overflow-x-auto overscroll-x-contain pb-2" role="tablist" aria-label="Essay themes">
         {groups.map((group) => {
           const selected = group.id === current.id;
           return (
@@ -41,10 +41,10 @@ export function FeaturedThemes({ groups }: { groups: ThemeGroup[] }) {
           );
         })}
       </div>
-      <div className="mt-8 grid gap-5 md:grid-cols-3" role="tabpanel">
+      <div className="mt-8 grid min-w-0 grid-cols-1 gap-5 md:grid-cols-3" role="tabpanel">
         {current.articles.map((article) => (
-          <article key={article.href} className="flex h-full flex-col border border-line bg-paper p-6">
-            <h3 className="font-serif text-2xl leading-tight font-medium">
+          <article key={article.href} className="flex h-full min-w-0 flex-col border border-line bg-paper p-6">
+            <h3 className="break-words font-serif text-2xl leading-tight font-medium">
               <Link href={article.href} className="hover:text-[#3e5a22]">
                 {article.title}
               </Link>

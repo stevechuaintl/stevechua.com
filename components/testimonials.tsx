@@ -1,3 +1,4 @@
+import { BulbQuote } from "@/components/bulb-quote";
 import { ContactLink } from "@/components/contact-provider";
 import type { Quote } from "@/lib/copy";
 
@@ -16,17 +17,16 @@ export function Testimonials({
   const single = quotes.length === 1;
 
   return (
-    <section className="border-y border-line bg-cream text-ink">
-      <div className="mx-auto max-w-6xl px-5 py-20">
-        <div className={single ? "mx-auto max-w-3xl text-center" : "grid gap-10 md:grid-cols-3"}>
+    <section className="testimonials">
+      <div className="mx-auto max-w-6xl px-1 py-8">
+        <div className={single ? "mx-auto max-w-xl" : "grid items-start gap-2 md:grid-cols-3"}>
           {quotes.map((item) => (
-            <blockquote key={item.attribution} className="border-l-2 border-gold pl-6 text-left">
-              <p className="font-serif text-2xl leading-snug md:text-3xl">“{item.quote}”</p>
-              <footer className="mt-5 font-sans text-sm tracking-wide text-olive-deep">{item.attribution}</footer>
-            </blockquote>
+            <BulbQuote key={item.attribution} attribution={item.attribution}>
+              “{item.quote}”
+            </BulbQuote>
           ))}
         </div>
-        <p className={`max-w-3xl text-sm leading-relaxed text-ink/70 ${single ? "mx-auto mt-10" : "mt-12"}`}>{note}</p>
+        <p className={`quote-note max-w-3xl text-sm leading-relaxed ${single ? "mx-auto mt-6 text-center" : "mt-8"}`}>{note}</p>
         {button ? (
           <div className={`mt-8 ${single ? "text-center" : ""}`}>
             <ContactLink tone="ink" inquiryType={inquiryType}>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { PuzzleIcon, puzzleToneFor } from "@/components/puzzle-icon";
 import { getCopy } from "@/lib/copy";
 import { site } from "@/lib/site";
 
@@ -36,12 +37,19 @@ export function Footer() {
   labeled.set("/faith", "Faith & Ministry");
 
   return (
-    <footer className="bg-ink text-cream">
+    <footer className="relative z-10 bg-ink text-cream">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-12">
         <div className="md:col-span-5">
-          <p translate="no" className="font-serif text-4xl leading-none">
-            Steve Chua
-          </p>
+          <picture>
+            <source srcSet="/images/brand/sci-logo-white-header-400.webp" type="image/webp" />
+            <img
+              src="/images/brand/sci-logo-white-header-400.png"
+              alt="Steve Chua International"
+              width={400}
+              height={235}
+              className="h-auto w-[8.25rem] max-w-full"
+            />
+          </picture>
           <p className="mt-4 max-w-sm text-base leading-relaxed text-cream/80">{copy.sitewide.title}</p>
           <p className="mt-3 max-w-sm leading-relaxed text-cream/65">{copy.sitewide.tagline}</p>
           <LanguageSwitcher
@@ -55,7 +63,8 @@ export function Footer() {
           <ul className="mt-4 space-y-2">
             {footerOrder.map((href) => (
               <li key={href}>
-                <Link href={href} className="text-cream/85 hover:text-cream">
+                <Link href={href} className="inline-flex items-center gap-2 text-cream/85 hover:text-cream">
+                  <PuzzleIcon tone={puzzleToneFor(href)} className="h-4 w-4 shrink-0" />
                   {labeled.get(href) ?? href}
                 </Link>
               </li>

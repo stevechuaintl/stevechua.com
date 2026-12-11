@@ -11,6 +11,7 @@ import {
 import { formatDate } from "@/lib/format";
 import { absoluteUrl, headshot, personJsonLd } from "@/lib/site";
 import { ArticleCard } from "@/components/article-card";
+import { BulbQuote } from "@/components/bulb-quote";
 import { JigsawBanner } from "@/components/jigsaw";
 import { JsonLd, breadcrumb } from "@/components/json-ld";
 
@@ -87,11 +88,9 @@ export function ArticleView({ article }: { article: Article }) {
       )}
 
       {article.pullQuotes && article.pullQuotes.length > 0 && (
-        <div className="mx-auto grid max-w-5xl gap-4 px-5 pt-10 md:grid-cols-3">
+        <div className="mx-auto grid max-w-5xl gap-2 px-5 pt-10 md:grid-cols-3">
           {article.pullQuotes.slice(0, 3).map((quote) => (
-            <blockquote key={quote} className="border-t-2 border-gold bg-cream px-5 py-6">
-              <p className="font-serif text-2xl leading-snug font-medium text-ink">{quote}</p>
-            </blockquote>
+            <BulbQuote key={quote}>{quote}</BulbQuote>
           ))}
         </div>
       )}
