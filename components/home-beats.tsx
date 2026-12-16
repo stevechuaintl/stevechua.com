@@ -6,7 +6,6 @@ import { FeaturedThemes } from "@/components/featured-themes";
 import { HeroFilm } from "@/components/hero-film";
 import { ScrubStage } from "@/components/home-story";
 import { LiteYouTube } from "@/components/lite-youtube";
-import { PuzzleIcon, type PuzzleTone } from "@/components/puzzle-icon";
 import { Testimonials } from "@/components/testimonials";
 import { ButtonLink } from "@/components/ui";
 import { RichText } from "@/components/rich-text";
@@ -22,8 +21,6 @@ const EXTEND = {
   spotify: "https://open.spotify.com/episode/6Lvwc0TD37Mfgoj3AVN3jf",
   mp3: "https://traffic.libsyn.com/secure/03add746-5496-41d9-bcc9-511a526491e9/Extend_-_Steve_Chua.mp3?dest-id=4758622",
 };
-
-const TONES: PuzzleTone[] = ["gold", "teal", "coral"];
 
 export type HomeCard = { value: string; title?: string; body?: string; href?: string };
 export type HomeTheme = {
@@ -62,21 +59,16 @@ export type HomeModel = {
 function Journey({ model }: { model: HomeModel }) {
   return (
     <div className="story-card story-reveal mx-auto w-full min-w-0 max-w-6xl px-6 py-10 md:px-10 md:py-14">
-      <div className="flex items-center gap-3">
-        <PuzzleIcon tone="gold" className="h-8 w-8" />
+      <div>
         <h2 className="font-serif text-4xl font-medium text-[#f6f1e7] md:text-5xl">{model.identityHeading}</h2>
       </div>
       <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#f6f1e7]/88">
         <RichText text={model.identityBody} />
       </p>
-      <h2 className="mt-14 flex items-center gap-3 font-serif text-4xl font-medium text-[#f6f1e7] md:text-5xl">
-        <PuzzleIcon tone="coral" className="h-8 w-8 shrink-0" />
-        How to work with Steve
-      </h2>
+      <h2 className="mt-14 font-serif text-4xl font-medium text-[#f6f1e7] md:text-5xl">How to work with Steve</h2>
       <div className="mt-8 grid gap-5 lg:grid-cols-3">
-        {model.cards.map((card, index) => (
+        {model.cards.map((card) => (
           <article key={card.value} className="flex flex-col border border-white/15 bg-[#f7f3ea] p-6 text-ink shadow-[8px_8px_0_rgba(198,211,106,0.45)]">
-            <PuzzleIcon tone={TONES[index] ?? "gold"} className="mb-4 h-8 w-8" rotate={index * 90} />
             <h3 className="font-serif text-3xl font-medium">{card.title || card.value}</h3>
             <p className="mt-3 flex-1 leading-relaxed text-ink/75">{card.body}</p>
             <div className="mt-6 flex flex-col items-start gap-3">
@@ -93,10 +85,7 @@ function Journey({ model }: { model: HomeModel }) {
         ))}
       </div>
       <div className="mt-14 flex items-end justify-between gap-6">
-        <h2 className="flex items-center gap-3 font-serif text-4xl font-medium text-[#f6f1e7] md:text-5xl">
-          <PuzzleIcon tone="violet" className="h-8 w-8 shrink-0" />
-          {model.workHeading}
-        </h2>
+        <h2 className="font-serif text-4xl font-medium text-[#f6f1e7] md:text-5xl">{model.workHeading}</h2>
         <Link href="/coaching" className="hidden font-sans text-sm text-[#c6d36a] underline-offset-4 hover:underline sm:inline">
           The full approach
         </Link>
@@ -130,8 +119,7 @@ function Aha({ model }: { model: HomeModel }) {
 function Transform({ model }: { model: HomeModel }) {
   return (
     <div className="story-card story-reveal mx-auto w-full min-w-0 max-w-6xl px-6 py-10 md:px-10 md:py-14">
-      <div className="flex items-center gap-3">
-        <PuzzleIcon tone="sky" className="h-8 w-8" />
+      <div>
         <h2 className="font-serif text-4xl font-medium text-[#f6f1e7] md:text-5xl">{model.discoveringHeading}</h2>
       </div>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#f6f1e7]/85">{model.discoveringBody}</p>
@@ -147,10 +135,7 @@ function Transform({ model }: { model: HomeModel }) {
         <Testimonials quotes={model.quotes} note={model.confidentiality} button={model.closingButton} inquiryType={COACHING} />
       </div>
       <div className="mt-12 flex items-end justify-between gap-6">
-        <h2 className="flex items-center gap-3 font-serif text-4xl font-medium text-[#f6f1e7]">
-          <PuzzleIcon tone="gold" className="h-8 w-8 shrink-0" />
-          From the essays
-        </h2>
+        <h2 className="font-serif text-4xl font-medium text-[#f6f1e7]">From the essays</h2>
         <Link href="/blog" className="font-sans text-sm text-[#c6d36a] underline-offset-4 hover:underline">
           View all articles
         </Link>
@@ -193,10 +178,7 @@ function Close({ model }: { model: HomeModel }) {
           {model.closingButton}
         </ContactLink>
       </div>
-      <h2 className="mt-16 flex items-center gap-3 font-serif text-4xl font-medium md:text-5xl">
-        <PuzzleIcon tone="teal" className="h-8 w-8 shrink-0" />
-        Books & courses
-      </h2>
+      <h2 className="mt-16 font-serif text-4xl font-medium md:text-5xl">Books & courses</h2>
       <p className="mt-3 max-w-2xl text-ink/75">A year-end way in: the audiobook, narrated by Steve, or the course when it opens.</p>
       <div className="mt-10 grid items-start gap-10 lg:grid-cols-2">
         <article>

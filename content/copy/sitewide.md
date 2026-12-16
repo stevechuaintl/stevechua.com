@@ -13,13 +13,13 @@ Replace every legacy "Shop Now", "Book now", "Book a free 30-min chat", "Subscri
 Until the site's email sender is configured, the Contact Steve form also shows the direct-email line ("Prefer email? Write to Steve directly at stevechuaintl@gmail.com"). See contact.md.
 
 ## Header nav (Turn 3)
-Coaching · Speaking · About ▾ (About Steve, Media) · Podcast · Blog · Resources, plus the header button **Contact Steve**, which opens the modal.
+Coaching · Speaking · About ▾ (About Steve, Media) · Podcast · Blog · Shop, plus the header button **Contact Steve**, which opens the modal.
 Contact isn't a separate top-level link because the button covers it. /contact is linked in the footer.
-On mobile, the menu is a flat list: Coaching, Speaking, About, Media, Podcast, Blog, Resources, Contact.
+On mobile, the menu is a flat list: Coaching, Speaking, About, Media, Podcast, Blog, Shop, Contact.
 
 ## Footer
 - Steve Chua, Executive Life and Leadership Coach
-- Links: Coaching · Speaking · About · Media · Podcast · Blog · Resources · Faith & Ministry (/faith) · Contact
+- Links: Coaching · Speaking · About · Media · Podcast · Blog · Shop (/shop) · Faith & Ministry (/faith) · Contact
 - Socials: LinkedIn, YouTube, Instagram, Facebook (from content/data/site.config.json)
 - No newsletter signup until Steve picks a newsletter tool.
 

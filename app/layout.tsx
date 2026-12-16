@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import { Cormorant_Garamond, Inter, Source_Serif_4 } from "next/font/google";
 import { ContactProvider } from "@/components/contact-provider";
 import { Footer } from "@/components/footer";
@@ -74,9 +73,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${sans.variable}`}>
       <body className="min-h-screen antialiased">
-        <Script id="story-mode" strategy="beforeInteractive">
-          {`try{var d=document.documentElement;var scrub=matchMedia("(min-width:768px)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!matchMedia("(hover: none) and (pointer: coarse)").matches;d.dataset.story=scrub?"scrub":"plain"}catch(e){document.documentElement.dataset.story="plain"}`}
-        </Script>
         <JsonLd data={personJsonLd} />
         <JsonLd data={website} />
         <a

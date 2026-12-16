@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { PuzzleIcon, puzzleToneFor } from "@/components/puzzle-icon";
 import { getCopy } from "@/lib/copy";
 import { site } from "@/lib/site";
 
@@ -18,7 +17,7 @@ const footerOrder = [
   "/media",
   "/podcast",
   "/blog",
-  "/resources",
+  "/shop",
   "/faith",
   "/contact",
 ];
@@ -63,8 +62,7 @@ export function Footer() {
           <ul className="mt-4 space-y-2">
             {footerOrder.map((href) => (
               <li key={href}>
-                <Link href={href} className="inline-flex items-center gap-2 text-cream/85 hover:text-cream">
-                  <PuzzleIcon tone={puzzleToneFor(href)} className="h-4 w-4 shrink-0" />
+                <Link href={href} className="text-cream/85 hover:text-cream">
                   {labeled.get(href) ?? href}
                 </Link>
               </li>

@@ -1,6 +1,6 @@
-# Resources (/resources, with tabs /resources/leadership and /resources/spiritual)
+# Shop (/shop; product pages stay under /resources)
 
-h1: Resources
+h1: Shop
 intro: Tools, teaching, and books from Steve, for leadership and for life.
 
 ## Tab: Leadership Resources (/resources/leadership)

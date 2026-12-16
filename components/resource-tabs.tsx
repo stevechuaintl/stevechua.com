@@ -7,7 +7,7 @@ const tabs = [
 
 export function ResourceTabs({ active }: { active: "leadership" | "spiritual" }) {
   return (
-    <nav aria-label="Resource sections" className="flex flex-wrap gap-2">
+    <nav aria-label="Shop sections" className="flex flex-wrap gap-2">
       {tabs.map((tab) => {
         const current = tab.href.endsWith(active);
         return (

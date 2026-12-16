@@ -1,4 +1,4 @@
-import { HomePlain, HomeScrub, type HomeModel } from "@/components/home-beats";
+import { HomePlain, type HomeModel } from "@/components/home-beats";
 import { articlePath, liveArticles } from "@/lib/articles";
 import { anchorId, arrowLinks, buttonLabel, firstSentence, getCopy, titledItem } from "@/lib/copy";
 import { formatDate } from "@/lib/format";
@@ -94,7 +94,6 @@ export default function HomePage() {
   return (
     <>
       <HomePlain model={model} />
-      <HomeScrub model={model} />
     </>
   );
 }

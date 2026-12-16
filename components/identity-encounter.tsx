@@ -21,7 +21,7 @@ export function IdentityEncounter({ lang }: { lang: "en" | "zh" }) {
       <JsonLd
         data={breadcrumb([
           { name: "Home", path: "/" },
-          { name: "Resources", path: "/resources" },
+          { name: "Shop", path: "/shop" },
           { name: "Spiritual Resources", path: "/resources/spiritual" },
           { name: copy.identity.page.fields.h1 || "Identity Encounter", path: lang === "zh" ? `${base}/zh` : base },
         ])}

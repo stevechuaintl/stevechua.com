@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { ContactLink } from "@/components/contact-provider";
-import { PuzzleIcon, puzzleToneFor } from "@/components/puzzle-icon";
 
 type NavLink = { label: string; href: string; children?: { label: string; href: string }[] };
 
@@ -42,7 +41,7 @@ export function Header({ nav, ctaLabel }: { nav: NavLink[]; ctaLabel: string }) 
           </picture>
         </Link>
 
-        <nav className="hidden min-w-0 items-center gap-x-3 xl:gap-x-5 lg:flex" aria-label="Primary">
+        <nav className="hidden min-w-0 items-center gap-x-6 lg:flex" aria-label="Primary">
           {nav.map((item) =>
             item.children?.length ? (
               <NavDropdown key={item.label} item={item} pathname={pathname} />
@@ -51,13 +50,12 @@ export function Header({ nav, ctaLabel }: { nav: NavLink[]; ctaLabel: string }) 
                 key={item.href}
                 href={item.href}
                 aria-current={pathname === item.href || pathname.startsWith(`${item.href}/`) ? "page" : undefined}
-                className={`inline-flex items-center gap-1.5 font-sans text-sm tracking-wide underline-offset-4 ${
+                className={`font-sans text-sm tracking-wide whitespace-nowrap underline-offset-4 ${
                   pathname === item.href || pathname.startsWith(`${item.href}/`)
                     ? "text-ink underline decoration-gold decoration-2"
                     : "text-ink/80 hover:text-ink hover:underline hover:decoration-gold"
                 }`}
               >
-                <PuzzleIcon tone={puzzleToneFor(item.href)} className="h-4 w-4 shrink-0" />
                 {item.label}
               </Link>
             ),
@@ -83,8 +81,7 @@ export function Header({ nav, ctaLabel }: { nav: NavLink[]; ctaLabel: string }) 
           <ul className="flex flex-col">
             {mobile.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="flex items-center gap-3 py-3 font-serif text-3xl">
-                  <PuzzleIcon tone={puzzleToneFor(item.href)} className="h-6 w-6 shrink-0" />
+                <Link href={item.href} className="block py-3 font-serif text-3xl">
                   {item.label}
                 </Link>
               </li>
@@ -140,7 +137,7 @@ function NavDropdown({ item, pathname }: { item: NavLink; pathname: string }) {
     <div ref={root} className="relative">
       <button
         type="button"
-        className={`inline-flex items-center gap-1.5 font-sans text-sm tracking-wide underline-offset-4 ${childActive ? "text-ink underline decoration-gold decoration-2" : "text-ink/80 hover:text-ink hover:underline hover:decoration-gold"}`}
+        className={`font-sans text-sm tracking-wide whitespace-nowrap underline-offset-4 ${childActive ? "text-ink underline decoration-gold decoration-2" : "text-ink/80 hover:text-ink hover:underline hover:decoration-gold"}`}
         aria-expanded={open}
         aria-controls={panelId}
         aria-haspopup="true"
@@ -154,7 +151,6 @@ function NavDropdown({ item, pathname }: { item: NavLink; pathname: string }) {
           });
         }}
       >
-        <PuzzleIcon tone={puzzleToneFor(item.href)} className="h-4 w-4 shrink-0" />
         {item.label}
         <span aria-hidden="true"> ▾</span>
       </button>
@@ -165,10 +161,9 @@ function NavDropdown({ item, pathname }: { item: NavLink; pathname: string }) {
               key={child.href}
               href={child.href}
               role="menuitem"
-              className="flex items-center gap-2 px-4 py-2 font-sans text-sm text-ink hover:bg-cream"
+              className="block px-4 py-2 font-sans text-sm text-ink hover:bg-cream"
               onClick={() => setOpen(false)}
             >
-              <PuzzleIcon tone={puzzleToneFor(child.href)} className="h-4 w-4 shrink-0" />
               {child.label}
             </Link>
           ))}

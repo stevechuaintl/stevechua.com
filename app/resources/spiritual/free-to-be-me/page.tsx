@@ -90,7 +90,7 @@ export default function FreeToBeMePage() {
       <JsonLd
         data={breadcrumb([
           { name: "Home", path: "/" },
-          { name: "Resources", path: "/resources" },
+          { name: "Shop", path: "/shop" },
           { name: "Spiritual Resources", path: "/resources/spiritual" },
           { name: "Free To Be Me", path: "/resources/spiritual/free-to-be-me" },
         ])}

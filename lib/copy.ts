@@ -236,8 +236,8 @@ export function getCopy() {
     },
     podcast: section(podcast, "Podcast"),
     resources: {
-      title: field(resources, "Resources", "h1"),
-      intro: field(resources, "Resources", "intro"),
+      title: field(resources, "Shop", "h1"),
+      intro: field(resources, "Shop", "intro"),
       leadership: section(resources, "Tab: Leadership"),
       spiritual: section(resources, "Tab: Spiritual"),
     },

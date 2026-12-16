@@ -13,7 +13,7 @@ const STATIC_PATHS = [
   "/podcast",
   "/blog",
   "/faith",
-  "/resources",
+  "/shop",
   "/resources/leadership",
   "/resources/spiritual",
   "/resources/spiritual/free-to-be-me",

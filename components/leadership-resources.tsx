@@ -44,25 +44,25 @@ export function ResourceIndex({
   const copy = getCopy();
   const section = active === "leadership" ? copy.resources.leadership : copy.resources.spiritual;
   const items = cards(section.items);
-  const crumbs =
-    path === "/resources"
-      ? [
-          { name: "Home", path: "/" },
-          { name: "Resources", path: "/resources" },
-        ]
-      : [
-          { name: "Home", path: "/" },
-          { name: "Resources", path: "/resources" },
-          { name: section.heading.replace(/^Tab:\s*/, "").replace(/ \(.*/, ""), path },
-        ];
+  const isIndex = path === "/shop" || path === "/resources";
+  const crumbs = isIndex
+    ? [
+        { name: "Home", path: "/" },
+        { name: "Shop", path: "/shop" },
+      ]
+    : [
+        { name: "Home", path: "/" },
+        { name: "Shop", path: "/shop" },
+        { name: section.heading.replace(/^Tab:\s*/, "").replace(/ \(.*/, ""), path },
+      ];
 
   return (
     <>
       <JsonLd data={breadcrumb(crumbs)} />
       <JigsawBanner>
-        <Kicker>Resources</Kicker>
+        <Kicker>Shop</Kicker>
         <h1 className="mt-4 font-serif text-4xl font-medium md:text-6xl">
-          {path === "/resources" ? copy.resources.title : section.heading.replace(/^Tab:\s*/, "").replace(/ \(.*/, "")}
+          {isIndex ? copy.resources.title : section.heading.replace(/^Tab:\s*/, "").replace(/ \(.*/, "")}
         </h1>
       </JigsawBanner>
       <div className="border-b border-line">

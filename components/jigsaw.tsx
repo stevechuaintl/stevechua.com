@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { PuzzleRow } from "@/components/puzzle-icon";
 
 const TONES = ["stone-a", "stone-b", "stone-c", "stone-d", "stone-e"] as const;
 
@@ -155,14 +154,9 @@ export function JigsawBoard({ variant }: { variant: "hero" | "banner" }) {
 export function JigsawBanner({ children }: { children: ReactNode }) {
   return (
     <header className="jigsaw-stage jigsaw-page">
-      <JigsawBoard variant="banner" />
       <div className="jigsaw-shade" />
-      <div className="jigsaw-glow" />
       <div className="jigsaw-copy relative z-10 mx-auto flex h-full w-full max-w-6xl items-center px-5">
-        <div className="max-w-3xl py-8">
-          <PuzzleRow />
-          {children}
-        </div>
+        <div className="max-w-3xl py-8">{children}</div>
       </div>
     </header>
   );
