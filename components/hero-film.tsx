@@ -5,6 +5,7 @@ import { ContactLink } from "@/components/contact-provider";
 import type { HomeModel } from "@/components/home-beats";
 
 const COACHING = "one-on-one-coaching";
+const PHONE = "(max-width: 767px) and (orientation: portrait)";
 
 export function HeroFilm({ model }: { model: HomeModel }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -14,16 +15,23 @@ export function HeroFilm({ model }: { model: HomeModel }) {
     const video = videoRef.current;
     if (!video) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const phone = window.matchMedia(PHONE);
     const sync = () => {
+      video.poster = phone.matches ? "/images/hero-poster-v7-mobile.webp" : "/images/hero-poster-v7.webp";
       if (motion.matches) {
         video.pause();
+        setDone(true);
         return;
       }
-      video.play().catch(() => undefined);
+      video.play().catch(() => setDone(true));
     };
     sync();
     motion.addEventListener("change", sync);
-    return () => motion.removeEventListener("change", sync);
+    phone.addEventListener("change", sync);
+    return () => {
+      motion.removeEventListener("change", sync);
+      phone.removeEventListener("change", sync);
+    };
   }, []);
 
   return (
@@ -36,14 +44,19 @@ export function HeroFilm({ model }: { model: HomeModel }) {
           muted
           playsInline
           preload="auto"
-          poster="/images/hero-poster.webp"
+          poster="/images/hero-poster-v7.webp"
           aria-hidden="true"
           onEnded={() => setDone(true)}
         >
-          <source src="/videos/hero-intro.webm" type="video/webm" />
-          <source src="/videos/hero-intro.mp4" type="video/mp4" />
+          <source
+            src="/videos/hero-intro-v7-mobile.mp4"
+            type="video/mp4"
+            media="(max-width: 767px) and (orientation: portrait)"
+          />
+          <source src="/videos/hero-intro-v7.mp4" type="video/mp4" />
         </video>
-        <img src="/images/hero-poster.webp" alt="" className="hero-film-poster" />
+        <img src="/images/hero-poster-v7.webp" alt="" className="hero-film-poster hero-film-poster-wide" />
+        <img src="/images/hero-poster-v7-mobile.webp" alt="" className="hero-film-poster hero-film-poster-phone" />
         <div className="hero-film-veil" />
         <div className="hero-film-copy">
           <p className="font-sans text-xs font-semibold tracking-[0.16em] text-white/90 uppercase">{model.eyebrow}</p>

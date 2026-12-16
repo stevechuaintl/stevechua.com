@@ -29,14 +29,13 @@ export function HeroBackdrop() {
         muted
         playsInline
         preload="metadata"
-        poster="/images/hero-poster.webp"
+        poster="/images/hero-poster-v7.webp"
         aria-hidden="true"
       >
-        <source src="/videos/hero-intro.webm" type="video/webm" />
-        <source src="/videos/hero-intro.mp4" type="video/mp4" />
+        <source src="/videos/hero-intro-v7.mp4" type="video/mp4" />
       </video>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/images/hero-poster.webp" alt="" className="hero-bg-poster" />
+      <img src="/images/hero-poster-v7.webp" alt="" className="hero-bg-poster" />
     </>
   );
 }
