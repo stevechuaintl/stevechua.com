@@ -6,6 +6,15 @@ import type { HomeModel } from "@/components/home-beats";
 
 const COACHING = "one-on-one-coaching";
 const PHONE = "(max-width: 767px) and (orientation: portrait)";
+const WIDE_VIDEO = "/videos/hero-intro-v7.mp4";
+const PHONE_VIDEO = "/videos/hero-intro-v7-mobile.mp4";
+const WIDE_POSTER = "/images/hero-poster-v7.webp";
+const PHONE_POSTER = "/images/hero-poster-v7-mobile.webp";
+
+function fileName(url: string) {
+  const clean = url.split("?")[0] ?? "";
+  return clean.slice(clean.lastIndexOf("/") + 1);
+}
 
 export function HeroFilm({ model }: { model: HomeModel }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -16,8 +25,28 @@ export function HeroFilm({ model }: { model: HomeModel }) {
     if (!video) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const phone = window.matchMedia(PHONE);
+    let requested = "";
+
     const sync = () => {
-      video.poster = phone.matches ? "/images/hero-poster-v7-mobile.webp" : "/images/hero-poster-v7.webp";
+      const want = phone.matches ? PHONE_VIDEO : WIDE_VIDEO;
+      video.poster = phone.matches ? PHONE_POSTER : WIDE_POSTER;
+      const have = fileName(video.currentSrc || video.src || "");
+      // <source media> picks the cut on first load. If a browser ignores it,
+      // or the phone rotates, swap to the matching file without restarting from zero.
+      if (have && have !== fileName(want) && requested !== want) {
+        const time = video.currentTime;
+        requested = want;
+        video.src = want;
+        video.addEventListener(
+          "loadedmetadata",
+          () => {
+            if (time > 0.25 && Number.isFinite(video.duration)) {
+              video.currentTime = Math.min(time, Math.max(0, video.duration - 0.05));
+            }
+          },
+          { once: true },
+        );
+      }
       if (motion.matches) {
         video.pause();
         setDone(true);
@@ -26,9 +55,11 @@ export function HeroFilm({ model }: { model: HomeModel }) {
       video.play().catch(() => setDone(true));
     };
     sync();
+    video.addEventListener("loadedmetadata", sync);
     motion.addEventListener("change", sync);
     phone.addEventListener("change", sync);
     return () => {
+      video.removeEventListener("loadedmetadata", sync);
       motion.removeEventListener("change", sync);
       phone.removeEventListener("change", sync);
     };
