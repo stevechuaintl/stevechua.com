@@ -1,0 +1,188 @@
+.hero {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(2rem, 7vw, 9rem);
+  padding: max(90px, 9svh) 3vw 4svh;
+  color: #fff6e8;
+  background:
+    radial-gradient(ellipse at 65% 42%, #28345166, transparent 53%),
+    linear-gradient(90deg, #231611, transparent) top/100% 100% no-repeat,
+    #1b2d45;
+  position: relative;
+  isolation: isolate;
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #09080d, #030812);
+  mask-image: linear-gradient(transparent, #000);
+}
+.intro {
+  width: min(36vw, 30rem);
+}
+.intro h2 {
+  font-size: clamp(3rem, 5.8vw, 6rem);
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.intro p {
+  margin-top: 1.6rem;
+  color: #efc483;
+  font-size: 1.1rem;
+}
+.bulb {
+  width: min(49vw, clamp(390px, 50svh, 760px));
+  overflow: visible;
+  filter: drop-shadow(-18px 26px 24px #0009);
+}
+.piece {
+  cursor: pointer;
+  outline: none;
+}
+.face {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 0.24s,
+    filter 0.24s;
+}
+.face text {
+  font:
+    700 26px Arial,
+    sans-serif;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 1px 2px #2b0b1e99);
+}
+.light {
+  fill: #fffbcb;
+  filter: drop-shadow(0 0 12px #fff098) drop-shadow(0 0 30px #ffa800);
+}
+.piece:is(:hover, :focus-visible) .face {
+  transform: translateY(-5px) scale(1.035);
+  filter: drop-shadow(0 0 4px #ffffd8) drop-shadow(0 0 13px #ffac19);
+}
+.piece:focus-visible path:last-child {
+  stroke: white;
+  stroke-width: 6;
+}
+:global(html):has(.modal[open]) {
+  overflow: hidden;
+}
+.modal {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  perspective: 1300px;
+  overflow: hidden;
+}
+.modal[open] {
+  display: grid;
+  place-items: center;
+}
+.modal::backdrop {
+  background: transparent;
+}
+.gold {
+  position: relative;
+  width: 90%;
+  height: 86dvh;
+  overflow: auto;
+  display: flex;
+  padding: clamp(3.8rem, 8vw, 9rem) 6vw;
+  color: #261603;
+  background:
+    radial-gradient(ellipse at 35% 24%, #fff0ba, transparent 63%),
+    linear-gradient(125deg, #b97718, #f3c35e 45%, #e8a22c 77%, #bb761a);
+  box-shadow:
+    inset 0 0 0 1px #fff4bf,
+    inset 0 0 55px #733c0033,
+    0 24px 75px #0009;
+  border-radius: 22px;
+}
+.gold > div {
+  max-width: 48rem;
+  margin: auto;
+}
+.gold button {
+  position: absolute;
+  right: 1rem;
+  top: 0.75rem;
+  width: 48px;
+  height: 48px;
+  font: 36px/1 Arial;
+  cursor: pointer;
+}
+.gold h3 {
+  font-size: clamp(2rem, 5.3vw, 5.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+.gold p {
+  margin-top: 1.5rem;
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  line-height: 1.65;
+}
+.gold p a,
+.gold footer a:first-child {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.gold footer {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+.gold :focus-visible {
+  outline: 3px solid #24112e;
+  outline-offset: 4px;
+}
+@media (max-width: 850px) {
+  .hero {
+    flex-direction: column;
+    gap: 2rem;
+    padding: 5.5rem 2vw 3rem;
+    text-align: center;
+  }
+  .intro {
+    width: 94%;
+  }
+  .intro h2 {
+    font-size: clamp(2.25rem, 7vw, 3.5rem);
+  }
+  .intro p {
+    margin-top: 0.8rem;
+    font-size: 1rem;
+  }
+  .bulb {
+    width: min(96vw, 520px);
+  }
+  .gold {
+    text-align: left;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .face {
+    transition: none;
+  }
+  .piece:is(:hover, :focus-visible) .face {
+    transform: none;
+  }
+}

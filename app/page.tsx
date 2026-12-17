@@ -1,6 +1,6 @@
 import { HomePlain, type HomeModel } from "@/components/home-beats";
 import { articlePath, liveArticles } from "@/lib/articles";
-import { anchorId, arrowLinks, buttonLabel, firstSentence, getCopy, titledItem } from "@/lib/copy";
+import { anchorId, arrowLinks, buttonLabel, getCopy, titledItem } from "@/lib/copy";
 import { formatDate } from "@/lib/format";
 import { pageMeta } from "@/lib/seo";
 import { headshot, productById } from "@/lib/site";
@@ -72,11 +72,10 @@ export default function HomePage() {
     identityBody: copy.home.identity.fields.body || "",
     cards,
     workHeading: copy.home.work.fields.heading || "",
-    workBody: copy.home.work.fields.body || "",
     focuses: copy.coaching.focuses.map((focus) => ({
       heading: focus.heading,
       href: `/coaching#${anchorId(focus.heading)}`,
-      card: focus.fields.card || firstSentence(focus.paragraphs[0] || ""),
+      paragraphs: focus.paragraphs,
     })),
     heart: copy.home.heart.fields.body || "",
     discoveringHeading: copy.home.discovering.fields.heading || "",
