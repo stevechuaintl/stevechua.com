@@ -4,6 +4,7 @@ import { BulbQuote } from "@/components/bulb-quote";
 import { ContactLink } from "@/components/contact-provider";
 import { FeaturedThemes } from "@/components/featured-themes";
 import { HeroFilm } from "@/components/hero-film";
+import { HomePuzzleCards, HomePuzzleGrid } from "@/components/home-puzzle";
 import { ScrubStage } from "@/components/home-story";
 import { LiteYouTube } from "@/components/lite-youtube";
 import { Testimonials } from "@/components/testimonials";
@@ -66,24 +67,16 @@ function Journey({ model }: { model: HomeModel }) {
         <RichText text={model.identityBody} />
       </p>
       <h2 className="mt-14 font-serif text-4xl font-medium text-[#f6f1e7] md:text-5xl">How to work with Steve</h2>
-      <div className="mt-8 grid gap-5 lg:grid-cols-3">
-        {model.cards.map((card) => (
-          <article key={card.value} className="flex flex-col border border-white/15 bg-[#f7f3ea] p-6 text-ink shadow-[8px_8px_0_rgba(198,211,106,0.45)]">
-            <h3 className="font-serif text-3xl font-medium">{card.title || card.value}</h3>
-            <p className="mt-3 flex-1 leading-relaxed text-ink/75">{card.body}</p>
-            <div className="mt-6 flex flex-col items-start gap-3">
-              <ContactLink inquiryType={card.value} tone="ink" className="px-4 py-2">
-                Contact Steve
-              </ContactLink>
-              {card.href ? (
-                <Link href={card.href} className="font-sans text-sm text-[#3e5a22] underline-offset-4 hover:underline">
-                  Speaking
-                </Link>
-              ) : null}
-            </div>
-          </article>
-        ))}
-      </div>
+      <HomePuzzleCards
+        pieces={model.cards.map((card) => ({
+          id: card.value,
+          title: card.title || card.value,
+          body: card.body || "",
+          inquiry: card.value,
+          href: card.href,
+          linkLabel: card.href ? "Speaking" : undefined,
+        }))}
+      />
       <div className="mt-14 flex items-end justify-between gap-6">
         <h2 className="font-serif text-4xl font-medium text-[#f6f1e7] md:text-5xl">{model.workHeading}</h2>
         <Link href="/coaching" className="hidden font-sans text-sm text-[#c6d36a] underline-offset-4 hover:underline sm:inline">
@@ -91,17 +84,17 @@ function Journey({ model }: { model: HomeModel }) {
         </Link>
       </div>
       <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#f6f1e7]/85">{model.workBody}</p>
-      <ol className="mt-8 grid gap-px bg-white/15 sm:grid-cols-2">
-        {model.focuses.map((focus, index) => (
-          <li key={focus.heading} className="bg-[#f7f3ea]">
-            <Link href={focus.href} className="block p-6 text-ink hover:bg-[#f4f7ef] md:p-8">
-              <p className="font-sans text-xs text-[#6e8b3d]">{String(index + 1).padStart(2, "0")}</p>
-              <h3 className="mt-3 font-serif text-3xl font-medium">{focus.heading}</h3>
-              <p className="mt-2 leading-relaxed text-ink/75">{focus.card}</p>
-            </Link>
-          </li>
-        ))}
-      </ol>
+      <HomePuzzleGrid
+        pieces={model.focuses.map((focus, index) => ({
+          id: focus.href,
+          kicker: String(index + 1).padStart(2, "0"),
+          title: focus.heading,
+          body: focus.card,
+          inquiry: COACHING,
+          href: focus.href,
+          linkLabel: "The full approach",
+        }))}
+      />
     </div>
   );
 }
