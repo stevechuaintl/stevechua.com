@@ -307,6 +307,18 @@
   background: #000;
   color: #fff;
 }
+/* 16:10 windows crop the widescreen tagline under a full 100svh cover.
+   Cap landscape heroes at 16:9 and zoom slightly so the film still fills the section. */
+@media (orientation: landscape) and (min-width: 768px) {
+  .hero-film {
+    height: min(100svh, 56.25vw);
+  }
+  .hero-film-video,
+  .hero-film-poster-wide {
+    transform: scale(1.06);
+    transform-origin: center center;
+  }
+}
 .hero-film-sticky {
   position: relative;
   display: flex;
@@ -383,6 +395,11 @@
   }
   .hero-film-copy {
     pointer-events: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (orientation: landscape) and (min-width: 768px) {
+  .hero-film-sticky {
+    min-height: min(100svh, 56.25vw);
   }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 767px) and (orientation: portrait) {
