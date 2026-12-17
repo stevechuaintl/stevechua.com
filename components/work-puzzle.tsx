@@ -1,19 +1,19 @@
 "use client";
 import { useRef, useState, useLayoutEffect, type ReactNode } from "react";
 import { ContactLink } from "./contact-provider";
-import { BulbArt, core, Tile } from "./bulb-art";
+import { BulbArt, core, Tile, RevealPiece } from "./bulb-art";
 import styles from "./work-puzzle.module.css";
 
 type Topic = { heading: string; href: string; description: ReactNode };
-const labels = [
-  [184, 181, 116],
-  [390, 187, 171],
-  [195, 320, 153],
-  [411, 322, 151],
-  [201, 460, 178],
-  [417, 462, 118],
-  [225, 584, 136],
-  [387, 582, 111],
+const shortTopics = [
+  "Culture",
+  "Communication",
+  "Relationships",
+  "Teams",
+  "Troubleshooting",
+  "Balance",
+  "Identity",
+  "Purpose",
 ];
 
 export function WorkPuzzle({ heading, topics }: { heading: string; topics: Topic[] }) {
@@ -28,6 +28,7 @@ export function WorkPuzzle({ heading, topics }: { heading: string; topics: Topic
       piece = opener.current;
     if (!modal || !piece || !topic) return;
     modal.showModal();
+    modal.scrollTop = 0;
     const panel = modal.firstElementChild!;
     const face = piece.firstElementChild!;
     const start = face.getBoundingClientRect(),
@@ -44,8 +45,12 @@ export function WorkPuzzle({ heading, topics }: { heading: string; topics: Topic
       face.animate(
         [
           { transform: "none" },
-          { offset: 0.27, transform: "perspective(700px) translateZ(110px) rotateY(15deg)" },
-          { offset: 0.5, transform: "perspective(700px) translateZ(150px) rotateY(90deg)", opacity: 1 },
+          { offset: 0.25, transform: "perspective(700px) translateZ(115px) rotateZ(-7deg) rotateY(18deg)" },
+          {
+            offset: 0.5,
+            transform: "perspective(700px) translateZ(150px) rotateZ(10deg) rotateY(90deg)",
+            opacity: 1,
+          },
           { offset: 0.51, opacity: 0 },
           { opacity: 0, transform: "rotateY(90deg)" },
         ],
@@ -61,11 +66,7 @@ export function WorkPuzzle({ heading, topics }: { heading: string; topics: Topic
         options,
       ),
       modal.animate(
-        [
-          { backgroundColor: "transparent" },
-          { offset: 0.45, backgroundColor: "transparent" },
-          { backgroundColor: "rgba(4,3,10,.76)" },
-        ],
+        [{ opacity: 0 }, { offset: 0.41, opacity: 0 }, { offset: 0.65, opacity: 1 }, { opacity: 1 }],
         options,
       ),
     ];
@@ -97,13 +98,12 @@ export function WorkPuzzle({ heading, topics }: { heading: string; topics: Topic
         <h2 id="work-title" className="font-serif">
           {heading}
         </h2>
-        <p>Choose a piece to explore.</p>
       </div>
-      <svg className={styles.bulb} viewBox="0 0 600 1000" role="group" aria-label="Coaching topics">
+      <svg className={styles.bulb} viewBox="0 0 600 972" role="group" aria-label="Coaching topics">
         <BulbArt />
         {selected !== null && <path className={styles.light} d={core[selected].d} />}
         {core.map((tile, i) => {
-          const [x, y, width] = labels[i];
+          const [x, y, size] = tile.label;
           const title = topics[i].heading;
           const words = title.split(" ");
           function open(target: SVGGElement) {
@@ -119,6 +119,7 @@ export function WorkPuzzle({ heading, topics }: { heading: string; topics: Topic
               aria-haspopup="dialog"
               tabIndex={0}
               className={styles.piece}
+              data-active={selected === i}
               onClick={(e) => open(e.currentTarget)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
@@ -129,15 +130,9 @@ export function WorkPuzzle({ heading, topics }: { heading: string; topics: Topic
             >
               <g className={styles.face}>
                 <Tile tile={tile} />
-                <text textAnchor="middle" aria-hidden="true" fill={i === 2 ? "#281702" : "white"}>
+                <text textAnchor="middle" aria-hidden="true" fill="#fffaf0" fontSize={size}>
                   {words.map((word, j) => (
-                    <tspan
-                      key={word}
-                      x={x}
-                      y={y + 9 + (j - (words.length - 1) / 2) * 30}
-                      textLength={Math.min(width, word.length * 14)}
-                      lengthAdjust="spacingAndGlyphs"
-                    >
+                    <tspan key={word} x={x} y={y + 9 + (j - (words.length - 1) / 2) * 36}>
                       {word}
                     </tspan>
                   ))}
@@ -159,23 +154,27 @@ export function WorkPuzzle({ heading, topics }: { heading: string; topics: Topic
           if (e.target === e.currentTarget) close();
         }}
       >
-        {topic && (
+        {topic && selected !== null && (
           <article className={styles.gold}>
             <button type="button" aria-label="Close topic" onClick={close}>
               ×
             </button>
-            <div>
+            <div className={styles.art}>
+              <RevealPiece index={selected} title={topic.heading} />
+            </div>
+            <div className={styles.copy}>
+              <div className={styles.eyebrow}>{String(selected + 1).padStart(2, "0")} · COACHING FOCUS</div>
               <h3 className="font-serif" id="topic-title">
                 {topic.heading}
               </h3>
               {topic.description}
               <footer>
-                <a href={topic.href} onClick={finish}>
-                  Explore coaching <span aria-hidden="true">→</span>
-                </a>
                 <ContactLink tone="ink" inquiryType="one-on-one-coaching" onOpen={finish}>
                   Contact Steve
                 </ContactLink>
+                <a href={topic.href} onClick={finish}>
+                  Explore {shortTopics[selected]} <span aria-hidden="true">→</span>
+                </a>
               </footer>
             </div>
           </article>
