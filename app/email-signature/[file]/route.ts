@@ -2,11 +2,13 @@
 // /email-signature/<file>.png. The images are stored as base64 text modules in
 // lib/email-signature/ so they can be committed through text-only tooling.
 import handwritten from "@/lib/email-signature/steve-handwritten";
+import handwrittenAngled from "@/lib/email-signature/steve-handwritten-angled";
 import portrait from "@/lib/email-signature/steve-portrait";
 import logo from "@/lib/email-signature/sci-logo";
 
 const images: Record<string, string> = {
   "steve-handwritten.png": handwritten,
+  "steve-handwritten-angled.png": handwrittenAngled,
   "steve-portrait.png": portrait,
   "sci-logo.png": logo,
 };
