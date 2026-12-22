@@ -83,10 +83,10 @@ export function ContactProvider({
   const [inquiryType, setInquiryType] = useState<string | undefined>();
   const titleId = useId();
   const dialog = useRef<HTMLDivElement>(null);
-  const opener = useRef<HTMLElement | null>(null);
+  const opener = useRef<HTMLElement | SVGElement | null>(null);
 
   function show(type?: string) {
-    opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    opener.current = document.activeElement instanceof HTMLElement || document.activeElement instanceof SVGElement ? document.activeElement : null;
     setInquiryType(type);
     setOpen(true);
   }

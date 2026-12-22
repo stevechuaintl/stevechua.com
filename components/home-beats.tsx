@@ -1,3 +1,4 @@
+import { WorkPuzzle } from "./work-puzzle";
 import Image from "next/image";
 import Link from "next/link";
 import { BulbQuote } from "@/components/bulb-quote";
@@ -28,7 +29,7 @@ export type HomeTheme = {
   label: string;
   articles: { href: string; title: string; excerpt: string; author: string; date: string }[];
 };
-export type HomeFocus = { heading: string; href: string; card: string };
+export type HomeFocus = { heading: string; href: string; paragraphs: string[] };
 
 export type HomeModel = {
   eyebrow: string;
@@ -41,7 +42,6 @@ export type HomeModel = {
   identityBody: string;
   cards: HomeCard[];
   workHeading: string;
-  workBody: string;
   focuses: HomeFocus[];
   heart: string;
   discoveringHeading: string;
@@ -84,25 +84,16 @@ function Journey({ model }: { model: HomeModel }) {
           </article>
         ))}
       </div>
-      <div className="mt-14 flex items-end justify-between gap-6">
-        <h2 className="font-serif text-4xl font-medium text-[#f6f1e7] md:text-5xl">{model.workHeading}</h2>
-        <Link href="/coaching" className="hidden font-sans text-sm text-[#c6d36a] underline-offset-4 hover:underline sm:inline">
-          The full approach
-        </Link>
-      </div>
-      <p className="mt-6 max-w-3xl text-lg leading-relaxed text-[#f6f1e7]/85">{model.workBody}</p>
-      <ol className="mt-8 grid gap-px bg-white/15 sm:grid-cols-2">
-        {model.focuses.map((focus, index) => (
-          <li key={focus.heading} className="bg-[#f7f3ea]">
-            <Link href={focus.href} className="block p-6 text-ink hover:bg-[#f4f7ef] md:p-8">
-              <p className="font-sans text-xs text-[#6e8b3d]">{String(index + 1).padStart(2, "0")}</p>
-              <h3 className="mt-3 font-serif text-3xl font-medium">{focus.heading}</h3>
-              <p className="mt-2 leading-relaxed text-ink/75">{focus.card}</p>
-            </Link>
-          </li>
-        ))}
-      </ol>
     </div>
+  );
+}
+
+function Work({ model }: { model: HomeModel }) {
+  return (
+    <WorkPuzzle heading={model.workHeading} topics={model.focuses.map(({ heading, href, paragraphs }) => ({
+      heading, href,
+      description: paragraphs.map((text) => <p key={text}><RichText text={text} /></p>),
+    }))} />
   );
 }
 
@@ -258,6 +249,7 @@ export function HomePlain({ model }: { model: HomeModel }) {
         <section className="mx-auto max-w-6xl px-5 py-16">
           <Journey model={model} />
         </section>
+        <Work model={model} />
         <section className="mx-auto max-w-6xl px-5 py-8">
           <Aha model={model} />
         </section>
@@ -277,9 +269,12 @@ export function HomeScrub({ model }: { model: HomeModel }) {
     <div className="story-scrub">
       <HeroFilm model={model} />
       <ScrubStage>
-        <section className="story-panel" data-from="40" data-to="95" style={{ minHeight: "230vh" }}>
+        <section className="story-panel" data-from="40" data-to="72" style={{ minHeight: "130vh" }}>
           <Journey model={model} />
         </section>
+        <div className="story-panel" data-from="72" data-to="95" style={{ padding: 0 }}>
+          <Work model={model} />
+        </div>
         <section className="story-panel" data-from="95" data-to="110" style={{ minHeight: "100vh" }}>
           <Aha model={model} />
         </section>

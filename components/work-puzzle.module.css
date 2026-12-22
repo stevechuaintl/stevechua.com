@@ -1,0 +1,315 @@
+.hero,
+.modal {
+  background:
+    radial-gradient(ellipse at 8% 20%, #644329 0, transparent 53%),
+    radial-gradient(ellipse at 75% 85%, #14253b, transparent 65%), #0c0d16;
+  color: #fff5e2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.hero {
+  width: 100%;
+  min-height: 100svh;
+  gap: 7vw;
+  padding: 6rem 2vw 3svh;
+}
+.intro {
+  width: min(38vw, 36rem);
+}
+.intro h2 {
+  font-size: clamp(3rem, 6vw, 7rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.bulb {
+  width: min(49vw, clamp(430px, 53svh, 790px));
+  overflow: visible;
+  filter: drop-shadow(8px 16px 17px #0007);
+}
+.piece {
+  cursor: pointer;
+  outline: none;
+}
+.face {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 0.24s,
+    filter 0.24s;
+}
+.face text,
+.art text {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  pointer-events: none;
+  user-select: none;
+}
+.face text {
+  filter: drop-shadow(0 1px 2px #130313) drop-shadow(0 1px 2px #150515);
+}
+.light {
+  fill: #fffbcb;
+  filter: drop-shadow(0 0 16px #fff098) drop-shadow(0 0 37px #ffa800);
+}
+.piece:is(:hover, :focus-visible, [data-active="true"]) .face {
+  transform: translateY(-5px) scale(1.03);
+  filter: drop-shadow(0 0 4px #ffffd8) drop-shadow(0 0 13px #ffac19);
+}
+.piece:is(:hover, :focus-visible, [data-active="true"]) text,
+.art text {
+  fill: #fff2b3;
+  filter: drop-shadow(0 0 4px #ffbf47) drop-shadow(0 1px 5px #a44a0c);
+}
+.piece:focus-visible path:last-child {
+  stroke: white;
+  stroke-width: 6;
+}
+:global(html):has(.modal[open]) {
+  overflow: hidden;
+}
+.modal {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  perspective: 1300px;
+  overflow: hidden;
+}
+.modal:not([open]) {
+  display: none;
+}
+.modal::backdrop {
+  background: transparent;
+}
+.gold {
+  position: relative;
+  width: min(82vw, 1270px);
+  max-height: 90dvh;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: 53% 44%;
+  gap: 3%;
+  align-items: center;
+  padding: clamp(2rem, 4vw, 4.6rem);
+  color: #161522;
+  font-family: var(--font-sans);
+  background:
+    repeating-linear-gradient(0deg, #ffeec811 0px, transparent 1px, #77470008 2px, transparent 3px),
+    radial-gradient(ellipse at 4% 6%, #ffe1a0, transparent 63%), linear-gradient(115deg, #e9b868, #a57238);
+  box-shadow:
+    inset 1px 1px 2px #fff4bf,
+    0 30px 48px #0009;
+  border-radius: clamp(24px, 3vw, 52px);
+}
+.gold {
+  outline: none;
+}
+.gold button {
+  position: absolute;
+  z-index: 1;
+  right: 3%;
+  top: 5%;
+  width: clamp(44px, 4.6vw, 76px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #232225;
+  color: white;
+  font: 300 clamp(32px, 3.2vw, 56px)/1 Arial;
+  cursor: pointer;
+}
+.art {
+  grid-column: 2;
+  grid-row: 1;
+  pointer-events: none;
+}
+.art svg {
+  width: 96%;
+  overflow: visible;
+  transform: rotate(20deg) scaleY(0.9);
+  filter: drop-shadow(24px 31px 15px #301502df) drop-shadow(-14px -10px 22px #ffe292)
+    drop-shadow(-2px -2px 4px #fff4b3);
+}
+.copy {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+.eyebrow {
+  letter-spacing: 0.16em;
+  color: #654021;
+  font-size: clamp(0.8rem, 1.3vw, 1.4rem);
+  font-weight: 500;
+}
+.gold h3 {
+  font-size: clamp(3rem, 5vw, 5.35rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin: 0.3em 0;
+  overflow-wrap: anywhere;
+}
+.gold p {
+  font-size: clamp(1rem, 1.37vw, 1.4rem);
+  line-height: 1.46;
+  max-width: 44ch;
+}
+.gold p a {
+  color: inherit;
+  text-decoration: none;
+  font-style: italic;
+}
+.gold p a:hover {
+  text-decoration: underline;
+}
+.gold footer {
+  display: flex;
+  gap: 1em;
+  margin-top: 1.6em;
+  font-size: clamp(0.9rem, 1.28vw, 1.35rem);
+}
+.gold footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  padding: 0.85em 1.5em;
+  border-radius: 100px;
+  font: inherit;
+  text-align: center;
+  line-height: 1.25;
+  box-shadow: 0 7px 12px #54290636;
+}
+.gold footer a:first-child {
+  background: #232225;
+  color: white;
+}
+.gold footer a:last-child {
+  border: 1px solid #40250ca8;
+}
+.gold footer a:hover {
+  box-shadow: 0 5px 18px #48240066;
+}
+.gold :focus-visible {
+  outline: 3px solid #24112e;
+  outline-offset: 4px;
+}
+@media (max-width: 850px) {
+  .hero {
+    flex-direction: column;
+    gap: 1.4rem;
+    padding: 5.5rem 2vw 2rem;
+  }
+  .intro {
+    width: min(83vw, 480px);
+  }
+  .intro h2 {
+    font-size: clamp(2rem, 11.5vw, 4rem);
+    text-wrap: initial;
+  }
+  .bulb {
+    width: min(95vw, 530px);
+  }
+  .gold {
+    display: block;
+    width: min(94vw, 560px);
+    max-height: 94dvh;
+    padding: 4.5dvh 4vw 3.5vh;
+    text-align: center;
+    background:
+      repeating-linear-gradient(0deg, #fff2cb12, transparent 2px), linear-gradient(125deg, #ffe2a7, #c58e4f);
+  }
+  .gold button {
+    right: 12px;
+    top: 12px;
+  }
+  .art svg {
+    width: min(81%, 35dvh);
+    margin: auto;
+    transform: rotate(-1deg) scaleY(0.94);
+  }
+  .eyebrow {
+    font-size: 0.68rem;
+    margin-top: 1rem;
+  }
+  .gold h3 {
+    font-size: clamp(2rem, 8.5vw, 3rem);
+    margin: 0.22em 0 0.32em;
+  }
+  .gold p {
+    font-size: clamp(0.94rem, 4vw, 1.12rem);
+    line-height: 1.35;
+    margin: auto;
+  }
+  .gold footer {
+    justify-content: center;
+    gap: 2.5%;
+    font-size: clamp(0.8rem, 3.75vw, 1.1rem);
+    margin-top: 1.25em;
+    font-family: var(--font-serif);
+    font-weight: 600;
+  }
+  .gold footer a {
+    padding: 0.72em 0.72em;
+    min-height: 46px;
+    flex: 1 1 auto;
+  }
+  .gold footer a:first-child {
+    flex-shrink: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .face {
+    transition: none;
+  }
+  .piece:is(:hover, :focus-visible, [data-active="true"]) .face {
+    transform: none;
+  }
+}
+.face text {
+  letter-spacing: -0.022em;
+}
+.art text {
+  filter: drop-shadow(0 2px 2px #521f00) drop-shadow(0 0 6px #ffbf47);
+}
+@media (max-width: 360px) {
+  .gold footer a {
+    padding: 0.65em 0.4em;
+  }
+}
+.art text {
+  font-weight: 600;
+}
+.gold:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.085;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.16 .88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+}
+.gold button:focus-visible {
+  outline: 2px solid #fff5ce;
+  outline-offset: 2px;
+}
+.gold button:hover {
+  background: #08090f;
+}
+@media (min-width: 851px) and (max-width: 1100px) {
+  .gold {
+    width: 91vw;
+  }
+  .gold footer a {
+    padding: 0.8em;
+  }
+  .gold h3 {
+    font-size: 4.8vw;
+  }
+}
