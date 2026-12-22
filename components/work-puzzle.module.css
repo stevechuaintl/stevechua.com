@@ -43,6 +43,9 @@
     filter 0.24s,
     opacity 0.16s;
 }
+.bulb[data-animating="true"] .face {
+  transition: none;
+}
 .backlight,
 .backlightEdge,
 .rim {
@@ -70,7 +73,8 @@
   opacity: 0;
 }
 .lifted .rim,
-.piece[data-active="true"] .rim {
+.piece[data-active="true"] .rim,
+.piece:focus-visible .rim {
   opacity: 1;
 }
 .lifted .face {
@@ -90,7 +94,6 @@
   fill: #fffbcb;
   filter: drop-shadow(0 0 16px #fff098) drop-shadow(0 0 37px #ffa800);
 }
-.piece:is(:hover, :focus-visible, [data-active="true"]) .face,
 .lifted .face {
   transform: translateY(-5px) scale(1.03);
 }
@@ -306,7 +309,6 @@
   .face {
     transition: none;
   }
-  .piece:is(:hover, :focus-visible, [data-active="true"]) .face,
   .lifted .face {
     transform: none;
   }

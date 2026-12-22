@@ -37,15 +37,20 @@ function PieceFace({ tile, title }: { tile: (typeof core)[number]; title: string
 export function WorkPuzzle({ heading, topics }: { heading: string; topics: Topic[] }) {
   const [selected, setSelected] = useState<number | null>(null);
   const [lifted, setLifted] = useState<number | null>(null);
+  const [animating, setAnimating] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<SVGGElement | null>(null);
   const animations = useRef<Animation[]>([]);
+  const closing = useRef(false);
+  const restoringFocus = useRef(false);
   const topic = selected === null ? null : topics[selected];
 
   useLayoutEffect(() => {
     const modal = dialog.current,
       piece = opener.current;
     if (!modal || !piece || !topic) return;
+    closing.current = false;
+    setAnimating(true);
     modal.showModal();
     modal.scrollTop = 0;
     const panel = modal.firstElementChild!;
@@ -92,23 +97,36 @@ export function WorkPuzzle({ heading, topics }: { heading: string; topics: Topic
     return () => {
       animations.current.forEach((a) => a.cancel());
       modal.close();
+      setAnimating(false);
     };
   }, [topic]);
 
   function finish() {
+    const piece = opener.current;
+    animations.current.forEach((animation) => {
+      animation.onfinish = null;
+      animation.cancel();
+    });
+    animations.current = [];
     dialog.current?.close();
-    opener.current?.focus({ preventScroll: true });
+    closing.current = false;
+    restoringFocus.current = true;
+    setLifted(null);
+    setAnimating(false);
     setSelected(null);
+    piece?.focus({ preventScroll: true });
+    restoringFocus.current = false;
   }
   function close() {
     const list = animations.current;
-    if (!list.length || list[0].playbackRate < 0) return;
+    if (closing.current || !list.length) return;
     if (!list[0].effect?.getTiming().duration) {
       finish();
       return;
     }
+    closing.current = true;
     list[0].onfinish = finish;
-    list.forEach((a) => a.reverse());
+    list.forEach((animation) => animation.reverse());
   }
 
   return (
@@ -118,7 +136,13 @@ export function WorkPuzzle({ heading, topics }: { heading: string; topics: Topic
           {heading}
         </h2>
       </div>
-      <svg className={styles.bulb} viewBox="0 0 600 972" role="group" aria-label="Coaching topics">
+      <svg
+        className={styles.bulb}
+        viewBox="0 0 600 972"
+        role="group"
+        aria-label="Coaching topics"
+        data-animating={animating || selected !== null}
+      >
         <BulbArt />
         {selected !== null && <path className={styles.light} d={core[selected].d} />}
         {core.map((tile, i) => {
@@ -126,6 +150,7 @@ export function WorkPuzzle({ heading, topics }: { heading: string; topics: Topic
           function open(target: SVGGElement) {
             target.focus({ preventScroll: true });
             opener.current = target;
+            setLifted(null);
             setSelected(i);
           }
           return (
@@ -140,7 +165,9 @@ export function WorkPuzzle({ heading, topics }: { heading: string; topics: Topic
               data-lifted={lifted === i}
               onMouseEnter={() => setLifted(i)}
               onMouseLeave={() => setLifted((current) => (current === i ? null : current))}
-              onFocus={() => setLifted(i)}
+              onFocus={() => {
+                if (!restoringFocus.current) setLifted(i);
+              }}
               onBlur={() => setLifted((current) => (current === i ? null : current))}
               onClick={(e) => open(e.currentTarget)}
               onKeyDown={(e) => {
