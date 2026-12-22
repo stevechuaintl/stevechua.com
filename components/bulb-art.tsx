@@ -17,38 +17,38 @@ const lower = (x: number, r = false) => tab(x, 476, "x", 0.9, r);
 
 export const core = [
   {
-    color: "#E2A21F",
+    color: "#9F6810",
     label: [115, 184, 34],
     d: `M4 260 C10 131 96 42 209 14 Q212 68 212 85 ${a()} V260 ${top(125, true)}Z`,
   },
   {
-    color: "#EA5948",
+    color: "#B44A32",
     label: [318, 184, 29],
     d: `M209 14 Q316 -11 419 24 Q426 67 426 85 ${b()} V260 ${top(319, true)} H212 ${a(true)} L212 85 Q212 68 209 14Z`,
   },
   {
-    color: "#8348AF",
+    color: "#6E3A8A",
     label: [498, 190, 28],
     d: `M419 24 Q581 78 596 260 ${top(511, true)} H426 ${b(true)} L426 85 Q426 67 419 24Z`,
   },
   {
-    color: "#16A1B9",
+    color: "#1F6B45",
     label: [115, 387, 30],
     d: `M4 260 ${top(125)} H212 ${c()} V476 ${lower(164, true)} H70 Q-1 370 4 260Z`,
   },
-  { color: "#0D95C2", label: [319, 375, 30], d: `M212 260 ${top(319)} H426 ${d()} V476 H212 ${c(true)}Z` },
+  { color: "#1E4A8C", label: [319, 375, 30], d: `M212 260 ${top(319)} H426 ${d()} V476 H212 ${c(true)}Z` },
   {
-    color: "#0C7EBA",
+    color: "#0F6F68",
     label: [499, 391, 29],
     d: `M426 260 ${top(511)} H596 Q601 370 530 476 H498 ${lower(466, true)} H426 ${d(true)}Z`,
   },
   {
-    color: "#8348AF",
+    color: "#7A2438",
     label: [225, 603, 31],
     d: `M70 476 ${lower(164)} H315 ${e()} V738 Q185 738 164 698 C146 652 155 610 70 476Z`,
   },
   {
-    color: "#1592C7",
+    color: "#7A6230",
     label: [389, 618, 32],
     d: `M315 476 ${lower(466)} H530 C445 610 454 652 436 698 Q415 738 315 738 ${e(true)}Z`,
   },
@@ -105,6 +105,15 @@ export function BulbArt() {
           <stop offset=".66" stopColor="#060620" stopOpacity="0" />
           <stop offset="1" stopColor="#050419" stopOpacity=".25" />
         </radialGradient>
+        <filter id="backlight" x="-60%" y="-60%" width="220%" height="220%" colorInterpolationFilters="sRGB">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="11" result="bloom" />
+          <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="halo" />
+          <feMerge>
+            <feMergeNode in="bloom" />
+            <feMergeNode in="halo" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
         <filter id="bevel" colorInterpolationFilters="sRGB">
           <feGaussianBlur in="SourceAlpha" stdDeviation="3.8" result="soft" />
           <feOffset in="soft" dx="-5" dy="-7" result="lower" />

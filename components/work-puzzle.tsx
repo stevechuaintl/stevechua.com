@@ -16,8 +16,27 @@ const shortTopics = [
   "Purpose",
 ];
 
+function PieceFace({ tile, title }: { tile: (typeof core)[number]; title: string }) {
+  const [x, y, size] = tile.label;
+  const words = title.split(" ");
+  return (
+    <g className={styles.face}>
+      <Tile tile={tile} />
+      <text textAnchor="middle" aria-hidden="true" fill="#fffaf0" fontSize={size}>
+        {words.map((word, j) => (
+          <tspan key={word} x={x} y={y + 9 + (j - (words.length - 1) / 2) * 36}>
+            {word}
+          </tspan>
+        ))}
+      </text>
+      <path className={styles.rim} d={tile.d} />
+    </g>
+  );
+}
+
 export function WorkPuzzle({ heading, topics }: { heading: string; topics: Topic[] }) {
   const [selected, setSelected] = useState<number | null>(null);
+  const [lifted, setLifted] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<SVGGElement | null>(null);
   const animations = useRef<Animation[]>([]);
@@ -103,9 +122,7 @@ export function WorkPuzzle({ heading, topics }: { heading: string; topics: Topic
         <BulbArt />
         {selected !== null && <path className={styles.light} d={core[selected].d} />}
         {core.map((tile, i) => {
-          const [x, y, size] = tile.label;
           const title = topics[i].heading;
-          const words = title.split(" ");
           function open(target: SVGGElement) {
             target.focus({ preventScroll: true });
             opener.current = target;
@@ -120,6 +137,11 @@ export function WorkPuzzle({ heading, topics }: { heading: string; topics: Topic
               tabIndex={0}
               className={styles.piece}
               data-active={selected === i}
+              data-lifted={lifted === i}
+              onMouseEnter={() => setLifted(i)}
+              onMouseLeave={() => setLifted((current) => (current === i ? null : current))}
+              onFocus={() => setLifted(i)}
+              onBlur={() => setLifted((current) => (current === i ? null : current))}
               onClick={(e) => open(e.currentTarget)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
@@ -128,19 +150,17 @@ export function WorkPuzzle({ heading, topics }: { heading: string; topics: Topic
                 }
               }}
             >
-              <g className={styles.face}>
-                <Tile tile={tile} />
-                <text textAnchor="middle" aria-hidden="true" fill="#fffaf0" fontSize={size}>
-                  {words.map((word, j) => (
-                    <tspan key={word} x={x} y={y + 9 + (j - (words.length - 1) / 2) * 36}>
-                      {word}
-                    </tspan>
-                  ))}
-                </text>
-              </g>
+              <PieceFace tile={tile} title={title} />
             </g>
           );
         })}
+        {lifted !== null && selected === null && (
+          <g className={styles.lifted} pointerEvents="none" aria-hidden="true">
+            <path className={styles.backlight} d={core[lifted].d} />
+            <path className={styles.backlightEdge} d={core[lifted].d} />
+            <PieceFace tile={core[lifted]} title={topics[lifted].heading} />
+          </g>
+        )}
       </svg>
       <dialog
         ref={dialog}

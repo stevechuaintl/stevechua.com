@@ -32,12 +32,49 @@
   cursor: pointer;
   outline: none;
 }
+.piece[data-lifted="true"]:not([data-active="true"]) .face {
+  opacity: 0;
+}
 .face {
   transform-box: fill-box;
   transform-origin: center;
   transition:
     transform 0.24s,
-    filter 0.24s;
+    filter 0.24s,
+    opacity 0.16s;
+}
+.backlight,
+.backlightEdge,
+.rim {
+  pointer-events: none;
+}
+.backlight {
+  fill: #ffcc55;
+  opacity: 0.95;
+  filter: url(#backlight);
+}
+.backlightEdge {
+  fill: none;
+  stroke: #ffe08a;
+  stroke-width: 9;
+  stroke-linejoin: round;
+  opacity: 0.88;
+  filter: url(#backlight);
+}
+.rim {
+  fill: none;
+  stroke: #f3d27a;
+  stroke-width: 3.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0;
+}
+.lifted .rim,
+.piece[data-active="true"] .rim {
+  opacity: 1;
+}
+.lifted .face {
+  transform: translateY(-5px) scale(1.03);
 }
 .face text,
 .art text {
@@ -53,18 +90,19 @@
   fill: #fffbcb;
   filter: drop-shadow(0 0 16px #fff098) drop-shadow(0 0 37px #ffa800);
 }
-.piece:is(:hover, :focus-visible, [data-active="true"]) .face {
+.piece:is(:hover, :focus-visible, [data-active="true"]) .face,
+.lifted .face {
   transform: translateY(-5px) scale(1.03);
-  filter: drop-shadow(0 0 4px #ffffd8) drop-shadow(0 0 13px #ffac19);
 }
-.piece:is(:hover, :focus-visible, [data-active="true"]) text,
+.lifted text,
 .art text {
-  fill: #fff2b3;
-  filter: drop-shadow(0 0 4px #ffbf47) drop-shadow(0 1px 5px #a44a0c);
+  fill: #fffaf0;
+  filter: drop-shadow(0 1px 2px #130313) drop-shadow(0 1px 3px #150515);
 }
-.piece:focus-visible path:last-child {
-  stroke: white;
-  stroke-width: 6;
+.piece:focus-visible .rim,
+.lifted .rim {
+  stroke: #ffe7a0;
+  stroke-width: 3.6;
 }
 :global(html):has(.modal[open]) {
   overflow: hidden;
@@ -268,7 +306,8 @@
   .face {
     transition: none;
   }
-  .piece:is(:hover, :focus-visible, [data-active="true"]) .face {
+  .piece:is(:hover, :focus-visible, [data-active="true"]) .face,
+  .lifted .face {
     transform: none;
   }
 }
