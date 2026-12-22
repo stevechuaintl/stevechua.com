@@ -636,3 +636,352 @@
     transition: none;
   }
 }
+
+/* Phase 1 puzzle pieces. Sculpted stone faces, hero-film color on the bevel. */
+.home-piece-group {
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 2rem;
+}
+.home-card-grid {
+  display: grid;
+  gap: 1.15rem;
+  min-width: 0;
+}
+.home-piece-hit {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #17140f;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.home-card-piece {
+  min-height: 17.5rem;
+}
+.home-piece-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter:
+    drop-shadow(0 1px 0 rgba(255, 250, 242, 0.45))
+    drop-shadow(0 2px 3px rgba(12, 14, 12, 0.16))
+    drop-shadow(0 14px 22px rgba(12, 14, 12, 0.26));
+}
+.home-piece-svg-grid {
+  filter:
+    drop-shadow(0 1px 0 rgba(255, 250, 242, 0.28))
+    drop-shadow(0 8px 12px rgba(12, 14, 12, 0.18));
+}
+.home-card-piece .home-piece-svg {
+  transition: transform 180ms ease;
+}
+.home-piece-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 1.65rem 1.85rem 1.45rem;
+  pointer-events: none;
+}
+.home-piece-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+.home-piece-index {
+  font-variant-numeric: tabular-nums;
+}
+.home-piece-state {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+.home-piece-title {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 2.2vw, 2rem);
+  font-weight: 500;
+  line-height: 1.12;
+  color: #17140f;
+}
+.home-piece-hit[aria-pressed="true"] .home-piece-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+.home-piece-body {
+  margin: 0.7rem 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: rgba(23, 20, 15, 0.76);
+}
+.home-piece-rim {
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.home-piece-hit:is(:focus-visible, :active, [aria-pressed="true"]) .home-piece-rim {
+  opacity: 1;
+}
+.home-piece-hit:focus-visible {
+  outline: 2px solid #e8b949;
+  outline-offset: 3px;
+  z-index: 2;
+}
+
+.home-piece-layout {
+  display: none;
+  min-width: 0;
+  max-width: 100%;
+}
+.home-piece-layout.is-1 {
+  display: block;
+}
+.home-piece-board {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1 / 4.85;
+}
+.home-piece-hits {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.home-piece-hits > li {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.home-piece-hits > li:focus-within,
+.home-piece-hits > li:has([aria-pressed="true"]) {
+  z-index: 2;
+}
+.home-piece-hits .home-piece-hit {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.home-piece-layout .home-piece-title {
+  font-size: clamp(1.45rem, 2vw, 1.8rem);
+}
+.home-piece-layout .home-piece-body {
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.home-piece-layout.is-1 .home-piece-copy {
+  padding: 1.55rem 1.15rem 1.35rem;
+}
+
+.home-reveal {
+  position: relative;
+  margin-top: 1.15rem;
+  padding: 1.15rem 1.25rem 1.35rem;
+  background: #f7f3ea;
+  color: #17140f;
+  border: 1px solid rgba(23, 20, 15, 0.1);
+  border-top: 2px solid #e8b949;
+  border-left: 4px solid var(--accent, #d79c51);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 1px 2px rgba(12, 14, 12, 0.06),
+    0 16px 34px rgba(12, 14, 12, 0.16);
+  animation: home-reveal-in 180ms ease;
+}
+.home-reveal-bar {
+  display: none;
+}
+.home-reveal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.home-reveal-kicker {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-ink, #7a5520);
+}
+.home-reveal-close {
+  flex: none;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0 0.85rem;
+  border: 1px solid rgba(23, 20, 15, 0.22);
+  background: transparent;
+  color: #17140f;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+}
+.home-reveal-close:hover,
+.home-reveal-close:focus-visible {
+  border-color: #d79c51;
+}
+.home-reveal-title {
+  margin: 0.35rem 0 0;
+  max-width: 40rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.12;
+  outline: none;
+}
+.home-reveal-body {
+  margin: 0.75rem 0 0;
+  max-width: 40rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: rgba(23, 20, 15, 0.78);
+}
+.home-reveal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.2rem;
+}
+.home-reveal-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: #17140f;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.home-reveal-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(12, 16, 14, 0.4);
+}
+.home-reveal-sheet {
+  position: fixed;
+  z-index: 60;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  max-height: min(24rem, 48vh);
+  margin: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-right: 0;
+  border-bottom: 0;
+  border-left-width: 0;
+  padding: 0.85rem 1.15rem calc(1.15rem + env(safe-area-inset-bottom));
+  animation: home-sheet-in 200ms ease;
+}
+.home-reveal-sheet .home-reveal-bar {
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin: 0 auto 0.75rem;
+  background: #e8b949;
+}
+.story-card[data-piece-lift] {
+  position: relative;
+  z-index: 30;
+}
+
+@keyframes home-reveal-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes home-sheet-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-piece-hit:hover .home-piece-rim {
+    opacity: 1;
+  }
+  .home-card-piece:hover .home-piece-svg {
+    transform: translateY(-2px);
+  }
+  .home-card-piece:active .home-piece-svg {
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 768px) {
+  .home-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-piece-layout.is-1 { display: none; }
+  .home-piece-layout.is-2 { display: block; }
+  .home-piece-layout.is-2 .home-piece-board { aspect-ratio: 2 / 3.15; }
+  .home-piece-layout.is-2 .home-piece-copy { padding: 1.45rem 1.7rem 1.2rem; }
+}
+
+@media (min-width: 1024px) {
+  .home-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-piece-layout.is-2 { display: none; }
+  .home-piece-layout.is-4 { display: block; }
+  .home-piece-layout.is-4 .home-piece-board { aspect-ratio: 4 / 2.15; }
+  .home-piece-layout.is-4 .home-piece-copy { padding: 1.4rem 1.45rem 1.05rem; }
+  .home-piece-layout.is-4 .home-piece-body {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-piece-rim,
+  .home-card-piece .home-piece-svg,
+  .home-reveal,
+  .home-reveal-sheet {
+    transition: none;
+    animation: none;
+  }
+  .home-card-piece:hover .home-piece-svg,
+  .home-card-piece:active .home-piece-svg {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .home-piece-hit {
+    border: 1px solid CanvasText;
+  }
+  .home-piece-hit[aria-pressed="true"],
+  .home-piece-hit:focus-visible {
+    outline: 2px solid Highlight;
+  }
+  .home-reveal {
+    border: 1px solid CanvasText;
+  }
+}
